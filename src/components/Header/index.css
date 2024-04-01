@@ -1,0 +1,22 @@
+.navbar-toggler{
+    padding: 3px 7px;
+}
+.navbar-toggler-icon{
+    width: 1em;
+    height: 1em;
+}
+#header_contariner{
+    background-color: rgba(2, 44, 34, 1);
+    padding: 20px 0 20px 0;
+}
+.navbar-brand{
+    color: white;
+    font-size: 45px;
+}
+.nav-link{
+    color: white;
+    font-weight: 700;
+}
+.navbar-toggler{
+    background-color: white;
+}
