@@ -1,5 +1,6 @@
 .navbar-toggler{
     padding: 3px 7px;
+    background-color: white;
 }
 .navbar-toggler-icon{
     width: 1em;
@@ -16,7 +17,4 @@
 .nav-link{
     color: white;
     font-weight: 700;
-}
-.navbar-toggler{
-    background-color: white;
 }

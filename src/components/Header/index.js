@@ -9,15 +9,15 @@ function Header() {
     return (
         <div id='header_contariner'>
             <Navbar collapseOnSelect expand="md">
-                <Container className='text-center'>
-                    <Row md="auto" className="align-items-center justify-content-between" style={{ width: "100%" }}>
+                <Container className='text-center justify-content-around'>
+                    <Row md="auto" className="align-items-center justify-content-md-between justify-content-sm-center" style={{ width: "100%" }}>
                         <Row md="auto" className="align-items-center justify-content-start">
-                            <Col >
+                            <Col style={{textAlign:'left'}} >
                                 <Navbar.Brand href="#home">
                                     <FontAwesomeIcon icon={faOtter} bounce />
                                 </Navbar.Brand>
                             </Col>
-                            <Col>
+                            <Col style={{textAlign:'right'}}>
                                 <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" />
                                 <Navbar.Collapse id="responsive-navbar-nav">
                                     <Nav className="me-auto my-2 my-md-0">
@@ -30,7 +30,7 @@ function Header() {
                             </Col>
                         </Row>
                         {/* <Col ></Col> */}
-                        <Col sm={{ span: 11, offset: 1 }} md={{ span: 8, offset: 2 }} lg={{ span: 3, offset: 0 }} >
+                        <Col sm={{ span: 12 }} md={{ span: 8, offset: 2 }} lg={{ span: 3, offset: 0 }} >
                             <Form>
                                 <InputGroup size="sm">
                                     <InputGroup.Text id="inputGroup-sizing-sm">
