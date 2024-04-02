@@ -5,42 +5,39 @@ function SearchCard() {
         <>
             <Container className='home_text'>
                 <Row className='justify-content-between'>
-                    <Col xs = {12} sm={4}  >
+                    <Col md = {{span:8, offset:2}} lg={{span:4,offset:0}}  >
                         <Card>
                             <Card.Body>
                                 <Card.Title>Image Search</Card.Title>
                                 <Card.Text>
-                                Upload an image of 
-                                the animal you would like to know more 
-                                about and we will identify it for you !!
+                                Upload an image of the animal you would like to know more 
+                                about and we will identify it!!
                                 </Card.Text>
                                 <Button className='home_card_btn'>Upload an image</Button>
                             </Card.Body>
                         </Card>
                     </Col>
-                    <Col xs = {12} sm={4} >
+                    <Col md = {{span:8, offset:2}}  lg={{span:4,offset:0}}  >
                         <Card>
                             <Card.Body>
-                                <Card.Title>Image Search</Card.Title>
+                                <Card.Title>Descriptive Search</Card.Title>
                                 <Card.Text>
-                                Upload an image of 
-                                the animal you would like to know more 
-                                about and we will identify it for you !!
+                                Describe the animal you would like to know more about,  
+                                and we will identify it for you!!
                                 </Card.Text>
-                                <Button className='home_card_btn'>Upload an image</Button>
+                                <Button className='home_card_btn'>Describe an animal</Button>
                             </Card.Body>
                         </Card>
                     </Col> 
-                    <Col xs = {12} sm={4}>
+                    <Col md = {{span:8, offset:2}}  lg={{span:4,offset:0}} >
                         <Card>
                             <Card.Body>
-                                <Card.Title>Image Search</Card.Title>
+                                <Card.Title>Map Search</Card.Title>
                                 <Card.Text>
-                                Upload an image of 
-                                the animal you would like to know more 
-                                about and we will identify it for you !!
+                                Map Search See all the animals present in 
+                                your next trip location to make it worth your time!!
                                 </Card.Text>
-                                <Button className='home_card_btn'>Upload an image</Button>
+                                <Button className='home_card_btn'>Map Search</Button>
                             </Card.Body>
                         </Card>
                     </Col>

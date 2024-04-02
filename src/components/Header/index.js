@@ -29,7 +29,6 @@ function Header() {
                                 </Navbar.Collapse>
                             </Col>
                         </Row>
-                        {/* <Col ></Col> */}
                         <Col sm={{ span: 12 }} md={{ span: 8, offset: 2 }} lg={{ span: 3, offset: 0 }} >
                             <Form>
                                 <InputGroup size="sm">
