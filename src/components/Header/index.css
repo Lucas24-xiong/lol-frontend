@@ -18,3 +18,14 @@
     color: white;
     font-weight: 700;
 }
+.navbar-nav .nav-link.active {
+    color: #0da9fd;
+}
+
+.navbar {
+    --bs-navbar-brand-hover-color:#0da9fd;
+    --bs-navbar-hover-color:#dae1e8e6;
+}
+input.form-control:focus{
+    box-shadow: none;
+}

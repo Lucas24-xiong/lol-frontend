@@ -38,7 +38,6 @@ function Header() {
                                     <Form.Control
                                         placeholder="Search for animals"
                                         aria-label="search animal"
-                                        bg="primary"
                                     />
                                 </InputGroup>
                             </Form>
