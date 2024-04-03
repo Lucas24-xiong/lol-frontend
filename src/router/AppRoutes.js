@@ -1,0 +1,21 @@
+import {  Routes, Route, Navigate} from "react-router-dom";
+import Home from "../components/Home/index";
+import DescribeSearch from "../components/DescribeSearch";
+import UploadImgSearch from "../components/UploadImgSearch";
+import MapSearch from "../components/MapSearch";
+
+
+function AppRoutes() {
+    return (
+      //    <BrowserRouter>
+            <Routes>
+                <Route path ="/"  element={<Home/>} />
+                <Route path ="/describe-search"  element={<DescribeSearch/>} />
+                <Route path ="/upload-img-search"  element={<UploadImgSearch/>} />
+                <Route path ="/map-search"  element={<MapSearch/>} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+      //    </BrowserRouter>
+    );
+  };
+export default AppRoutes;

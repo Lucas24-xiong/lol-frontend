@@ -1,5 +1,4 @@
-import { Container, Row, Col, Button, Card } from 'react-bootstrap';
-import HomeImgList from './HomeImgList';
+import { Container, Row, Col} from 'react-bootstrap';
 function TopText() {
     return (
         <>
