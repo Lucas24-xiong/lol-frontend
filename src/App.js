@@ -7,19 +7,12 @@ import { BrowserRouter as Router } from 'react-router-dom';
 
 function App() {
   return (
-    
     <div id="App">
-      
-      
-      
-      {/* <Home /> */}
       <Router>
-      <Header/>
+        <Header/>
         <AppRoutes />
-      
       </Router>
     </div>
-    
   );
 }
 

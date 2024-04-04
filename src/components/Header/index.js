@@ -20,7 +20,7 @@ function Header() {
             <Navbar collapseOnSelect expand="md">
                 <Container className='text-center justify-content-around'>
                     <Row md="auto" className="align-items-center justify-content-md-between justify-content-sm-center" style={{ width: "100%" }}>
-                        <Row md="auto" className="align-items-center justify-content-start">                         
+                        <Row md="auto" className="align-items-center justify-content-start justify-content-" >                         
                             <Col style={{textAlign:'left'}} >
                                 <Link to="/">
                                 <Navbar.Brand >
@@ -28,10 +28,11 @@ function Header() {
                                 </Navbar.Brand>
                                 </Link>
                             </Col>
-                            <Col style={{textAlign:'right'}}>
+                            <Col style={{textAlign:'right', padding:0}}>
                                 <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" />
                                 <Navbar.Collapse id="responsive-navbar-nav">
                                     <Nav className="me-auto my-2 my-md-0">
+                                        <Link onClick={(e)=>navClickHandler(e)} className='nav-link' to="/">Home</Link>
                                         <Link onClick={(e)=>navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
                                         <Link onClick={(e)=>navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
                                         <Link onClick={(e)=>navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
@@ -56,7 +57,6 @@ function Header() {
                     </Row>
                 </Container>
             </Navbar>
-            <br />
         </div>
     )
 }

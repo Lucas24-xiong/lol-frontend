@@ -1,4 +1,11 @@
 import { Container, Row, Col, Button } from 'react-bootstrap';
+const scrollToSubheader = () => {
+    let targeElement = document.getElementById('home_subheader')
+    targeElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    })
+}
 function HomeImgList() {
     return (
         <>
@@ -6,7 +13,7 @@ function HomeImgList() {
                 <Row >
                     <Col className='text-center'>
                         <div >
-                            <Button id='home_learn_btn'>
+                            <Button id='home_learn_btn' onClick={scrollToSubheader}>
                                 Learn More About Australia Animals!!
                             </Button>
                         </div>

@@ -13,8 +13,8 @@ function Home() {
                 
                 <Row className='justify-content-between'>
                     <Col >
-                        <h2>
-                        So what do we do ?
+                        <h2 id='home_subheader'>
+                            So what do we do ?
                         </h2>
                     </Col>
                 </Row>
