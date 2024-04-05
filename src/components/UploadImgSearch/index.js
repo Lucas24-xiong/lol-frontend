@@ -33,7 +33,7 @@ function UploadImgSearch() {
                 <Row id="mid_upload" >
                     <Col md={{ span: 5, offset: 4 }} sm={{ span: 7, offset: 3 }} xs={{ span: 7, offset: 3 }} lg={{ span: 4, offset: 5 }}>
                         <div id="upload_wrap">
-                            <Form.Group controlId="formFileSm" className="mb-3">
+                            <Form.Group  className="mb-3">
                                 <Form.Control type="file" size="sm" id="file_input" onChange={uploadImageHandler} />
                             </Form.Group>
                             <Button variant="light" id="btn_wrap">

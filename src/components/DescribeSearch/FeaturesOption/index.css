@@ -3,6 +3,10 @@
     border-radius:10px;
     font-family: cursive;
 }
+.option_container button:hover{
+    background-color: #8248ad;
+    color: white;
+}
 div.option_container.row{
     width: 100%;
     margin-top: 30px;
@@ -12,5 +16,22 @@ div.option_container.row div{
     justify-content: space-evenly;
 }
 .btn_feature{
-    background-color: #441455;
+    background-color: #8248ad;
+}
+.operation_container{
+    display: flex;
+    width: 60%;
+    position: absolute;
+    bottom: 10%;
+    left: 5%;
+}
+.operation_container button{
+    background-color: #dbbb82;
+    font-family: cursive;
+}
+.btn_feature.btn:disabled{
+    background-color: #8248ad;
+}
+.operation_container button.btn:disabled{
+    background-color: #dbbb82;
 }
