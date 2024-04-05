@@ -1,0 +1,16 @@
+.option_container button{
+    border: 1px solid white;
+    border-radius:10px;
+    font-family: cursive;
+}
+div.option_container.row{
+    width: 100%;
+    margin-top: 30px;
+}
+div.option_container.row div{
+    display: flex;
+    justify-content: space-evenly;
+}
+.btn_feature{
+    background-color: #441455;
+}

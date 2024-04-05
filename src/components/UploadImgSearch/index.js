@@ -4,14 +4,15 @@ import './index.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpFromBracket } from '@fortawesome/free-solid-svg-icons';
 
-const uploadImageHandler = () => {
-    let fileName = document.getElementById('file_input').files[0].name
-    let upload_img_btn = document.getElementById('upload_img_btn')
-    upload_img_btn.innerHTML = fileName
-    //then send request
-}
 
 function UploadImgSearch() {
+    const uploadImageHandler = () => {
+        let fileName = document.getElementById('file_input').files[0].name
+        let upload_img_btn = document.getElementById('upload_img_btn')
+        upload_img_btn.innerHTML = fileName
+        //then send request
+    }
+
     return (
         <>
             <Container id="img_search_container">
@@ -22,8 +23,8 @@ function UploadImgSearch() {
                             <div>
                                 Upload your snapshot!
                                 <br />
-                                <span style={{color:'rgba(5, 113, 87, 1)'}}>
-                                We will find the animal in a Flash
+                                <span style={{ color: 'rgba(5, 113, 87, 1)' }}>
+                                    We will find the animal in a Flash
                                 </span>
                             </div>
                         </div>

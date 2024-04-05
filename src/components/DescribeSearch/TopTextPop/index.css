@@ -1,0 +1,9 @@
+.img_container>img{
+    width: 100%;
+}
+#frog{
+    width: 30%;
+    position: relative;
+    top: -10%;
+    left: 10%;
+}

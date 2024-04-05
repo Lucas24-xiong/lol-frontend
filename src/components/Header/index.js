@@ -6,36 +6,36 @@ import { Form, InputGroup, Container, Nav, Navbar, Row, Col } from 'react-bootst
 import { Link } from 'react-router-dom';
 import "./index.css"
 
-const navClickHandler = (e)=>{
-    const nav_link = document.querySelectorAll('.nav-link')
-    nav_link.forEach(item=>{
-        item.className = "nav-link"
-    })
-    e.target.className = "nav-link active"
-}
-
 function Header() {
+    const navClickHandler = (e) => {
+        const nav_link = document.querySelectorAll('.nav-link')
+        nav_link.forEach(item => {
+            item.className = "nav-link"
+        })
+        e.target.className = "nav-link active"
+    }
+
     return (
         <div id='header_contariner'>
             <Navbar collapseOnSelect expand="md">
                 <Container className='text-center justify-content-around'>
                     <Row md="auto" className="align-items-center justify-content-md-between justify-content-sm-center" style={{ width: "100%" }}>
-                        <Row md="auto" className="align-items-center justify-content-start justify-content-" >                         
-                            <Col style={{textAlign:'left'}} >
+                        <Row md="auto" className="align-items-center justify-content-start justify-content-" >
+                            <Col style={{ textAlign: 'left' }} >
                                 <Link to="/">
-                                <Navbar.Brand >
-                                    <FontAwesomeIcon icon={faOtter} bounce />
-                                </Navbar.Brand>
+                                    <Navbar.Brand >
+                                        <FontAwesomeIcon icon={faOtter} bounce />
+                                    </Navbar.Brand>
                                 </Link>
                             </Col>
-                            <Col style={{textAlign:'right', padding:0}}>
+                            <Col style={{ textAlign: 'right', padding: 0 }}>
                                 <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" />
                                 <Navbar.Collapse id="responsive-navbar-nav">
                                     <Nav className="me-auto my-2 my-md-0">
-                                        <Link onClick={(e)=>navClickHandler(e)} className='nav-link' to="/">Home</Link>
-                                        <Link onClick={(e)=>navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
-                                        <Link onClick={(e)=>navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
-                                        <Link onClick={(e)=>navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
                                     </Nav>
                                 </Navbar.Collapse>
                             </Col>

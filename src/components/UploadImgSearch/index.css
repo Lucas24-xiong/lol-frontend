@@ -21,7 +21,7 @@ div#top_text > div{
 #upload_wrap{
     position: relative;
     cursor: pointer;
-    margin: 40px auto 50px;
+    margin-top: 60px;
 }
 #upload_wrap input{
     width: 100%;
