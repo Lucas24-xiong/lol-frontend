@@ -1,5 +1,5 @@
 import { Container, Row, Col, Button, Form } from "react-bootstrap";
-import BottomImg from "../PublicPage/BottomImg.js";
+import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpFromBracket } from '@fortawesome/free-solid-svg-icons';
@@ -33,7 +33,7 @@ function UploadImgSearch() {
                 <Row id="mid_upload" >
                     <Col md={{ span: 5, offset: 4 }} sm={{ span: 7, offset: 3 }} xs={{ span: 7, offset: 3 }} lg={{ span: 4, offset: 5 }}>
                         <div id="upload_wrap">
-                            <Form.Group  className="mb-3">
+                            <Form.Group >
                                 <Form.Control type="file" size="sm" id="file_input" onChange={uploadImageHandler} />
                             </Form.Group>
                             <Button variant="light" id="btn_wrap">

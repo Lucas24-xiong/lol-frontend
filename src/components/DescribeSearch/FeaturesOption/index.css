@@ -20,18 +20,28 @@ div.option_container.row div{
 }
 .operation_container{
     display: flex;
-    width: 60%;
     position: absolute;
-    bottom: 10%;
-    left: 5%;
+    top: 70%;
+    right: 15%;
+    height: 15%;
 }
 .operation_container button{
     background-color: #dbbb82;
     font-family: cursive;
+    height: 100%;
+    line-height: 100%;
+}
+.operation_container button:hover{
+    background-color: #eece97;
 }
 .btn_feature.btn:disabled{
     background-color: #8248ad;
 }
 .operation_container button.btn:disabled{
     background-color: #dbbb82;
+}
+@media screen and (max-width:991px ){
+    .operation_container{
+        top: 110%;
+    }
 }

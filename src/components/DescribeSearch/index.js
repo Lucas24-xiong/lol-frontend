@@ -1,7 +1,8 @@
 import { Container, Col, Row } from "react-bootstrap";
-import BottomImg from "../PublicPage/BottomImg.js";
+import BottomImg from "../PublicPage/BottomImg";
 import TopTextPop from './TopTextPop'
 import FeaturesOption from './FeaturesOption'
+import DescSearchResult from "./DescSearchResult/index.js";
 function DescribeSearch() {
     return (
         <>
@@ -19,7 +20,9 @@ function DescribeSearch() {
                         <BottomImg />
                     </Col>
                 </Row>
+                <DescSearchResult />
             </Container>
+
         </>
     )
 }

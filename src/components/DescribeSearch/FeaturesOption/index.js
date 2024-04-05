@@ -36,26 +36,26 @@ function FeaturesOption() {
     }
 
 
-    const searchHandler = (e) => { 
+    const searchHandler = (e) => {
         const features_btn = document.querySelectorAll('.feature_container>button')
-        features_btn.forEach(item=>{
-            item.setAttribute('disabled',true)
+        features_btn.forEach(item => {
+            item.setAttribute('disabled', true)
         })
-        e.target.setAttribute('disabled',true)
+        e.target.setAttribute('disabled', true)
         console.log(e)
     }
     const refineHandler = (e) => {
-        setFirstFeatureList(['w','gg','lla'])
-        setSecondFeatureList(['z','w','lld'])
-        setThirdFeatureList(['w','d','llv'])
+        setFirstFeatureList(['w', 'gg', 'lla'])
+        setSecondFeatureList(['z', 'w', 'lld'])
+        setThirdFeatureList(['w', 'd', 'llv'])
         const features_btn = document.querySelectorAll('.feature_container>button')
-        features_btn.forEach(item=>{
+        features_btn.forEach(item => {
             item.removeAttribute('disabled')
         })
         let search_btn = document.getElementById('search_btn')
         search_btn.removeAttribute('disabled')
-     }
-    const clearHandler = (e) => { 
+    }
+    const clearHandler = (e) => {
         setFirstFeature('');
         setSecondFeature('');
         setThirdFeature('');
@@ -63,27 +63,27 @@ function FeaturesOption() {
         setSecondFeatureList(inial_second_feature_list)
         setThirdFeatureList(inial_third_feature_list)
         const features_btn = document.querySelectorAll('.feature_container>button')
-        features_btn.forEach(item=>{
+        features_btn.forEach(item => {
             item.removeAttribute('disabled')
         })
-        
+
         console.log("clear")
     }
     useEffect(() => {
-       
+
     }, [firstFeature, secondFeature, thirdFeature])
     return (
         <>
             <Container >
-                <Row>
-                    <Col sm={7} md={{ span: 6, offset: 1 }} lg={{ span: 5, offset: 1 }} style={{ marginTop: '20px' }}>
+                <Row className='justify-content-lg-start justify-content-around' style={{ position: 'relative', height: '100%' }}>
+                    <Col sm={9} md={{ span: 7, offset: 0 }} lg={{ span: 5, offset: 0 }} style={{ marginTop: '20px' }}>
                         {
                             feature_list.map((items, index) => {
                                 return <Row className='option_container' key={index}>
                                     <Col className='feature_container'>
                                         {items.map((item, itemIndex) => {
                                             return <Button variant="outline-light" onClick={(e) => handlerClickFeature(e, index)} key={itemIndex}
-                                                className={((item == firstFeature && index == 0)  || (item == secondFeature && index == 1) || (item == thirdFeature && index ==2)) ? 'btn_feature' : ''}>
+                                                className={((item == firstFeature && index == 0) || (item == secondFeature && index == 1) || (item == thirdFeature && index == 2)) ? 'btn_feature' : ''}>
                                                 {item}
                                             </Button>
                                         })}
@@ -92,14 +92,10 @@ function FeaturesOption() {
                             })
                         }
                     </Col>
-                    <Col style={{ position: 'relative' }} >
-                        <Row>
-                            <div className=' justify-content-around operation_container'>
-                                <Button className='home_card_btn' variant="outline-light" onClick={(e)=>searchHandler(e)} id='search_btn'>Search</Button>
-                                <Button className='home_card_btn' variant="outline-light" onClick={(e)=>refineHandler(e)}>Refine more</Button>
-                                <Button className='home_card_btn' variant="outline-light" onClick={(e)=>clearHandler(e)}>Clear all</Button>
-                            </div>
-                        </Row>
+                    <Col sm={9} md={{ span: 7, offset: 0 }} lg={{ span: 5, offset: 0 }} className=' justify-content-around operation_container'>
+                        <Button className='home_card_btn' variant="outline-light" onClick={(e) => searchHandler(e)} id='search_btn'>Search</Button>
+                        <Button className='home_card_btn' variant="outline-light" onClick={(e) => refineHandler(e)}>Refine more</Button>
+                        <Button className='home_card_btn' variant="outline-light" onClick={(e) => clearHandler(e)}>Clear all</Button>
                     </Col>
                 </Row>
             </Container>
