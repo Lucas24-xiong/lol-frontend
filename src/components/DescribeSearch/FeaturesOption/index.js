@@ -7,7 +7,7 @@ function FeaturesOption() {
     // const second_feature_list = ['Fury', 'Not Furry']
     // const third_feature_list = ['Black', 'Brown']
     const inial_first_feature_list = ['2 legs', '4 legs', '6 legs']
-    const inial_second_feature_list = ['Fury', 'Not Furry']
+    const inial_second_feature_list = ['Furry', 'Not Furry']
     const inial_third_feature_list = ['Black', 'Brown']
 
     const [first_feature_list, setFirstFeatureList] = useState(inial_first_feature_list);
@@ -74,9 +74,9 @@ function FeaturesOption() {
     }, [firstFeature, secondFeature, thirdFeature])
     return (
         <>
-            <Container >
+            <Container id='feature_option_container'>
                 <Row className='justify-content-lg-start justify-content-around' style={{ position: 'relative', height: '100%' }}>
-                    <Col sm={9} md={{ span: 7, offset: 0 }} lg={{ span: 5, offset: 0 }} style={{ marginTop: '20px' }}>
+                    <Col sm={9} md={{ span: 7, offset: 0 }} lg={{ span: 5, offset: 1 }} style={{ marginTop: '20px' }}>
                         {
                             feature_list.map((items, index) => {
                                 return <Row className='option_container' key={index}>

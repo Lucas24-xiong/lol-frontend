@@ -40,8 +40,14 @@ div.option_container.row div{
 .operation_container button.btn:disabled{
     background-color: #dbbb82;
 }
+#feature_option_container{
+    margin-bottom: 30px;
+}
 @media screen and (max-width:991px ){
     .operation_container{
         top: 110%;
+    }
+    #feature_option_container{
+        margin-bottom: 80px;
     }
 }

@@ -13,16 +13,11 @@ function DescribeSearch() {
                     </Col>
                 </Row>
                 <Row>
-                        <FeaturesOption />
+                    <FeaturesOption />
                 </Row>
-                <Row>
-                    <Col>
-                        <BottomImg />
-                    </Col>
-                </Row>
-                <DescSearchResult />
             </Container>
-
+            <BottomImg />
+            <DescSearchResult />
         </>
     )
 }

@@ -144,13 +144,13 @@ function DescSearchResult() {
                         <img id='mid_text' src='/asset/describe_img/sub_title.jpg' />
                     </Col>
                 </Row>
-                <Row className='result_ani_img g-4 ' xs={2} md={4} lg={6} xl={8} >
+                <Row className='result_ani_img' xs={2} md={4} lg={6} xl={8} >
                     {
                         animal_list.map((item, index) => {
                             return <Col key={index}>
-                                <Link to='/search-ani-result' >
+                                <Link
+                                    to='/search-ani-result' state= {{ ani_data: item}}  > 
                                     <Card>
-
                                         <Card.Body>
                                             <img src={item.url} />
                                         </Card.Body>

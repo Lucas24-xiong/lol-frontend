@@ -13,7 +13,7 @@ function HomeImgList() {
                 <Row >
                     <Col className='text-center'>
                         <div >
-                            <Button id='home_learn_btn' onClick={scrollToSubheader}>
+                            <Button className='home_learn_btn' variant="success" onClick={scrollToSubheader}>
                                 Learn More About Australia Animals!!
                             </Button>
                         </div>

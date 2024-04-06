@@ -36,6 +36,7 @@ function Header() {
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
+                                        {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/search-ani-result">Map Search</Link> */}
                                     </Nav>
                                 </Navbar.Collapse>
                             </Col>

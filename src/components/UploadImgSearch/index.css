@@ -28,7 +28,7 @@ div#top_text > div{
     height: 100%;
     position: absolute;
     top: 0;
-    left: -0;
+    left: 0;
     opacity: 0;
 }
 #btn_wrap{

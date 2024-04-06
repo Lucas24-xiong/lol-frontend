@@ -6,8 +6,8 @@ function BottomImg() {
         <>
             <Container>
                 <Row>
-                    <Col>
-                        <div id="upload_bottom_img">
+                    <Col  id="upload_bottom_img">
+                        <div>
                             <img src="/asset/layout_img/bottom_img.png" />
                         </div>
                     </Col>

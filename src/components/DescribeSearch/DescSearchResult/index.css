@@ -5,14 +5,14 @@
     width: 100%;
     border-radius: 5px;
 }
-/* .result_ani_img  div.col{
-    width: 300px;
+
+.result_ani_img img:hover{ 
+    transform: scale(1.1);
 }
-.result_ani_img .card{
-    width: 300px;
-    padding: 10px;
-    border-radius: 10px;
-} */
+
 .result_ani_img .card-body{
     padding: 0;
+}
+.result_ani_img{
+    padding-bottom: 40px;
 }
