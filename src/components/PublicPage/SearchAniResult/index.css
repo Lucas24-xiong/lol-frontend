@@ -37,7 +37,7 @@ div#result_ani_text > div{
 }
 #ani_desc_fetures_text ul{
     padding: 0;
-    animation: container_animation 3s linear 0s infinite alternate;
+    /* animation: container_animation 3s linear 0s infinite alternate; */
 }
 
 #ani_desc_fetures_text li{
@@ -53,7 +53,7 @@ div#result_ani_text > div{
     margin-top: 40px;
     margin-bottom: 40px;
     text-align: left;
-    animation: featurn_text_animation 3s linear 0s infinite alternate-reverse;
+    /* animation: featurn_text_animation 3s linear 0s infinite alternate-reverse; */
 }
 @keyframes result_img_animation{
     0% {

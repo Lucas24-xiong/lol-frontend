@@ -4,6 +4,7 @@ import DescribeSearch from "../components/DescribeSearch";
 import UploadImgSearch from "../components/UploadImgSearch";
 import MapSearch from "../components/MapSearch";
 import SearchAniResult from "../components/PublicPage/SearchAniResult";
+import MapSearchResult from "../components/MapSearch/MapSearchResult";
 
 
 function AppRoutes() {
@@ -15,6 +16,7 @@ function AppRoutes() {
                 <Route path ="/upload-img-search"  element={<UploadImgSearch/>} />
                 <Route path ="/map-search"  element={<MapSearch/>} />
                 <Route path ="/search-ani-result"  element={<SearchAniResult/>} />
+                <Route path ="/map-search-result/:postcode?"  element={<MapSearchResult/>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
       //    </BrowserRouter>
