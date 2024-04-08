@@ -3,21 +3,27 @@ import BottomImg from "../PublicPage/BottomImg";
 import TopTextPop from './TopTextPop'
 import FeaturesOption from './FeaturesOption'
 import DescSearchResult from "./DescSearchResult/index.js";
+import { useState, createContext } from "react";
+export const DescribeFeaturePageContext = createContext();
 function DescribeSearch() {
+    
+    const [describeSearchData,setDescribeSearchData] = useState([]);
     return (
         <>
-            <Container>
-                <Row>
-                    <Col>
-                        <TopTextPop />
-                    </Col>
-                </Row>
-                <Row>
-                    <FeaturesOption />
-                </Row>
-            </Container>
-            <BottomImg />
-            <DescSearchResult />
+            <DescribeFeaturePageContext.Provider value={{ describeSearchData, setDescribeSearchData }}>
+                <Container>
+                    <Row>
+                        <Col>
+                            <TopTextPop />
+                        </Col>
+                    </Row>
+                    <Row>
+                        <FeaturesOption />
+                    </Row>
+                </Container>
+                <BottomImg />
+                <DescSearchResult />
+            </DescribeFeaturePageContext.Provider>
         </>
     )
 }

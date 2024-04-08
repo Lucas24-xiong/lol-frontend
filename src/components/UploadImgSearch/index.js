@@ -1,30 +1,56 @@
-import { Container, Row, Col, Button, Form, Alert } from "react-bootstrap";
+import { Container, Row, Col, Button, Form } from "react-bootstrap";
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpFromBracket } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 
 function UploadImgSearch() {
-
+    const navigate = useNavigate();
     const uploadImageHandler = () => {
-        let file = document.getElementById('file_input').files[0]
-        if(!file)  return
-        if(!/^image\/.*/.test(file.type))  {
+
+        let file_upload = document.getElementById('file_input')
+        file_upload.setAttribute('disabled',true)
+        let upload_btn = document.getElementById('btn_wrap')
+        upload_btn.setAttribute('disaboled',true)
+        let file = file_upload.files[0]
+        console.log(file)
+        if (!file) return
+        if (!/^image\/.*/.test(file.type)) {
             alert('Please upload JPG/JPEG/PNG file')
             return
         }
         let fileName = file.name
         let upload_img_btn = document.getElementById('upload_img_btn')
         upload_img_btn.innerHTML = fileName
-        axios.post('https://n4vy075xg1.execute-api.ap-southeast-2.amazonaws.com/default/searchByImage',file)
-        .then(response=>{
-            console.log(response)
-        })
-        .catch(err=>{
-            console.log(err)
-        })
+        axios.post('https://n4vy075xg1.execute-api.ap-southeast-2.amazonaws.com/default/searchByImage', file)
+            .then(response => {
+                console.log(response)
+                let name = response.data[0].name;
+                // let score = response.data[0].score;
+                axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
+                    params: {
+                        "name": name
+                    }
+                })
+                    .then(response => {
+                        if (response.status === 200) {
+                            navigate('/search-ani-result', { state: { "ani_data": response.data[0] } });
+                            console.log(response)
+                        }
+                    })
+                    .catch(error => {
+                        console.log(error)
+                    })
+
+            })
+            .catch(err => {
+                file_upload.removeAttribute('disabled')
+                upload_btn.removeAttribute('disaboled')
+                console.log(err)
+            })
     }
 
     return (
@@ -33,7 +59,7 @@ function UploadImgSearch() {
                 <Row >
                     <Col>
                         <div id="top_text">
-                            <img src="/asset/layout_img/top_text_container.png" />
+                            <img alt="" src="/asset/layout_img/top_text_container.png" />
                             <div>
                                 Upload your snapshot!
                                 <br />
@@ -48,7 +74,7 @@ function UploadImgSearch() {
                     <Col md={{ span: 5, offset: 4 }} sm={{ span: 7, offset: 3 }} xs={{ span: 7, offset: 3 }} lg={{ span: 4, offset: 5 }}>
                         <div id="upload_wrap">
                             <Form.Group >
-                                <Form.Control type="file" size="sm" id="file_input" onChange={uploadImageHandler} accept=".jpg, .jpeg, .png"/>
+                                <Form.Control type="file" size="sm" id="file_input" onChange={uploadImageHandler} accept=".jpg, .jpeg, .png" />
                             </Form.Group>
                             <Button variant="light" id="btn_wrap">
                                 <span id="upload_img_btn">
@@ -61,7 +87,7 @@ function UploadImgSearch() {
                         </div>
                     </Col>
                 </Row>
-                
+
             </Container>
             <BottomImg />
         </>

@@ -35,7 +35,7 @@ function MapSearch() {
                     <Col md={{ span: 5, offset: 2}} sm={{ span: 6, offset: 2 }} xs={{ span: 7, offset: 2 }} lg={{ span: 4, offset: 2 }}>
                         <div id="postcode_wrap">
                             <Form.Group onKeyUp={postcodEntereHandler}>
-                                <Form.Control size="sm" id="postcode_input"  placeholder="input 3~4 digital number" />
+                                <Form.Control size="sm" id="postcode_input"  placeholder="input 3~4 digits postcode number" />
                                 <Button variant="light" id="map_btn_wrap" onClick={postcodeClickHandler}>
                                     <span id="map_icon_wrap">
                                         <FontAwesomeIcon icon={faArrowRight} shake />
