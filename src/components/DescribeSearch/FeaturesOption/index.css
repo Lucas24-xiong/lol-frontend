@@ -1,43 +1,16 @@
-.option_container button{
-    border: 1px solid white;
-    border-radius:10px;
-    font-family: cursive;
-}
-.option_container button:hover{
-    background-color: #8248ad;
-    color: white;
-}
-div.option_container.row{
-    width: 100%;
-    margin-top: 30px;
-}
-div.option_container.row div{
-    display: flex;
-    justify-content: space-evenly;
-}
-.btn_feature{
-    background-color: #8248ad;
-}
+
 .operation_container{
     display: flex;
-    position: absolute;
-    top: 70%;
-    right: 5%;
-    height: 15%;
     justify-content: space-evenly;
 }
 .operation_container button{
     background-color: #dbbb82;
     font-family: cursive;
-    height: 100%;
-    line-height: 100%;
 }
 .operation_container button:hover{
     background-color: #eece97;
 }
-.btn_feature.btn:disabled{
-    background-color: #8248ad;
-}
+
 .operation_container button.btn:disabled{
     background-color: #dbbb82;
 }
@@ -52,9 +25,24 @@ div.option_container.row div{
         margin-bottom: 80px;
     }
 }
-
-
 .option_item{
-    display: flex;
-    justify-content: space-between;
+    margin-bottom: 20px;
 }
+
+@media screen and (max-width:768px ){
+    .option_item{
+        display: block;
+    }
+}
+@media screen and (min-width:768px ){
+    .option_item{
+        display: flex;
+        justify-content: space-between;
+    }
+}
+#option_question{ 
+    padding: 20px;
+    color: white;
+    font-size: 1.1rem;
+}
+
