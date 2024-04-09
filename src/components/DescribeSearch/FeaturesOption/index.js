@@ -99,7 +99,32 @@ function FeaturesOption() {
                                 return <Row key={index}>
                                     <Col>
                                         <Form>
-                                            <div>
+                                            <div className='option_item'>
+                                                <Form.Label>{item}</Form.Label>
+                                                <Form.Check
+                                                    inline
+                                                    label="Yes"
+                                                    name={index}
+                                                    type="radio"
+                                                />
+                                                <Form.Check
+                                                    name={index}
+                                                    inline
+                                                    label="No"
+                                                    type="radio"
+                                                />
+                                            </div>
+                                        </Form>
+                                    </Col>
+                                </Row>
+                            })
+                        }
+                        {
+                            first_three_question.map((item, index) => {
+                                return <Row key={index}>
+                                    <Col>
+                                        <Form>
+                                            <div className='option_item'>
                                                 <Form.Label >{item}</Form.Label>
                                                 <Form.Check
                                                     inline
@@ -122,7 +147,7 @@ function FeaturesOption() {
 
 
                     </Col>
-                    <Col sm={9} md={{ span: 7, offset: 0 }} lg={{ span: 5, offset: 0 }} className=' justify-content-around operation_container'>
+                    <Col sm={9} md={{ span: 7, offset: 0 }} lg={{ span: 5, offset: 0 }} className='operation_container'>
                         <Button className='home_card_btn' variant="outline-light" onClick={(e) => searchHandler(e)} id='search_btn'>Search</Button>
                         <Button className='home_card_btn' variant="outline-light" onClick={(e) => refineHandler(e)}>Refine more</Button>
                         <Button className='home_card_btn' variant="outline-light" onClick={(e) => clearHandler(e)}>Clear all</Button>

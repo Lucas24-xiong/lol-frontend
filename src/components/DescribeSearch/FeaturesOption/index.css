@@ -22,8 +22,9 @@ div.option_container.row div{
     display: flex;
     position: absolute;
     top: 70%;
-    right: 15%;
+    right: 5%;
     height: 15%;
+    justify-content: space-evenly;
 }
 .operation_container button{
     background-color: #dbbb82;
@@ -50,4 +51,10 @@ div.option_container.row div{
     #feature_option_container{
         margin-bottom: 80px;
     }
+}
+
+
+.option_item{
+    display: flex;
+    justify-content: space-between;
 }
