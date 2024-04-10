@@ -4,7 +4,7 @@ import { useState, useEffect, useContext } from 'react';
 import { DescribeFeaturePageContext } from '../index'
 import featureData from '../../../assets/data/questions.json'
 function FeaturesOption() {
-    const feature_data_keys = Object.keys(FeaturesOption);
+    const feature_data_keys = Object.keys(featureData);
 
     // const { setDescribeSearchData } = useContext(DescribeFeaturePageContext);
 
@@ -21,8 +21,8 @@ function FeaturesOption() {
     const exclede = [];
     const first_three_feature = ['2 legs', 'dark eyes', 'has fur'];
     const first_three_question = ['Does it have 2 legs?', 'Does it have dark eyes? Does it have dark eyes?', 'Does it have fur?'];
-    const second_three_feature = [];
-    const second_three_question = [];
+    // const second_three_feature = [];
+    // const second_three_question = [];
 
     const findQuestionByKey = (feature_list, question_list) => {
         feature_list.forEach(item => {
@@ -66,7 +66,7 @@ function FeaturesOption() {
     }
     useEffect(() => {
         // findQuestionByKey(first_three_feature, first_three_question);
-        console.log(first_three_question)
+
     }, [])
 
     return (
@@ -78,7 +78,7 @@ function FeaturesOption() {
                             first_three_question.map((item, index) => {
                                 return <Row key={index}>
                                     <Col>
-                                        <Form>
+                                        <Form >
                                             <div className='option_item'>
                                                 <Form.Label>{item}</Form.Label>
                                                 <div>
@@ -87,6 +87,7 @@ function FeaturesOption() {
                                                         label="Yes"
                                                         name={index}
                                                         type="radio"
+                                                        // value={}
                                                     />
                                                     <Form.Check
                                                         name={index}

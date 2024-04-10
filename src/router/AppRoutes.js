@@ -1,4 +1,5 @@
-import {  Routes, Route, Navigate} from "react-router-dom";
+import {  Routes, Route, Switch, Navigate} from "react-router-dom";
+import { Suspense, lazy } from 'react';
 import Home from "../components/Home/index";
 import DescribeSearch from "../components/DescribeSearch";
 import UploadImgSearch from "../components/UploadImgSearch";

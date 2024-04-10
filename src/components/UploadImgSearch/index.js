@@ -1,4 +1,4 @@
-import { Container, Row, Col, Button, Form } from "react-bootstrap";
+import { Container, Row, Col, Button, Form, Spinner } from "react-bootstrap";
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -9,14 +9,18 @@ import { useNavigate } from 'react-router-dom';
 
 function UploadImgSearch() {
     const navigate = useNavigate();
+
     const uploadImageHandler = () => {
 
         let file_upload = document.getElementById('file_input')
-        file_upload.setAttribute('disabled',true)
+        file_upload.setAttribute('disabled', true)
         let upload_btn = document.getElementById('btn_wrap')
-        upload_btn.setAttribute('disaboled',true)
+        upload_btn.setAttribute('disaboled', true)
+        let spinner = document.getElementById('spinner_wrap')
+        let upload_icon = document.querySelector('#upload_img_btn+span')
+        spinner.style.display = 'block';
+        upload_icon.style.display = 'none';
         let file = file_upload.files[0]
-        console.log(file)
         if (!file) return
         if (!/^image\/.*/.test(file.type)) {
             alert('Please upload JPG/JPEG/PNG file')
@@ -27,8 +31,9 @@ function UploadImgSearch() {
         upload_img_btn.innerHTML = fileName
         axios.post('https://n4vy075xg1.execute-api.ap-southeast-2.amazonaws.com/default/searchByImage', file)
             .then(response => {
-                console.log(response)
+                if (!response.data[0]) throw response.data.message;
                 let name = response.data[0].name;
+
                 // let score = response.data[0].score;
                 axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
                     params: {
@@ -36,20 +41,23 @@ function UploadImgSearch() {
                     }
                 })
                     .then(response => {
-                        if (response.status === 200) {
-                            navigate('/search-ani-result', { state: { "ani_data": response.data[0] } });
-                            console.log(response)
-                        }
+                        if (!response.data[0]) throw response.data.message;
+                        navigate('/search-ani-result', { state: { "ani_data": response.data[0] } });
                     })
                     .catch(error => {
-                        console.log(error)
+                        alert(error)
+                        spinner.style.display = 'none';
+                        upload_icon.style.display = 'inline-block';
                     })
 
             })
             .catch(err => {
                 file_upload.removeAttribute('disabled')
                 upload_btn.removeAttribute('disaboled')
-                console.log(err)
+                alert(err)
+                // alert("No matches found, try outher again")
+                spinner.style.display = 'none';
+                upload_icon.style.display = 'inline-block';
             })
     }
 
@@ -82,6 +90,15 @@ function UploadImgSearch() {
                                 </span>
                                 <span>
                                     <FontAwesomeIcon icon={faArrowUpFromBracket} />
+                                </span>
+                                <span id="spinner_wrap">
+                                <Spinner
+                                    as="span"
+                                    animation="border"
+                                    size="sm"
+                                    role="status"
+                                    aria-hidden="true"
+                                />
                                 </span>
                             </Button>
                         </div>

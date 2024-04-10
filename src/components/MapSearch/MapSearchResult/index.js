@@ -9,7 +9,7 @@ function MapSearchResult() {
     // console.log(postcode)
 
     const option = {
-        center: ['-37.9145', '145.1275'],
+        center: [-37.9145, 145.1275],
         zoom: 6,
         view: 'Auto',
         authOptions: {
