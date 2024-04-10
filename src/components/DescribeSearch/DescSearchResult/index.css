@@ -4,6 +4,7 @@
 .result_ani_img img{
     width: 100%;
     border-radius: 5px;
+    height: 100%;
 }
 
 .result_ani_img img:hover{ 
