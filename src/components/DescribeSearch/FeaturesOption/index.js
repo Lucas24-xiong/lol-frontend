@@ -13,14 +13,11 @@ function FeaturesOption() {
     // const [secondFeature, setSecondFeature] = useState('');
     // const [thirdFeature, setThirdFeature] = useState('');
 
-    // const [fourthFeature, setFourthFeature] = useState('');
-    // const [fifthFeature, setFifthFeature] = useState('');
-    // const [sixthFeature, setSixthFeature] = useState('');
-
     const inclde = [];
     const exclede = [];
-    const first_three_feature = ['2 legs', 'dark eyes', 'has fur'];
-    const first_three_question = ['Does it have 2 legs?', 'Does it have dark eyes? Does it have dark eyes?', 'Does it have fur?'];
+    
+    // const describe_question_list = ['Does it have 2 legs?', 'Does it have dark eyes?', 'Does it have fur?'];
+    
     // const second_three_feature = [];
     // const second_three_question = [];
 
@@ -65,8 +62,17 @@ function FeaturesOption() {
         // console.log("clear")
     }
     useEffect(() => {
-        // findQuestionByKey(first_three_feature, first_three_question);
-
+        const describe_feature = feature_data_keys.map(item=>{
+            return {
+                "feature":item,
+                "question":featureData[item]
+            }
+        })
+        const describe_feature_list = ['2 legs', 'dark eyes', 'has fur'];
+        const hha = describe_feature.filter(item=>{
+            return describe_feature_list.includes(item.feature)
+        })
+        console.log(hha)
     }, [])
 
     return (
@@ -75,7 +81,7 @@ function FeaturesOption() {
                 <Row>
                     <Col id='option_question' sm={{ span: 10, offset: 1 }} md={{ span: 12, offset: 0 }} lg={{ span: 10, offset: 1 }}>
                         {
-                            first_three_question.map((item, index) => {
+                            [].map((item, index) => {
                                 return <Row key={index}>
                                     <Col>
                                         <Form >
