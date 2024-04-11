@@ -19,9 +19,6 @@ function HomeImgList() {
                         </div>
                     </Col>
                 </Row>
-                <Row className='justify-content-between'>
-                    
-                </Row>
             </Container>
         </>
     )

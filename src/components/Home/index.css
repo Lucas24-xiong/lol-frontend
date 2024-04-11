@@ -48,6 +48,14 @@
     padding-top: 26.25%;
 }
 
+#koala_img{
+    margin: 40px auto;
+    background-image: url('/public/asset/home_img/painting_koala.png');
+    background-size: cover;
+    background-position: center;
+    padding-top: 26.25%;  
+}
+
 @media screen and (max-width: 991px) {
     #img_list img {
         width: 100%;
