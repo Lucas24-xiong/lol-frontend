@@ -1,11 +1,15 @@
 import './index.css'
-import { Container, Row, Col, Card } from 'react-bootstrap';
+import { Container, Row, Col, Card, Spinner } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import {useContext} from "react";
-import {DescribeFeaturePageContext} from '../index'
+import { useContext, useState } from "react";
+import { DescribeFeaturePageContext } from '../index'
 function DescSearchResult() {
     const { describeSearchData } = useContext(DescribeFeaturePageContext);
     const animal_list = describeSearchData;
+    const [spinner_flag, setSpinnerFlag] = useState(true)
+    const imgOnLoad = ()=>{
+        setSpinnerFlag(false)
+    }
     return (
         <>
             <Container>
@@ -19,10 +23,17 @@ function DescSearchResult() {
                         animal_list.map((item, index) => {
                             return <Col key={index}>
                                 <Link
-                                    to='/search-ani-result' state= {{ ani_data: item}}  > 
+                                    to='/search-ani-result' state={{ ani_data: item }}  >
                                     <Card>
                                         <Card.Body>
-                                            <img src={item.url} />
+                                            {spinner_flag && <Spinner animation="border" role="status">
+                                            </Spinner>}
+                                            <img
+                                                src={item.url}
+                                                alt={item.name}
+                                                onLoad={imgOnLoad}
+                                                style={{ display: spinner_flag ? 'none' : 'block' }}
+                                            />
                                         </Card.Body>
                                     </Card>
                                 </Link>

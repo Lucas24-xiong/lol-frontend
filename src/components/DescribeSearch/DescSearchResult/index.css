@@ -10,9 +10,15 @@
 .result_ani_img img:hover{ 
     transform: scale(1.1);
 }
-
+.result_ani_img .card{
+    height: 180px;
+}
 .result_ani_img .card-body{
     padding: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .result_ani_img{
     padding-bottom: 40px;

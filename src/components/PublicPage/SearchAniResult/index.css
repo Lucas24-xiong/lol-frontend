@@ -16,14 +16,14 @@ div#result_ani_text > div{
     left: 0%;
     text-align: center;
     font-weight: 650;
-    font-size: 2.3rem;
+    font-size: 1.9rem;
     color: #2B2038;
 }
 .search_result_ani_img .card{
-    width: 100%;
+    width: 85%;
     margin-top: 50px;
     position: relative;
-    right: 20px;
+    right: -25px;
     border-radius: 10%;
     animation: result_img_animation 3s linear 0s infinite alternate-reverse;
 }
@@ -94,12 +94,12 @@ div#result_ani_text > div{
 
 @media screen and (max-width: 1200px) {
     div#result_ani_text > div{
-        font-size: 1.8rem;
+        font-size: 1.5rem;
     } 
 }
 @media screen and (max-width: 992px) {
     div#result_ani_text > div{
-        font-size: 1.5rem;
+        font-size: 1.3rem;
     } 
 }
 @media screen and (max-width: 768px) {
