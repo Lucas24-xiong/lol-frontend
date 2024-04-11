@@ -32,12 +32,12 @@ function FeaturesOption() {
         let newValue = e.target.value
         old_feature_data_for_search[index] = newValue;
         setFeatureDateForSearch([...old_feature_data_for_search])
-        if(old_feature_data_for_search.length === describe_feature_list.length){
-            old_feature_data_for_search.forEach(item => {
-                if (!item) {
+        if (old_feature_data_for_search.length === describe_feature_list.length) {
+            for (let index = 0; index < old_feature_data_for_search.length; index++) {
+                if (!old_feature_data_for_search[index]) {
                     return;
                 }
-            })
+            }
             setSearchDisabledFlag(false);
             setRefineDisabledFlag(true);
         }
@@ -63,9 +63,9 @@ function FeaturesOption() {
                 if (!response.data[0]) throw response.data.message;
                 setDescribeSearchData(response.data)
                 const tem_feature_list = []
-                response.data.forEach(data_item=>{
-                    data_item.characteristics.forEach(item=>{
-                        if(!tem_feature_list.includes(item)){
+                response.data.forEach(data_item => {
+                    data_item.characteristics.forEach(item => {
+                        if (!tem_feature_list.includes(item)) {
                             tem_feature_list.push(item)
                         }
                     })
@@ -76,18 +76,17 @@ function FeaturesOption() {
                 alert(err)
                 clearHandler()
             })
-        
     }
 
     const refineHandler = () => {
         setRefineDisabledFlag(true)
         const tem_list = []
-        respons_feature_data.forEach(item=>{
-            if(!include.concat(exclude).includes(item) && tem_list.length < 3){
+        respons_feature_data.forEach(item => {
+            if (!include.concat(exclude).includes(item) && tem_list.length < 3) {
                 tem_list.push(item)
             }
         })
-        if(tem_list.length === 0){
+        if (tem_list.length === 0) {
             alert("No more features to refine!")
             return;
         }
@@ -105,6 +104,7 @@ function FeaturesOption() {
         setInclude([]);
         setExclude([]);
         setFeatureDateForSearch([])
+        setDescribeSearchData([])
     }
 
     useEffect(() => {

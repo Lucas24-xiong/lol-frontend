@@ -21,8 +21,9 @@ function DescribeSearch() {
                         <FeaturesOption />
                     </Row>
                 </Container>
-                <BottomImg />
+                
                 <DescSearchResult />
+                <BottomImg />
             </DescribeFeaturePageContext.Provider>
         </>
     )
