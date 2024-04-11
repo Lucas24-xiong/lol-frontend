@@ -80,7 +80,7 @@ function UploadImgSearch() {
                     </Col>
                 </Row>
                 <Row id="mid_upload" >
-                    <Col md={{ span: 5, offset: 4 }} sm={{ span: 7, offset: 3 }} xs={{ span: 7, offset: 3 }} lg={{ span: 4, offset: 5 }}>
+                    <Col md={{ span: 5, offset: 2 }} sm={{ span: 7, offset: 0 }} xs={{ span: 7, offset: 0 }} lg={{ span: 4, offset: 3 }}>
                         <div id="upload_wrap">
                             <Form.Group >
                                 <Form.Control type="file" size="sm" id="file_input" onChange={uploadImageHandler} accept=".jpg, .jpeg, .png" />
@@ -93,23 +93,23 @@ function UploadImgSearch() {
                                     <FontAwesomeIcon icon={faArrowUpFromBracket} />
                                 </span>
                                 <span id="spinner_wrap">
-                                <Spinner
-                                    as="span"
-                                    animation="border"
-                                    size="sm"
-                                    role="status"
-                                    aria-hidden="true"
-                                />
+                                    <Spinner
+                                        as="span"
+                                        animation="border"
+                                        size="sm"
+                                        role="status"
+                                        aria-hidden="true"
+                                    />
                                 </span>
                             </Button>
                         </div>
                     </Col>
+                    <Col id="download_wrap" >
+                        <DownloadImage imageUrl="https://inaturalist-open-data.s3.amazonaws.com/photos/345605781/large.png" fileName="regent_honeyeater.jpg" />
+                    </Col>
                 </Row>
                 <Row>
-                <div style={{display: 'flex', alignItems: 'center',justifyContent: 'center',marginTop: '30px'}}>
-                    If you don't have a picture of your own, click <DownloadImage imageUrl="https://inaturalist-open-data.s3.amazonaws.com/photos/345605781/large.png" fileName="regent_honeyeater.jpg" />
-                    to download a sample image. 
-                </div>
+
                 </Row>
             </Container>
             <BottomImg />

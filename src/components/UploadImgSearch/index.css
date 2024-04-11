@@ -62,3 +62,9 @@ div#top_text > div{
         font-size: 1.5rem;
     } 
 }
+
+#download_wrap{
+    position: relative;
+    cursor: pointer;
+    margin-top: 60px;
+}

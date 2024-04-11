@@ -1,4 +1,7 @@
 import React from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCloudArrowDown } from '@fortawesome/free-solid-svg-icons';
+import { Button } from 'react-bootstrap'
 
 const DownloadImage = ({ imageUrl, fileName }) => {
   const handleDownload = () => {
@@ -17,9 +20,11 @@ const DownloadImage = ({ imageUrl, fileName }) => {
 
   return (
     // <button onClick={handleDownload}>Download Image</button>
-    <span style={{ textDecoration: 'underline', cursor: 'pointer',marginLeft:'5px',marginRight:'5px',}} onClick={handleDownload}>
-       here 
-    </span>
+    <Button onClick={handleDownload} variant="light">
+      Sample&nbsp;
+      <FontAwesomeIcon icon={faCloudArrowDown} shake />
+      &nbsp;image
+    </Button>
   );
 };
 
