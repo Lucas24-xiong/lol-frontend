@@ -1,5 +1,5 @@
 import './index.css'
-import { Container, Row, Col, Card, Button } from 'react-bootstrap';
+import { Container, Row, Col, Card, Button, Spinner } from 'react-bootstrap';
 import BottomImg from '../BottomImg';
 import { useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
@@ -7,25 +7,28 @@ import axios from 'axios'
 function SearchAniResult() {
     const { state } = useLocation();
     const [animal_result, setAnimalResult] = useState(state && state.ani_data || {})
+    const [spinner_flag, setSpinnerFlag] = useState(true)
+    const imgOnLoad = () => {
+        setSpinnerFlag(false)
+    }
     // const animal_result = state && state.ani_data || {};
-    useEffect(()=>{
-    
-        if(state.ani_name){
+    useEffect(() => {
+
+        if (state.ani_name) {
             axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
-                    params: {
-                        "name": state.ani_name
-                    }
-                })
+                params: {
+                    "name": state.ani_name
+                }
+            })
                 .then(response => {
                     if (!response.data[0]) throw response.data.message;
-                    console.log(response.data)
                     setAnimalResult(response.data[0])
                 })
                 .catch(error => {
                     alert(error)
                 })
         }
-    },[])
+    }, [])
 
     return (
         <>
@@ -47,7 +50,10 @@ function SearchAniResult() {
                     <Col className='search_result_ani_img' lg={{ span: 3, offset: 0 }} md={{ span: 5, offset: 5 }} sm={{ span: 6, offset: 4 }} xs={{ span: 7, offset: 4 }}>
                         <Card>
                             <Card.Body>
-                                <img src={animal_result.url} />
+                                {spinner_flag && <Spinner animation="border" role="status">
+                                </Spinner>}
+                                <img src={animal_result.url} onLoad={imgOnLoad}
+                                    style={{ display: spinner_flag ? 'none' : 'block' }} />
                             </Card.Body>
                         </Card>
                     </Col>
@@ -56,18 +62,18 @@ function SearchAniResult() {
                 <Row>
                     <Col id='ani_desc_fetures_text'>
                         <ul>
-                                <li>
-                                    Animale Name: {animal_result.name}
-                                </li>
-                                <li>
-                                    Common Name: {animal_result.common_name}
-                                </li>
-                                <li>
-                                    EPBC Status: {animal_result.epbc_status}
-                                </li>
-                                <li>
-                                    Recommended Actions: {animal_result.recommended_actions}
-                                </li>
+                            <li>
+                                Animal Name: {animal_result.name}
+                            </li>
+                            <li>
+                                Common Name: {animal_result.common_name}
+                            </li>
+                            <li>
+                                EPBC Status: {animal_result.epbc_status}
+                            </li>
+                            <li>
+                                Recommended Actions: {animal_result.recommended_actions}
+                            </li>
                         </ul>
                     </Col>
                 </Row>
