@@ -11,8 +11,8 @@ function SearchCard() {
                             <Card.Body>
                                 <Card.Title>Image Search</Card.Title>
                                 <Card.Text>
-                                    Upload an image of the animal you would like to know more
-                                    about and we will identify it!!
+                                    Upload a pic of the animal you've spotted and let us 
+                                    unravel its identity for you! It's like having your own personal wildlife detective!
                                 </Card.Text>
                                 <Link to='upload-img-search'>
                                     <Button className='home_card_btn'>
@@ -27,8 +27,8 @@ function SearchCard() {
                             <Card.Body>
                                 <Card.Title>Descriptive Search</Card.Title>
                                 <Card.Text>
-                                    Describe the animal you would like to know more about,
-                                    and we will identify it for you!!
+                                    Let's Play Detective! Describe the animal you're curious about and we'll uncover 
+                                    its identity for you. It's like having your own personal wildlife investigator!
                                 </Card.Text>
                                 <Link to='describe-search'>
                                     <Button className='home_card_btn'>Describe an animal</Button>
@@ -41,8 +41,8 @@ function SearchCard() {
                             <Card.Body>
                                 <Card.Title>Map Search</Card.Title>
                                 <Card.Text>
-                                    Map Search See all the animals present in
-                                    your next trip location to make it worth your time!!
+                                    Map your wildlife adventure! Discover all the animals 
+                                    awaiting your next trip destination and make every moment count!
                                 </Card.Text>
                                 <Link to='map-search'>
                                     <Button className='home_card_btn'>Map Search</Button>

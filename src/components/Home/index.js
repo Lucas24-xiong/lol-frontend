@@ -14,7 +14,7 @@ function Home() {
                 <Row className='justify-content-between'>
                     <Col >
                         <h2 id='home_subheader'>
-                            So what do we do ?
+                            Explore the Victorian fauna!
                         </h2>
                     </Col>
                 </Row>
