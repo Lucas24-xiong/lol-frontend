@@ -4,6 +4,7 @@ import BottomImg from '../BottomImg';
 import { useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios'
+import { Link } from 'react-router-dom';
 function SearchAniResult() {
     const { state } = useLocation();
     const [animal_result, setAnimalResult] = useState(state && state.ani_data || {})
@@ -12,11 +13,8 @@ function SearchAniResult() {
         setSpinnerFlag(false)
     }
     // const animal_result = state && state.ani_data || {};
-    const findAnimal = () => {
-        console.log(animal_result)
-    }
-    useEffect(() => {
 
+    useEffect(() => {
         if (state.ani_name) {
             axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
                 params: {
@@ -83,9 +81,11 @@ function SearchAniResult() {
                 <Row>
                     <Col className='text-center'>
                         <div >
-                            <Button className='home_learn_btn' variant="success" style={{ marginLeft: '20%' }} onClick={findAnimal}>
+                            <Link to='/test-map' state={{ locations: animal_result.sightings_coords }}>
+                            <Button className='home_learn_btn' variant="success" style={{ marginLeft: '20%' }}>
                                 WHERE IS THIS ANIMAL FOUND
                             </Button>
+                            </Link>
                         </div>
                     </Col>
                 </Row>
