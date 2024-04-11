@@ -23,7 +23,7 @@ function DescSearchResult() {
                         animal_list.map((item, index) => {
                             return <Col key={index}>
                                 <Link
-                                    to='/search-ani-result' state={{ ani_data: item }}  >
+                                    to='/search-ani-result' state={{ ani_name: item.name }}  >
                                     <Card>
                                         <Card.Body>
                                             {spinner_flag && <Spinner animation="border" role="status">

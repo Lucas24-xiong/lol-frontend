@@ -29,6 +29,9 @@ div#result_ani_text > div{
 }
 .search_result_ani_img .card-body{
     padding: 0;   
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .search_result_ani_img img{
     width: 100%;
