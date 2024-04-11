@@ -32,8 +32,6 @@ function FeaturesOption() {
         let newValue = e.target.value
         old_feature_data_for_search[index] = newValue;
         setFeatureDateForSearch([...old_feature_data_for_search])
-        console.log(old_feature_data_for_search)
-        console.log(describe_feature_list)
         if (old_feature_data_for_search.length === describe_feature_list.length) {
             for (let index = 0; index < old_feature_data_for_search.length; index++) {
                 if (!old_feature_data_for_search[index]) {
@@ -78,7 +76,6 @@ function FeaturesOption() {
                 alert(err)
                 clearHandler()
             })
-
     }
 
     const refineHandler = () => {

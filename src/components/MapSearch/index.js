@@ -42,12 +42,9 @@ function MapSearch() {
                                     </span>
                                 </Button>
                             </Form.Group>
-                            
-
                         </div>
                     </Col>
                 </Row>
-
             </Container>
             <BottomImg />
         </>

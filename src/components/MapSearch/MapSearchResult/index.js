@@ -10,8 +10,8 @@ function MapSearchResult() {
 
     const option = {
         center: [-37.9145, 145.1275],
-        zoom: 6,
-        view: 'Auto',
+        zoom: 20,
+        // view: 'Auto',
         authOptions: {
 
             authType: AuthenticationType.subscriptionKey,
@@ -46,12 +46,6 @@ function MapSearchResult() {
                                             properties={{
                                                 title: marker.title
                                             }}
-                                        //   options={{
-                                        //     iconOptions: {
-                                        //       image: 'marker-blue', /
-                                        //       
-                                        //     }
-                                        //   }}
                                         />
                                     ))}
                                 </AzureMap>

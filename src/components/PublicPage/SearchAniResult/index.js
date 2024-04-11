@@ -12,6 +12,9 @@ function SearchAniResult() {
         setSpinnerFlag(false)
     }
     // const animal_result = state && state.ani_data || {};
+    const findAnimal = () => {
+        console.log(animal_result)
+    }
     useEffect(() => {
 
         if (state.ani_name) {
@@ -47,7 +50,7 @@ function SearchAniResult() {
                             </div>
                         </div>
                     </Col>
-                    <Col className='search_result_ani_img' lg={{ span: 3, offset: 0 }} md={{ span: 5, offset: 5 }} sm={{ span: 6, offset: 4 }} xs={{ span: 7, offset: 4 }}>
+                    <Col className='search_result_ani_img' lg={{ span: 3, offset: 0 }} md={{ span: 5, offset: 6 }} sm={{ span: 6, offset: 4 }} xs={{ span: 7, offset: 4 }}>
                         <Card>
                             <Card.Body>
                                 {spinner_flag && <Spinner animation="border" role="status">
@@ -80,7 +83,7 @@ function SearchAniResult() {
                 <Row>
                     <Col className='text-center'>
                         <div >
-                            <Button className='home_learn_btn' variant="success" style={{ marginLeft: '2%' }}>
+                            <Button className='home_learn_btn' variant="success" style={{ marginLeft: '20%' }} onClick={findAnimal}>
                                 WHERE IS THIS ANIMAL FOUND
                             </Button>
                         </div>
