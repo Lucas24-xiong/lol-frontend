@@ -4,25 +4,8 @@ import BottomImg from '../BottomImg';
 import { useLocation } from 'react-router-dom';
 function SearchAniResult() {
     const { state } = useLocation();
-    const animal_result = state && state.ani_data || {
-        "name": "xxxxx",
-        "characteristics": [
-            "4 legs",
-            "brown body",
-            "grey body",
-            "brown belly",
-            "grey belly"
-        ],
-        "url": '/asset/home_img/koala.jpg'
-    };
-    const ani_text_list = ['Kangaroo attacks are rare, but not unheard of.',
-        'Their powerful kicks can cause severe bruising and internal injuries.',
-        `If a kangaroo attacks,keep an eye on it and get away as quickly as possible while keeping low in a crouch, 
-    because the kangaroo is less likely to give chase. If the attack persists and you can\'t escape,
-     drop down low, curl into a ball, protect your head with your arms and call for help.`,
-        'Do not walk directly towards a kangaroo.'
+    const animal_result = state && state.ani_data || {};
 
-    ]
     return (
         <>
             <Container id="search_result_container">
@@ -52,13 +35,18 @@ function SearchAniResult() {
                 <Row>
                     <Col id='ani_desc_fetures_text'>
                         <ul>
-                            {
-                                ani_text_list.map((item,index) => {
-                                    return <li key={index}>
-                                        {item}
-                                    </li>
-                                })
-                            }
+                                <li>
+                                    Animale Name: {animal_result.name}
+                                </li>
+                                <li>
+                                    Common Name: {animal_result.common_name}
+                                </li>
+                                <li>
+                                    EPBC Status: {animal_result.epbc_status}
+                                </li>
+                                <li>
+                                    Recommended Actions: {animal_result.recommended_actions}
+                                </li>
                         </ul>
                     </Col>
                 </Row>
