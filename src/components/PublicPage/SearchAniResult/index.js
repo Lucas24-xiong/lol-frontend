@@ -2,9 +2,30 @@ import './index.css'
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import BottomImg from '../BottomImg';
 import { useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import axios from 'axios'
 function SearchAniResult() {
     const { state } = useLocation();
-    const animal_result = state && state.ani_data || {};
+    const [animal_result, setAnimalResult] = useState(state && state.ani_data || {})
+    // const animal_result = state && state.ani_data || {};
+    useEffect(()=>{
+    
+        if(state.ani_name){
+            axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
+                    params: {
+                        "name": state.ani_name
+                    }
+                })
+                .then(response => {
+                    if (!response.data[0]) throw response.data.message;
+                    console.log(response.data)
+                    setAnimalResult(response.data[0])
+                })
+                .catch(error => {
+                    alert(error)
+                })
+        }
+    },[])
 
     return (
         <>
