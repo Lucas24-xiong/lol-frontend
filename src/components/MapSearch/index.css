@@ -63,3 +63,19 @@ div#map_top_text > div{
         font-size: 1.5rem;
     } 
 }
+
+
+
+
+
+/* css for testMap conponent */
+#map_container{
+    width: 60%;
+    margin: 0 auto;
+    height: 800px;
+    border-radius: 10px;
+}
+
+#map_container img{
+    /* display: none; */
+}

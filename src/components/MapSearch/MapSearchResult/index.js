@@ -10,7 +10,7 @@ function MapSearchResult() {
 
     const option = {
         center: [-37.9145, 145.1275],
-        zoom: 20,
+        zoom: 10,
         // view: 'Auto',
         authOptions: {
 
@@ -21,10 +21,10 @@ function MapSearchResult() {
 
     const markers = [
         
-        {
-            position: ['-37.9145', '145.1275'],
-            title: "Los Angeles"
-        }
+        // {
+        //     position: ['-37.9145', '145.1275'],
+        //     title: "Los Angeles"
+        // }
     ];
 
 
