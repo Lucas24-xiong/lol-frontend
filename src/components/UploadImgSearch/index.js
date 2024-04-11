@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpFromBracket } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import DownloadImage from './DownloadImage';
 
 
 function UploadImgSearch() {
@@ -104,7 +105,12 @@ function UploadImgSearch() {
                         </div>
                     </Col>
                 </Row>
-
+                <Row>
+                <div style={{display: 'flex', alignItems: 'center',justifyContent: 'center',marginTop: '30px'}}>
+                    If you don't have a picture of your own, click <DownloadImage imageUrl="https://inaturalist-open-data.s3.amazonaws.com/photos/345605781/large.png" fileName="regent_honeyeater.jpg" />
+                    to download a sample image. 
+                </div>
+                </Row>
             </Container>
             <BottomImg />
         </>
