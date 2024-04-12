@@ -1,6 +1,6 @@
 import './index.css'
 import { Container, Row, Col, Button, Form } from "react-bootstrap";
-import { useState, useEffect, useContext } from 'react';
+import { useState, useContext } from 'react';
 import { DescribeFeaturePageContext } from '../index'
 import featureData from '../../../assets/data/questions.json'
 import axios from 'axios';
@@ -106,10 +106,6 @@ function FeaturesOption() {
         setFeatureDateForSearch([])
         setDescribeSearchData([])
     }
-
-    useEffect(() => {
-
-    }, [])
 
     return (
         <>

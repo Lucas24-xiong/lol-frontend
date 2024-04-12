@@ -82,7 +82,7 @@ function SearchAniResult() {
                     <Col className='text-center'>
                         <div >
                             <Link to='/test-map' state={{ locations: animal_result.sightings_coords }}>
-                            <Button className='home_learn_btn' variant="success" style={{ marginLeft: '20%' }}>
+                            <Button className='home_learn_btn' variant="success" >
                                 WHERE IS THIS ANIMAL FOUND
                             </Button>
                             </Link>
