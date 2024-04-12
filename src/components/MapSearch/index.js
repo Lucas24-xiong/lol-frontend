@@ -6,8 +6,10 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { useNavigate } from "react-router-dom";
 function MapSearch() {
     let navigate = useNavigate();
+    // postcode input 
     const postcodeClickHandler = (event) => {
         let postcode = document.getElementById('postcode_input').value
+        // vadilation of postcode
         if(!/^\d{3,4}$/.test(postcode)){
             alert("Please input 3~4 digital postcode")
             return;

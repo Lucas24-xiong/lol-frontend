@@ -5,17 +5,20 @@ import { DescribeFeaturePageContext } from '../index'
 import featureData from '../../../assets/data/questions.json'
 import axios from 'axios';
 function FeaturesOption() {
-    const { setDescribeSearchData } = useContext(DescribeFeaturePageContext);
-    const feature_data_keys = Object.keys(featureData);
-    const [respons_feature_data, setResponsFeatureData] = useState(feature_data_keys)
-    const [feature_data_for_search, setFeatureDateForSearch] = useState([])
-    const [describe_feature_list, setDsecribeFeatureList] = useState(['2 legs', 'dark eyes', 'has fur'])
-    const [radio_disabled_flag, setRadioDisabledFlag] = useState(false);
+    const { setDescribeSearchData } = useContext(DescribeFeaturePageContext);  //get data from context
+    const feature_data_keys = Object.keys(featureData);  // get object all keys
+    const [respons_feature_data, setResponsFeatureData] = useState(feature_data_keys)  //store response data of features
+    const [feature_data_for_search, setFeatureDateForSearch] = useState([])  // store the features of user selected
+    const [describe_feature_list, setDsecribeFeatureList] = useState(['2 legs', 'dark eyes', 'has fur'])  // initial features data for questions
+    // store the disabled property for radio, search, refine, clear button
+    const [radio_disabled_flag, setRadioDisabledFlag] = useState(false);  
     const [search_disabled_flag, setSearchDisabledFlag] = useState(true)
     const [refine_disabled_flag, setRefineDisabledFlag] = useState(true)
+    // store the user selected feature data
     const [include, setInclude] = useState([])
     const [exclude, setExclude] = useState([])
 
+    // process the json data to proper structure
     const describe_feature = feature_data_keys.map(item => {
         return {
             "feature": item,
@@ -23,15 +26,19 @@ function FeaturesOption() {
         }
     })
 
+    // filter data to display
     const describe_feature_data = describe_feature.filter(item => {
         return describe_feature_list.includes(item.feature)
     })
 
+    // click radio
     const radioAnswerHandler = (e, index) => {
+        // tem store the old data 
         const old_feature_data_for_search = feature_data_for_search;
-        let newValue = e.target.value
+        let newValue = e.target.value   // get the user selected option
         old_feature_data_for_search[index] = newValue;
-        setFeatureDateForSearch([...old_feature_data_for_search])
+        setFeatureDateForSearch([...old_feature_data_for_search])  // reset feature_data_for_search
+        //confirm user answered all question
         if (old_feature_data_for_search.length === describe_feature_list.length) {
             for (let index = 0; index < old_feature_data_for_search.length; index++) {
                 if (!old_feature_data_for_search[index]) {
@@ -43,11 +50,13 @@ function FeaturesOption() {
         }
     }
 
-
+    // search button clicked
     const searchHandler = () => {
+        // disabled radio and searchbutton and undisabled refine button
         setRadioDisabledFlag(true)
         setSearchDisabledFlag(true);
         setRefineDisabledFlag(false);
+        // distinguish user answer
         feature_data_for_search.forEach(item => {
             if (item.startsWith('no')) {
                 exclude.push(item.split('-')[1])
@@ -55,14 +64,17 @@ function FeaturesOption() {
                 include.push(item)
             }
         })
+        // send request
         axios.post('https://ur22rqp2me.execute-api.ap-southeast-2.amazonaws.com/default/searchByDescription-staging', {
             'include': include,
             'exclude': exclude
         })
             .then(response => {
+                // process response data
                 if (!response.data[0]) throw response.data.message;
                 setDescribeSearchData(response.data)
                 const tem_feature_list = []
+                // contact array and keep unique for the response features
                 response.data.forEach(data_item => {
                     data_item.characteristics.forEach(item => {
                         if (!tem_feature_list.includes(item)) {
@@ -78,24 +90,28 @@ function FeaturesOption() {
             })
     }
 
+    // click refine button 
     const refineHandler = () => {
         setRefineDisabledFlag(true)
         const tem_list = []
+
+        // process the logical when number of features less than 3
         respons_feature_data.forEach(item => {
             if (!include.concat(exclude).includes(item) && tem_list.length < 3) {
                 tem_list.push(item)
             }
         })
+        // when feature all are displayed
         if (tem_list.length === 0) {
             alert("No more features to refine!")
             return;
         }
-
         setDsecribeFeatureList(tem_list)
         setRadioDisabledFlag(false)
         setFeatureDateForSearch([])
     }
 
+    // click clear all button reset the display type
     const clearHandler = () => {
         setDsecribeFeatureList(['2 legs', 'dark eyes', 'has fur']);
         setRadioDisabledFlag(false);

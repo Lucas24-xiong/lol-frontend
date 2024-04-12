@@ -11,8 +11,9 @@ import DownloadImage from './DownloadImage';
 function UploadImgSearch() {
     const navigate = useNavigate();
 
+    // click upload button event handler
     const uploadImageHandler = () => {
-
+        // hide input or not 
         let file_upload = document.getElementById('file_input')
         file_upload.setAttribute('disabled', true)
         let upload_btn = document.getElementById('btn_wrap')
@@ -21,8 +22,10 @@ function UploadImgSearch() {
         let upload_icon = document.querySelector('#upload_img_btn+span')
         spinner.style.display = 'block';
         upload_icon.style.display = 'none';
+        // get input file for the request
         let file = file_upload.files[0]
         if (!file) return
+        // file type limit
         if (!/^image\/.*/.test(file.type)) {
             alert('Please upload JPG/JPEG/PNG file')
             return
@@ -30,22 +33,24 @@ function UploadImgSearch() {
         let fileName = file.name
         let upload_img_btn = document.getElementById('upload_img_btn')
         upload_img_btn.innerHTML = fileName
+        //send request to backend to get data
         axios.post('https://n4vy075xg1.execute-api.ap-southeast-2.amazonaws.com/default/searchByImage', file)
             .then(response => {
                 if (!response.data[0]) throw response.data.message;
                 let name = response.data[0].name;
-
-                // let score = response.data[0].score;
+                // send reqeust abagin by name
                 axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
                     params: {
                         "name": name
                     }
                 })
                     .then(response => {
+                        // error handler  throw error
                         if (!response.data[0]) throw response.data.message;
                         navigate('/search-ani-result', { state: { "ani_data": response.data[0] } });
                     })
                     .catch(error => {
+                        // error handler
                         alert(error)
                         spinner.style.display = 'none';
                         upload_icon.style.display = 'inline-block';
@@ -53,6 +58,7 @@ function UploadImgSearch() {
 
             })
             .catch(err => {
+                // error handler
                 file_upload.removeAttribute('disabled')
                 upload_btn.removeAttribute('disaboled')
                 alert(err)

@@ -6,6 +6,7 @@ import { DescribeFeaturePageContext } from '../index'
 function DescSearchResult() {
     const { describeSearchData } = useContext(DescribeFeaturePageContext);
     const animal_list = describeSearchData;
+    // set spinner when image loading
     const [spinner_flag, setSpinnerFlag] = useState(true)
     const imgOnLoad = ()=>{
         setSpinnerFlag(false)

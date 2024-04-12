@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import "./index.css"
 
 function Header() {
+    // add active css style for nav bar
     const navClickHandler = (e) => {
         const nav_link = document.querySelectorAll('.nav-link')
         nav_link.forEach(item => {

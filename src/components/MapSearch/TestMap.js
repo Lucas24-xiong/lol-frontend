@@ -13,16 +13,18 @@ import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
 
 function TestMap() {
     const { state } = useLocation();
+    // get animal data from state
     const [locations, setAnimalResult] = useState(state && state.locations || [])
+    // process data to this structure
     const positions = locations.map(item => {
         return {
             lat: item.lat,
             lng: item.lon
         }
     })
-
+    // set map center to the first marker
     const center = positions[0]
-
+    // the loading status of map
     const { isLoaded } = useJsApiLoader({
         id: 'google-map-script',
         googleMapsApiKey: "AIzaSyDnZHCNVuYH8lZSMZtuHzJ4677eUi6AE8w"
@@ -30,6 +32,7 @@ function TestMap() {
 
     const [map, setMap] = useState(null)
 
+    // onload event
     const onLoad = useCallback(function callback(map) {
         // Only fit bounds if there are valid positions
         if (positions.length > 0) {

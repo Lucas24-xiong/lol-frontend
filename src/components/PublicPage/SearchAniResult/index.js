@@ -7,13 +7,14 @@ import axios from 'axios'
 import { Link } from 'react-router-dom';
 function SearchAniResult() {
     const { state } = useLocation();
+    // get data from state
     const [animal_result, setAnimalResult] = useState(state && state.ani_data || {})
-    const [spinner_flag, setSpinnerFlag] = useState(true)
+    const [spinner_flag, setSpinnerFlag] = useState(true)  // status of sponner
+    // img onload event
     const imgOnLoad = () => {
         setSpinnerFlag(false)
     }
-    // const animal_result = state && state.ani_data || {};
-
+    // send request when component mount
     useEffect(() => {
         if (state.ani_name) {
             axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {

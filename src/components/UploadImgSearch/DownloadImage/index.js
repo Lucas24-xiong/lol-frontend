@@ -4,11 +4,13 @@ import { faCloudArrowDown } from '@fortawesome/free-solid-svg-icons';
 import { Button } from 'react-bootstrap'
 
 const DownloadImage = ({ imageUrl, fileName }) => {
+  // download image handler
   const handleDownload = () => {
+    // fetch action
     fetch(imageUrl)
-      .then((response) => response.blob())
+      .then((response) => response.blob())  
       .then((blob) => {
-        const url = window.URL.createObjectURL(new Blob([blob]));
+        const url = window.URL.createObjectURL(new Blob([blob])); // transfer data to blob type
         const link = document.createElement('a');
         link.href = url;
         link.setAttribute('download', fileName);
@@ -19,7 +21,6 @@ const DownloadImage = ({ imageUrl, fileName }) => {
   };
 
   return (
-    // <button onClick={handleDownload}>Download Image</button>
     <Button onClick={handleDownload} variant="light">
       Sample&nbsp;
       <FontAwesomeIcon icon={faCloudArrowDown} shake />
