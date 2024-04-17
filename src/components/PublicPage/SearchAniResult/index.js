@@ -22,14 +22,14 @@ function SearchAniResult() {
     // send request when component mount
     useEffect(() => {
         if (state.ani_name) {
-            axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
+            axios.get('https://q1zo471as6.execute-api.ap-southeast-2.amazonaws.com/default/getAnimal', {
                 params: {
                     "name": state.ani_name
                 }
             })
                 .then(response => {
-                    if (!response.data[0]) throw response.data.message;
-                    setAnimalResult(response.data[0])
+                    if (response.data.message) throw response.data.message;
+                    setAnimalResult(response.data)
                     setFindAniLocationBtnFlag(false)
                 })
                 .catch(error => {
