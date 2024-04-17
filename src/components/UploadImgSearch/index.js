@@ -17,7 +17,7 @@ function UploadImgSearch() {
         let file_upload = document.getElementById('file_input')
         file_upload.setAttribute('disabled', true)
         let upload_btn = document.getElementById('btn_wrap')
-        upload_btn.setAttribute('disaboled', true)
+        upload_btn.setAttribute('disabled', true)
         let spinner = document.getElementById('spinner_wrap')
         let upload_icon = document.querySelector('#upload_img_btn+span')
         spinner.style.display = 'block';
@@ -89,7 +89,7 @@ function UploadImgSearch() {
                     <Col md={{ span: 5, offset: 2 }} sm={{ span: 7, offset: 0 }} xs={{ span: 7, offset: 0 }} lg={{ span: 4, offset: 3 }}>
                         <div id="upload_wrap">
                             <Form.Group >
-                                <Form.Control type="file" size="sm" id="file_input" onChange={uploadImageHandler} accept=".jpg, .jpeg, .png" />
+                                <Form.Control type="file" title="" size="sm" id="file_input" onChange={uploadImageHandler} accept=".jpg, .jpeg, .png" />
                             </Form.Group>
                             <Button variant="light" id="btn_wrap">
                                 <span id="upload_img_btn">
