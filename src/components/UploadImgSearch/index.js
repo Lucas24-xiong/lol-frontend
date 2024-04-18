@@ -47,7 +47,7 @@ function UploadImgSearch() {
                     .then(response => {
                         // error handler  throw error
                         if (response.data.message) throw response.data.message;
-                        navigate('/search-ani-result', { state: { "ani_data": response.data } });
+                        navigate('/search-ani-result', { state: { ani_data: response.data } });
                     })
                     .catch(error => {
                         // error handler

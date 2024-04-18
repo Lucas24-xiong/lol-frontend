@@ -29,3 +29,12 @@
 input.form-control:focus{
     box-shadow: none;
 }
+.dropdown-menu.show{
+    background-color: #314A38;
+}
+.navbar-nav .nav-link.show{
+    color: #0da9fd;
+}
+.dropdown-toggle::after{
+    display: none;
+}

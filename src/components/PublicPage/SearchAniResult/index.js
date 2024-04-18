@@ -14,6 +14,7 @@ function SearchAniResult() {
     // img onload event
     const imgOnLoad = () => {
         setSpinnerFlag(false)
+        setFindAniLocationBtnFlag(false)
     }
     //find animal location 
     const findLocationHandler = () => {
@@ -30,7 +31,6 @@ function SearchAniResult() {
                 .then(response => {
                     if (response.data.message) throw response.data.message;
                     setAnimalResult(response.data)
-                    setFindAniLocationBtnFlag(false)
                 })
                 .catch(error => {
                     alert(error)
