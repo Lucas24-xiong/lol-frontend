@@ -2,7 +2,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faOtter } from '@fortawesome/free-solid-svg-icons';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { Form, InputGroup, Container, Nav, Navbar, Row, Col } from 'react-bootstrap';
+import { Form, InputGroup, Container, Nav, Navbar, Row, Col, NavDropdown } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import "./index.css"
 
@@ -34,10 +34,15 @@ function Header() {
                                 <Navbar.Collapse id="responsive-navbar-nav">
                                     <Nav className="me-auto my-2 my-md-0">
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
-                                        {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/search-ani-result">Map Search</Link> */}
+
+                                        <NavDropdown title="Fauna Search" id="navbarScrollingDropdown" >
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
+                                        </NavDropdown>
+
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Animal Attack</Link>
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Iteartion3</Link>
                                     </Nav>
                                 </Navbar.Collapse>
                             </Col>
