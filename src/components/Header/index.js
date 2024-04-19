@@ -52,7 +52,7 @@ function Header() {
                                     <Nav className="me-auto my-2 my-md-0">
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
                                         {/* title should be a object, so use a <></> to enclose it */}
-                                        <NavDropdown title={<>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></>} id="navbarScrollingDropdown" onClick={(e) => navClickHandler(e)} >
+                                        <NavDropdown title={<>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></>} id="navbarScrollingDropdown"  >
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
@@ -63,7 +63,6 @@ function Header() {
                                     </Nav>
                                 </Navbar.Collapse>
                             </Col>
-                            {/* </Router> */}
                         </Row>
                         <Col sm={{ span: 12 }} md={{ span: 8, offset: 2 }} lg={{ span: 3, offset: 0 }} >
                             <InputGroup size="sm">
