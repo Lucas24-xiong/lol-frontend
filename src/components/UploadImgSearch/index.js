@@ -38,23 +38,8 @@ function UploadImgSearch() {
             .then(response => {
                 if (!response.data[0]) throw response.data.message;
                 let name = response.data[0].name;
-                // send reqeust abagin by name
-                axios.get('https://q1zo471as6.execute-api.ap-southeast-2.amazonaws.com/default/getAnimal', {
-                    params: {
-                        "name": name
-                    }
-                })
-                    .then(response => {
-                        // error handler  throw error
-                        if (response.data.message) throw response.data.message;
-                        navigate('/search-ani-result', { state: { ani_data: response.data } });
-                    })
-                    .catch(error => {
-                        // error handler
-                        alert(error)
-                        spinner.style.display = 'none';
-                        upload_icon.style.display = 'inline-block';
-                    })
+                // navigate to search result page and transmit a state param ani_name
+                navigate('/search-ani-result', { state: { ani_name: name } });
 
             })
             .catch(err => {

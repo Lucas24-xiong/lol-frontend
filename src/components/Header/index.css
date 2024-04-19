@@ -31,10 +31,17 @@ input.form-control:focus{
 }
 .dropdown-menu.show{
     background-color: #314A38;
+    padding: 0;
 }
 .navbar-nav .nav-link.show{
     color: #0da9fd;
 }
 .dropdown-toggle::after{
     display: none;
+}
+.dropdown-menu.show a{
+    white-space: nowrap;
+}
+.dropdown-menu.show a:not(:last-child){
+    border-bottom: 1px solid white;
 }

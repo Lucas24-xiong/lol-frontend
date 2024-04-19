@@ -8,7 +8,7 @@ function SearchAniResult() {
     const { state } = useLocation();
     let navigate = useNavigate();
     // get data from state
-    const [animal_result, setAnimalResult] = useState((state && state.ani_data) || {})
+    const [animal_result, setAnimalResult] = useState({})
     const [spinner_flag, setSpinnerFlag] = useState(true)  // status of sponner
     const [findAniLocationBtnFlag, setFindAniLocationBtnFlag] = useState(true)
     // img onload event
