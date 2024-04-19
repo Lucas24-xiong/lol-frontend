@@ -50,7 +50,7 @@ function SearchAniResult() {
                                 <br />
                                 The animal is &nbsp;
                                 <span style={{ color: 'rgba(5, 113, 87, 1)' }}>
-                                    {animal_result.name}
+                                    {animal_result.common_name}
                                 </span> !!
                             </div>
                         </div>

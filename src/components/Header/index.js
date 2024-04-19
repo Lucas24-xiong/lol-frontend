@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass, faOtter, faCaretDown } from '@fortawesome/free-solid-svg-icons';
 import { Form, InputGroup, Container, Nav, Navbar, Row, Col, NavDropdown } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import "./index.css"
 import axios from 'axios'
 
@@ -15,7 +15,12 @@ function Header() {
         nav_link.forEach(item => {
             item.className = "nav-link"
         })
-        e.target.className = "nav-link active"
+        if(e.target.tagName !== 'A'){  // avoid add class name to a svg or path tag
+            let navgationDropDownNode = document.getElementById('navbarScrollingDropdown')
+            navgationDropDownNode.className = "nav-link active"
+        }else{
+            e.target.className = "nav-link active"
+        }
     }
     // search by name function
     const searchAnimalByName = (e) => {
@@ -32,6 +37,10 @@ function Header() {
             alert(err)
         })
     }
+
+    useEffect(()=>{
+        let navDropDownTag
+    },[])
 
     return (
         <div id='header_contariner'>
@@ -52,7 +61,7 @@ function Header() {
                                     <Nav className="me-auto my-2 my-md-0">
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
                                         {/* title should be a object, so use a <></> to enclose it */}
-                                        <NavDropdown title={<>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></>} id="navbarScrollingDropdown"  >
+                                        <NavDropdown title={<>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></>} id="navbarScrollingDropdown" onClick={(e) => navClickHandler(e)} >
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
@@ -63,6 +72,7 @@ function Header() {
                                     </Nav>
                                 </Navbar.Collapse>
                             </Col>
+                            {/* </Router> */}
                         </Row>
                         <Col sm={{ span: 12 }} md={{ span: 8, offset: 2 }} lg={{ span: 3, offset: 0 }} >
                             <InputGroup size="sm">
