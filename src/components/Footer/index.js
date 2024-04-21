@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faOtter } from '@fortawesome/free-solid-svg-icons';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { Form, InputGroup, Container, Nav, Navbar, Row, Col } from 'react-bootstrap';
+import { Form, InputGroup, Container, Nav, Navbar, Row, Col, NavbarCollapse } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import "./index.css"
 
@@ -16,49 +16,39 @@ function Footer() {
     }
 
     return (
-        <div id='header_contariner'>
             <Navbar collapseOnSelect expand="md">
-                <Container className='text-center justify-content-around'>
-                    <Row md="auto" className="align-items-center justify-content-md-between justify-content-sm-center" style={{ width: "100%" }}>
-                        <Row md="auto" className="align-items-center justify-content-start justify-content-" >
-                            <Col style={{ textAlign: 'left' }} >
-                                <Link to="/">
-                                    <Navbar.Brand >
-                                        <FontAwesomeIcon icon={faOtter} bounce />
-                                    </Navbar.Brand>
-                                </Link>
-                            </Col>
-                            <Col style={{ textAlign: 'right', padding: 0 }}>
-                                <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" />
-                                <Navbar.Collapse id="responsive-navbar-nav">
-                                    <Nav className="me-auto my-2 my-md-0">
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
-                                        {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/search-ani-result">Map Search</Link> */}
-                                    </Nav>
-                                </Navbar.Collapse>
-                            </Col>
-                            {/* </Router> */}
-                        </Row>
-                        <Col sm={{ span: 12 }} md={{ span: 8, offset: 2 }} lg={{ span: 3, offset: 0 }} >
-                            <Form>
-                                <InputGroup size="sm">
-                                    <InputGroup.Text id="inputGroup-sizing-sm">
-                                        <FontAwesomeIcon icon={faMagnifyingGlass} beat />
-                                    </InputGroup.Text>
-                                    <Form.Control
-                                        placeholder="Search for animals"
-                                        aria-label="search animal"
-                                    />
-                                </InputGroup>
-                            </Form>
-                        </Col>
-                    </Row>
+                <Container className='text-center justify-content-around' id='footer_container'>
+                    <Col class='footer_column'>
+                        <div class='footer_text'>Fauna in a Flash</div>
+                        <div class='footer_text'>Fauna in a Flash is a comprehensive website designed to 
+                        assist new international students in Victoria by providing concise yet thorough information 
+                        on local fauna. Our platform offers valuable insights into both indigenous species and potential 
+                        hazards, ensuring a safe and infomred experience in encountering Victoria's diverse wildlife.</div>
+                    </Col>
+                    <Col class='footer_column'>
+                        <div class='footer_text'>Our Services</div>
+                        {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" /> */}
+                        <Nav>
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
+                        </Nav>
+                        <Nav>
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
+                        </Nav>
+                        <Nav>
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
+                        </Nav>
+                    </Col>
+                    <Col class='footer_column'>
+                        <div class='footer_text'>Explore More</div>
+                        <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" />
+                        {/* <Navbar.Collapse id="responsive-navbar-nav"> */}
+                        <Nav className="me-auto my-2 my-md-0">
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
+                        </Nav>
+                        {/* </Navbar.Collapse> */}
+                    </Col>
                 </Container>
             </Navbar>
-        </div>
     )
 }
 
