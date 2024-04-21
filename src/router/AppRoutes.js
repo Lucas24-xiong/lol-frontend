@@ -7,6 +7,7 @@ import MapSearch from "../components/MapSearch";
 import SearchAniResult from "../components/PublicPage/SearchAniResult";
 import MapSearchResult from "../components/MapSearch/MapSearchResult";
 import TestMap from "../components/MapSearch/TestMap.js";
+import References from "../components/References"
 
 
 function AppRoutes() {
@@ -20,6 +21,7 @@ function AppRoutes() {
                 <Route path ="/search-ani-result"  element={<SearchAniResult/>} />
                 <Route path ="/map-search-result/:postcode?"  element={<MapSearchResult/>} />
                 <Route path ="/test-map"  element={<TestMap/>} />
+                <Route path ="/references" element={<References/>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
       //    </BrowserRouter>

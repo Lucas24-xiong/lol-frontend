@@ -40,12 +40,12 @@ function Footer() {
                     </Col>
                     <Col class='footer_column'>
                         <div class='footer_text'>Explore More</div>
-                        <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" />
-                        {/* <Navbar.Collapse id="responsive-navbar-nav"> */}
-                        <Nav className="me-auto my-2 my-md-0">
+                        <Nav>
                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
                         </Nav>
-                        {/* </Navbar.Collapse> */}
+                        <Nav>
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link>
+                        </Nav>
                     </Col>
                 </Container>
             </Navbar>
