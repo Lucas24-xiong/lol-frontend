@@ -16,11 +16,8 @@ function SafetyInfo() {
     function success(pos) {
         var crd = pos.coords;
         
-        return crd.latitude
-        console.log("Your current position is:");
-        console.log(`Latitude : ${crd.latitude}`);
-        console.log(`Longitude: ${crd.longitude}`);
-        console.log(`More or less ${crd.accuracy} meters.`);
+        // navigate to hospital info page and pass current pos coords
+        navigate('/hospital-info', {state: {lat: crd.latitude, lon: crd.longitude}});
     }
       
     function errors(err) {
@@ -50,7 +47,6 @@ function SafetyInfo() {
           } else {
             alert("Sorry Not available!");
           }
-        navigate('/hospital-info');
     }
 
     return (
