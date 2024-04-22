@@ -7,10 +7,6 @@ import BottomImg from '../PublicPage/BottomImg';
 
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
 
-
-
-
-
 function TestMap() {
     const { state } = useLocation();
     // get animal data from state
@@ -48,7 +44,8 @@ function TestMap() {
         setMap(null)
     }, [])
     return isLoaded ? (
-        <GoogleMap
+        <div style={{paddingBottom:'50px'}}>
+            <GoogleMap
             center={center}
             zoom={5}
             onLoad={onLoad}
@@ -62,6 +59,7 @@ function TestMap() {
                 />
             ))}
         </GoogleMap>
+        </div>
     ) : <></>
 }
 export default TestMap;

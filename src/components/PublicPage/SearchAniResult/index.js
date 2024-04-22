@@ -1,30 +1,36 @@
 import './index.css'
 import { Container, Row, Col, Card, Button, Spinner } from 'react-bootstrap';
 import BottomImg from '../BottomImg';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios'
-import { Link } from 'react-router-dom';
 function SearchAniResult() {
     const { state } = useLocation();
+    let navigate = useNavigate();
     // get data from state
-    const [animal_result, setAnimalResult] = useState(state && state.ani_data || {})
+    const [animal_result, setAnimalResult] = useState({})
     const [spinner_flag, setSpinnerFlag] = useState(true)  // status of sponner
+    const [findAniLocationBtnFlag, setFindAniLocationBtnFlag] = useState(true)
     // img onload event
     const imgOnLoad = () => {
         setSpinnerFlag(false)
+        setFindAniLocationBtnFlag(false)
+    }
+    //find animal location 
+    const findLocationHandler = () => {
+        navigate('/test-map', { state: { locations: animal_result.sightings_coords } });
     }
     // send request when component mount
     useEffect(() => {
         if (state.ani_name) {
-            axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
+            axios.get('https://q1zo471as6.execute-api.ap-southeast-2.amazonaws.com/default/getAnimal', {
                 params: {
                     "name": state.ani_name
                 }
             })
                 .then(response => {
-                    if (!response.data[0]) throw response.data.message;
-                    setAnimalResult(response.data[0])
+                    if (response.data.message) throw response.data.message;
+                    setAnimalResult(response.data)
                 })
                 .catch(error => {
                     alert(error)
@@ -38,13 +44,13 @@ function SearchAniResult() {
                 <Row  >
                     <Col lg={9} md={10} sm={11}>
                         <div id="result_ani_text">
-                            <img src="/asset/layout_img/result_text.jpg" />
+                            <img alt='' src="/asset/layout_img/result_text.jpg" />
                             <div>
                                 We found it!
                                 <br />
                                 The animal is &nbsp;
                                 <span style={{ color: 'rgba(5, 113, 87, 1)' }}>
-                                    {animal_result.name}
+                                    {animal_result.common_name}
                                 </span> !!
                             </div>
                         </div>
@@ -54,7 +60,7 @@ function SearchAniResult() {
                             <Card.Body>
                                 {spinner_flag && <Spinner animation="border" role="status">
                                 </Spinner>}
-                                <img src={animal_result.url} onLoad={imgOnLoad}
+                                <img src={animal_result.url} alt='animal_result.name' onLoad={imgOnLoad}
                                     style={{ display: spinner_flag ? 'none' : 'block' }} />
                             </Card.Body>
                         </Card>
@@ -82,11 +88,9 @@ function SearchAniResult() {
                 <Row>
                     <Col className='text-center'>
                         <div >
-                            <Link to='/test-map' state={{ locations: animal_result.sightings_coords }}>
-                            <Button className='home_learn_btn' variant="success" >
+                            <Button className='home_learn_btn' variant="success" disabled={findAniLocationBtnFlag} onClick={findLocationHandler} >
                                 WHERE IS THIS ANIMAL FOUND
                             </Button>
-                            </Link>
                         </div>
                     </Col>
                 </Row>
