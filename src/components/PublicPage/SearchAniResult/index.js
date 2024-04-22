@@ -20,6 +20,13 @@ function SearchAniResult() {
     const findLocationHandler = () => {
         navigate('/animal-location-result', { state: { locations: animal_result.sightings_coords } });
     }
+
+    // get safety info
+    //find animal location 
+    const getSafetyInfoHandler= () => {
+        navigate('/safety-info', { state: { ani_name: animal_result.common_name } });
+    }
+
     // send request when component mount
     useEffect(() => {
         if (state.ani_name) {
@@ -92,9 +99,13 @@ function SearchAniResult() {
                                 WHERE IS THIS ANIMAL FOUND
                             </Button>
                         </div>
+                        <div >
+                            <Button className='home_learn_btn' variant="success" disabled={findAniLocationBtnFlag} onClick={getSafetyInfoHandler} >
+                                WHAT TO DO IF I HAVE BEEN ATTACKED?
+                            </Button>
+                        </div>
                     </Col>
                 </Row>
-
             </Container>
             <BottomImg />
         </>
