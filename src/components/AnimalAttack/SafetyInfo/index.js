@@ -1,6 +1,6 @@
-function GetSafe() {
+function SafetyInfo() {
     return (
-        <div class='text'>This is the GetSafe information page!</div>
+        <div class='text'>This is the SafetyInfo information page!</div>
     )
 }
-export default GetSafe;
+export default SafetyInfo;

@@ -24,7 +24,7 @@ function AnimalAttack() {
             if (!response.data[0]) throw response.data.message;
                 let name = response.data[0].name;
                 // navigate to search result page and transmit a state param ani_name
-                navigate('/get-safe', { state: { ani_name: name } });
+                navigate('/safety-info', { state: { ani_name: name } });
         })
         .catch(err=>{
             alert(err)
