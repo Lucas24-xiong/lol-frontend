@@ -1,7 +1,6 @@
 import './index.css'
-import { Container, Row, Col, Card, Spinner } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
-import { useContext, useState } from "react";
+import { Container, Row } from 'react-bootstrap';
+import { useContext } from "react";
 import { DescribeFeaturePageContext } from '../index'
 import AnimalCard from '../../PublicPage/AnimalCard';
 function DescSearchResult() {

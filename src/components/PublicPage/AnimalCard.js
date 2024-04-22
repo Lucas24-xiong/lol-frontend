@@ -12,7 +12,7 @@ function AnimalCard(props) {
         <>
             <Col>
                 <Link className='animal_search_card'
-                    to='/search-ani-result' state={{ ani_name: item.name }}  >
+                    to='/search-ani-result' state={{ ani_name: item.name || item.common_name}}  >
                     <Card>
                         <Card.Body>
                             {spinner_flag && <Spinner animation="border" role="status">
@@ -26,7 +26,7 @@ function AnimalCard(props) {
                         </Card.Body>
                     </Card>
                     <h4>
-                        {item.name}
+                        {item.name || item.common_name}
                     </h4>
                 </Link>
             </Col>

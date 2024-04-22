@@ -9,6 +9,7 @@ import MapSearchResult from "../components/MapSearch/MapSearchResult";
 import References from "../components/References"
 import AnimalAttack from "../components/AnimalAttack/"
 import AnimalLocationResult from "../components/MapSearch/AnimalLocationResult.js";
+import NameSearchResult from "../components/NameSearchResult/NameSearchResult.js";
 
 
 function AppRoutes() {
@@ -24,6 +25,7 @@ function AppRoutes() {
                 <Route path ="/references" element={<References/>} />
                 <Route path ="/animal-attack" element={<AnimalAttack/>} />
                 <Route path ="/animal-location-result"  element={<AnimalLocationResult/>} />
+                <Route path ="/name-search-result"  element={<NameSearchResult/>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
       //    </BrowserRouter>
