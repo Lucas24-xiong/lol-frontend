@@ -8,6 +8,7 @@ import SearchAniResult from "../components/PublicPage/SearchAniResult";
 import MapSearchResult from "../components/MapSearch/MapSearchResult";
 import References from "../components/References"
 import AnimalAttack from "../components/AnimalAttack/"
+import GetSafe from "../components/AnimalAttack/GetSafe"
 import AnimalLocationResult from "../components/MapSearch/AnimalLocationResult.js";
 
 
@@ -23,6 +24,7 @@ function AppRoutes() {
                 <Route path ="/map-search-result/:postcode?"  element={<MapSearchResult/>} />
                 <Route path ="/references" element={<References/>} />
                 <Route path ="/animal-attack" element={<AnimalAttack/>} />
+                <Route path ="/get-safe" element={<GetSafe/>} />
                 <Route path ="/animal-location-result"  element={<AnimalLocationResult/>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
