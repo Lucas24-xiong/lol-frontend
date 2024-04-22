@@ -69,7 +69,7 @@ function Header() {
                                         </NavDropdown>
 
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Iteration3</Link>
+                                        {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Iteration3</Link> */}
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link>
                                     </Nav>
                                 </Navbar.Collapse>
