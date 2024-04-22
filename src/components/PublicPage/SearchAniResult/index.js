@@ -4,6 +4,7 @@ import BottomImg from '../BottomImg';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios'
+
 function SearchAniResult() {
     const { state } = useLocation();
     let navigate = useNavigate();
@@ -22,7 +23,6 @@ function SearchAniResult() {
     }
 
     // get safety info
-    //find animal location 
     const getSafetyInfoHandler= () => {
         navigate('/safety-info', { state: { ani_name: animal_result.common_name } });
     }
