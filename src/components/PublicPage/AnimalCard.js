@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import {  useState } from "react";
 import {Col, Card, Spinner } from 'react-bootstrap';
 function AnimalCard(props) {
-    const {item} = props
+    const {item,index} = props
     // set spinner when image loading
     const [spinner_flag, setSpinnerFlag] = useState(true)
     const imgOnLoad = () => {
@@ -10,7 +10,7 @@ function AnimalCard(props) {
     }
     return (
         <>
-            <Col>
+            <Col key={index}>
                 <Link className='animal_search_card'
                     to='/search-ani-result' state={{ ani_name: item.name || item.common_name}}  >
                     <Card>

@@ -10,7 +10,7 @@ function NameSearchAnimal() {
     const handleOnSelect = (item) => {
         axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
             params: {
-                name: item||item.name
+                name: item.name || item
             }
         })
             .then(response => {
@@ -24,18 +24,9 @@ function NameSearchAnimal() {
 
     const handleOnEnter = (e) => {
         if(e.code === "Enter"){
-        let animal_name = document.querySelector('.search_name input').value
-            handleOnSelect(animal_name)
+        let animal_name = document.querySelector('.search_name input').value.trim()
+            handleOnSelect(animal_name)  // transmit item
         }
-    }
-
-
-    const formatResult = (item) => {
-        return (
-            <>
-                <span style={{ display: 'block', textAlign: 'left' }}>{item.name}</span>
-            </>
-        )
     }
 
     return (
@@ -43,7 +34,6 @@ function NameSearchAnimal() {
             <ReactSearchAutocomplete
                 items={animalNameData}
                 onSelect={handleOnSelect}
-                formatResult={formatResult}
                 placeholder="Search Animal"
                 className='search_name'
             />

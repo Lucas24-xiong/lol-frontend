@@ -6,10 +6,11 @@
 
 import React from 'react';
 import { GoogleMap, LoadScript, StandaloneSearchBox } from '@react-google-maps/api';
+import { useLocation } from 'react-router-dom';
 
 const containerStyle = {
   width: '80%',
-  height: '500px',
+  height: '100vh',
   margin: '20px auto'
 };
 
@@ -19,6 +20,8 @@ const center = {
 };
 
 function MapSearchResult() {
+  const {state} = useLocation();
+  console.log(state.map_result_data)
   const [map, setMap] = React.useState(null);
   const [searchBox, setSearchBox] = React.useState(null);
 
