@@ -12,6 +12,7 @@
 }
 .result_ani_img .card{
     height: 180px;
+    margin-bottom: 10px;
 }
 .result_ani_img .card-body{
     padding: 0;
@@ -22,4 +23,21 @@
 }
 .result_ani_img{
     padding-bottom: 40px;
+}
+
+a.animal_search_card{
+    text-decoration: none;
+    text-align: center;
+    color: white;
+}
+
+a.animal_search_card > h4{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+a.animal_search_card > h4:hover{
+    white-space: normal;
+    overflow: visible;
 }

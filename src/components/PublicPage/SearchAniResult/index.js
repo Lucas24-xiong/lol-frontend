@@ -18,7 +18,7 @@ function SearchAniResult() {
     }
     //find animal location 
     const findLocationHandler = () => {
-        navigate('/test-map', { state: { locations: animal_result.sightings_coords } });
+        navigate('/animal-location-result', { state: { locations: animal_result.sightings_coords } });
     }
     // send request when component mount
     useEffect(() => {

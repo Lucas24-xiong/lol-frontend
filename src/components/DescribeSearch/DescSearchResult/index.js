@@ -8,7 +8,7 @@ function DescSearchResult() {
     const animal_list = describeSearchData;
     // set spinner when image loading
     const [spinner_flag, setSpinnerFlag] = useState(true)
-    const imgOnLoad = ()=>{
+    const imgOnLoad = () => {
         setSpinnerFlag(false)
     }
     return (
@@ -19,11 +19,11 @@ function DescSearchResult() {
                         <img id='mid_text' src='/asset/describe_img/sub_title.jpg' />
                     </Col>
                 </Row>
-                <Row className='result_ani_img' xs={2} md={4} lg={6} xl={8} >
+                <Row className='result_ani_img' xl={4}  lg={4} md={4} xs={2} >
                     {
                         animal_list.map((item, index) => {
                             return <Col key={index}>
-                                <Link
+                                <Link className='animal_search_card'
                                     to='/search-ani-result' state={{ ani_name: item.name }}  >
                                     <Card>
                                         <Card.Body>
@@ -37,6 +37,9 @@ function DescSearchResult() {
                                             />
                                         </Card.Body>
                                     </Card>
+                                    <h4>
+                                        {item.name}
+                                    </h4>
                                 </Link>
                             </Col>
                         })
