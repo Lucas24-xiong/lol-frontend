@@ -18,14 +18,14 @@ function Footer() {
     return (
             <Navbar collapseOnSelect expand="md">
                 <Container className='text-center justify-content-around' id='footer_container'>
-                    <Col class='footer_column'>
+                    <Col class='footer_column' id='footer_description'>
                         <div class='footer_text'>Fauna in a Flash</div>
                         <div class='footer_text'>Fauna in a Flash is a comprehensive website designed to 
                         assist new international students in Victoria by providing concise yet thorough information 
                         on local fauna. Our platform offers valuable insights into both indigenous species and potential 
                         hazards, ensuring a safe and infomred experience in encountering Victoria's diverse wildlife.</div>
                     </Col>
-                    <Col class='footer_column'>
+                    <Col class='footer_column' id='footer_services'>
                         <div class='footer_text'>Our Services</div>
                         {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" /> */}
                         <Nav>
@@ -38,7 +38,7 @@ function Footer() {
                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
                         </Nav>
                     </Col>
-                    <Col class='footer_column'>
+                    <Col class='footer_column' id='footer_explore'>
                         <div class='footer_text'>Explore More</div>
                         <Nav>
                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
