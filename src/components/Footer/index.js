@@ -37,6 +37,9 @@ function Footer() {
                         <Nav>
                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
                         </Nav>
+                        <Nav>
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
+                        </Nav>
                     </Col>
                     <Col class='footer_column' id='footer_explore'>
                         <div class='footer_text'>Explore More</div>
