@@ -6,7 +6,7 @@ import './index.css'
 
 function NameSearchAnimal() {
     const navigate = useNavigate();
-    // search by name function
+    // search by name function when select recommendation name
     const handleOnSelect = (item) => {
         axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName', {
             params: {
@@ -21,7 +21,7 @@ function NameSearchAnimal() {
                 alert(err)
             })
     }
-
+    // handle enter event
     const handleOnEnter = (e) => {
         if(e.code === "Enter"){
         let animal_name = document.querySelector('.search_name input').value.trim()
@@ -31,6 +31,7 @@ function NameSearchAnimal() {
 
     return (
         <div onKeyUp={(e) => handleOnEnter(e)}>
+            {/* reference from react-search-autocomplete */}
             <ReactSearchAutocomplete
                 items={animalNameData}
                 onSelect={handleOnSelect}

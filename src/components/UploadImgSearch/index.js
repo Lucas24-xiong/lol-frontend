@@ -60,7 +60,7 @@ function UploadImgSearch() {
             <Container id="img_search_container">
                 <Row >
                     <Col>
-                        <div id="top_text">
+                        <div class="top_text">
                             <img alt="" src="/asset/layout_img/top_text_container.png" />
                             <div>
                                 Upload your snapshot!

@@ -4,6 +4,7 @@ import BottomImg from '../BottomImg';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios'
+
 function SearchAniResult() {
     const { state } = useLocation();
     let navigate = useNavigate();
@@ -20,6 +21,12 @@ function SearchAniResult() {
     const findLocationHandler = () => {
         navigate('/animal-location-result', { state: { locations: animal_result.sightings_coords } });
     }
+
+    // get safety info
+    const getSafetyInfoHandler= () => {
+        navigate('/safety-info', { state: { ani_name: animal_result.common_name } });
+    }
+
     // send request when component mount
     useEffect(() => {
         if (state.ani_name) {
@@ -92,9 +99,13 @@ function SearchAniResult() {
                                 WHERE IS THIS ANIMAL FOUND
                             </Button>
                         </div>
+                        <div >
+                            <Button className='home_learn_btn' variant="success" disabled={findAniLocationBtnFlag} onClick={getSafetyInfoHandler} >
+                                WHAT TO DO IF I HAVE BEEN ATTACKED?
+                            </Button>
+                        </div>
                     </Col>
                 </Row>
-
             </Container>
             <BottomImg />
         </>
