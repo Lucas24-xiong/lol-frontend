@@ -18,6 +18,8 @@ function AnimalLocationResult() {
             lng: item.lon
         }
     })
+
+    // these parts reference react-google-maps/api code 
     // set map center to the first marker
     const center = positions[0]
     // the loading status of map
@@ -50,7 +52,7 @@ function AnimalLocationResult() {
                 zoom={5}
                 onLoad={onLoad}
                 onUnmount={onUnmount}
-                id='map_container'
+                mapContainerClassName='map_container'
             >
                 {positions.map((position, index) => (
                     <Marker
@@ -64,6 +66,3 @@ function AnimalLocationResult() {
     ) : <></>
 }
 export default AnimalLocationResult;
-
-
-// https://console.cloud.google.com/google/maps-apis/discover/info-windows?project=plasma-datum-420408

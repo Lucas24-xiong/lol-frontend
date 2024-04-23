@@ -9,8 +9,8 @@ function References() {
         <Container id="img_search_container">
             <Row >
                 <Col>
-                    <div id="top_text">
-                        <img alt="" src="/asset/layout_img/top_text_container.png" />
+                    <div class="top_text">
+                        <img alt="" src="/asset/layout_img/top_text_container.png" style={{height:'200px'}} />
                         <div>
                             References
                         </div>

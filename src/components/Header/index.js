@@ -1,47 +1,27 @@
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass, faOtter, faCaretDown } from '@fortawesome/free-solid-svg-icons';
-import { Form, InputGroup, Container, Nav, Navbar, Row, Col, NavDropdown } from 'react-bootstrap';
+import { faOtter, faCaretDown } from '@fortawesome/free-solid-svg-icons';
+import {  Container, Nav, Navbar, Row, Col, NavDropdown } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
 import "./index.css"
-import axios from 'axios'
+
+import NameSearchAnimal from './NameSearchAnimal';
+
 
 function Header() {
-    const [searchInputNameValue, setSearchInputNameValue] = useState('')
     // add active css style for nav bar
     const navClickHandler = (e) => {
         const nav_link = document.querySelectorAll('.nav-link')
         nav_link.forEach(item => {
             item.className = "nav-link"
         })
-        if(e.target.tagName !== 'A'){  // avoid add class name to a svg or path tag
+        if (e.target.tagName !== 'A') {  // avoid add class name to a svg or path tag
             let navgationDropDownNode = document.getElementById('navbarScrollingDropdown')
             navgationDropDownNode.className = "nav-link active"
-        }else{
+        } else {
             e.target.className = "nav-link active"
         }
     }
-    // search by name function
-    const searchAnimalByName = (e) => {
-        console.log(searchInputNameValue)
-        axios.get('https://gxj62du55h.execute-api.ap-southeast-2.amazonaws.com/default/searchByName',{
-            params:{
-                name:searchInputNameValue
-            }
-        })
-        .then(response=>{
-            console.log(response)
-        })
-        .catch(err=>{
-            alert(err)
-        })
-    }
-
-    useEffect(()=>{
-        let navDropDownTag
-    },[])
-
     return (
         <div id='header_contariner'>
             <Navbar collapseOnSelect expand="md">
@@ -77,18 +57,7 @@ function Header() {
                             {/* </Router> */}
                         </Row>
                         <Col sm={{ span: 12 }} md={{ span: 8, offset: 2 }} lg={{ span: 3, offset: 0 }} >
-                            <InputGroup size="sm">
-                                <InputGroup.Text id="inputGroup-sizing-sm" onClick={searchAnimalByName}>
-                                    <FontAwesomeIcon icon={faMagnifyingGlass} beat />
-                                </InputGroup.Text>
-                                <Form.Control
-                                    placeholder="Search for animals"
-                                    aria-label="search animal"
-                                    value={searchInputNameValue}
-                                    onChange={(e) => setSearchInputNameValue(e.target.value)}
-                                    onKeyUp={ (e) => e.code == 'Enter'? searchAnimalByName(): ''}
-                                />
-                            </InputGroup>
+                            <NameSearchAnimal />
                         </Col>
                     </Row>
                 </Container>

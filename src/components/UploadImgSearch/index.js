@@ -1,4 +1,4 @@
-import { Container, Row, Col, Button, Form, Spinner } from "react-bootstrap";
+import { Container, Row, Col, Button, Form, Spinner, Alert } from "react-bootstrap";
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -6,15 +6,18 @@ import { faArrowUpFromBracket } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import DownloadImage from './DownloadImage';
+import { useState } from "react"
 
 
 function UploadImgSearch() {
     const navigate = useNavigate();
+    const [alertMessage, setAlertMessage] = useState("")
 
     // click upload button event handler
     const uploadImageHandler = () => {
         // hide input or not 
         let file_upload = document.getElementById('file_input')
+        if(file_upload.files.length == 0) return  
         file_upload.setAttribute('disabled', true)
         let upload_btn = document.getElementById('btn_wrap')
         upload_btn.setAttribute('disabled', true)
@@ -40,16 +43,15 @@ function UploadImgSearch() {
                 let name = response.data[0].name;
                 // navigate to search result page and transmit a state param ani_name
                 navigate('/search-ani-result', { state: { ani_name: name } });
-
             })
             .catch(err => {
                 // error handler
                 file_upload.removeAttribute('disabled')
-                upload_btn.removeAttribute('disaboled')
-                alert(err)
-                // alert("No matches found, try outher again")
+                upload_btn.removeAttribute('disabled')
+
                 spinner.style.display = 'none';
                 upload_icon.style.display = 'inline-block';
+                setAlertMessage(err.message|| err)
             })
     }
 
@@ -58,7 +60,7 @@ function UploadImgSearch() {
             <Container id="img_search_container">
                 <Row >
                     <Col>
-                        <div id="top_text">
+                        <div class="top_text">
                             <img alt="" src="/asset/layout_img/top_text_container.png" />
                             <div>
                                 Upload your snapshot!
@@ -94,6 +96,9 @@ function UploadImgSearch() {
                                 </span>
                             </Button>
                         </div>
+                        <Alert dismissible variant="danger" style={{ display: alertMessage ? "block" : "none" }}>
+                            {alertMessage}
+                        </Alert>
                     </Col>
                     <Col id="download_wrap" >
                         <DownloadImage imageUrl="https://inaturalist-open-data.s3.amazonaws.com/photos/345605781/large.png" fileName="regent_honeyeater.jpg" />

@@ -21,6 +21,7 @@
     "react-dom": "^18.2.0",
     "react-js-google-maps": "^1.5.2",
     "react-scripts": "^5.0.1",
+    "react-search-autocomplete": "^8.5.2",
     "react-simple-maps": "^3.0.0",
     "web-vitals": "^2.1.4"
   },

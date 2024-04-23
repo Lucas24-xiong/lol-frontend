@@ -27,17 +27,21 @@ div#map_top_text > div{
     position: relative;
     /* border-radius: 30px; */
 }
-#postcode_wrap input{
+.suburb_name{
     width: 70%;
-    height: 100%;
-    position: absolute;
-    border-radius: 20px 0 0 20px;
 }
+
+div.suburb_name .wrapper{
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+}
+
 #map_btn_wrap{
     width: 30%;
     cursor: pointer;
     position: relative;
-    top: 0;
+    top: -46px;
+    height: 46px;
     right: -70%;
     border-radius: 0 20px 20px 0;
 }
@@ -65,11 +69,8 @@ div#map_top_text > div{
 }
 
 
-
-
-
 /* css for testMap conponent */
-#map_container{
+.map_container{
     width: 60%;
     margin: 0 auto;
     height: 800px;

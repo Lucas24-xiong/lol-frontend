@@ -35,7 +35,7 @@ function AnimalAttack() {
         <Container id="img_search_container">
             <Row >
                 <Col>
-                    <div id="top_text">
+                    <div class="top_text">
                         <img alt="" src="/asset/layout_img/top_text_container.png" />
                         <div>
                             Please share the name of the animal that might have attacked you.
