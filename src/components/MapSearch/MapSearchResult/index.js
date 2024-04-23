@@ -2,6 +2,8 @@
 import { useLocation } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import BottomImg from '../../PublicPage/BottomImg';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
 
@@ -11,21 +13,25 @@ function MapSearchResult() {
 	// get animal data from state
 	const [locations, setAnimalResult] = useState(state && state.map_result_data || [])
 	// process data to this structure
-	const positions = []
-	locations.forEach(item => {
+	const positions = []   //structure [[{},{}],[{},{},{}],[{},{}]]
+	let color_generator = Math.floor(Math.random() * 256)
+	locations.forEach((item, index) => {
+		const tem_position = []
 		item.sightings_coords.forEach(combine_data => {
-			positions.push({
-				name: item.common_name,
-				location: {
-					lat: parseFloat(combine_data.lat),
-					lng: parseFloat(combine_data.lon)
-				},
-				url: item.url
+			tem_position.push({
+				lat: parseFloat(combine_data.lat),
+				lng: parseFloat(combine_data.lon)
 			})
 		})
+		positions.push({
+			name:item.common_name,
+			locations:tem_position,
+			url: item.url,
+			color:`rgb(255,${Math.min((color_generator + 10 * index), 30)},0)`
+		});
 	})
-	// set map center to the first marker
-	const center = positions[0].location
+	// set map center to the first marker  
+	const center = positions[0].locations[0]
 	// the loading status of map
 	const { isLoaded } = useJsApiLoader({
 		id: 'google-map-script',
@@ -36,15 +42,16 @@ function MapSearchResult() {
 
 	// onload event
 	const onLoad = useCallback(function callback(map) {
+		console.log(positions)
 		// Only fit bounds if there are valid positions
 		if (positions.length > 0) {
 			const bounds = new window.google.maps.LatLngBounds();
-			positions.forEach(position => bounds.extend(position.location));
+			positions[0].locations.forEach(position => bounds.extend(position));
 			map.fitBounds(bounds);
 		}
 
 		setMap(map);
-	}, [positions]);
+	}, [positions[0].locations]);
 
 	const onUnmount = useCallback(function callback(map) {
 		setMap(null)
@@ -59,16 +66,17 @@ function MapSearchResult() {
 				mapContainerClassName='map_container'
 			>
 				{positions.map((position, index) => (
-					<Marker
+					position.locations.map((item,index)=>{
+						return <Marker
 						key={index}
-						position={position.location}
+						position={item}
+						animation={window.google.maps.Animation.DROP}
 						icon={{
-							url: position.url,
-							// origin: new window.google.maps.Point(0, 0),
-							// anchor: new window.google.maps.Point(35, 70),
-							scaledSize: new window.google.maps.Size(50, 50)
+							url:'/asset/marker.svg',
+							color:"red"
 						}}
 					/>
+					})
 				))}
 			</GoogleMap>
 			<BottomImg />
