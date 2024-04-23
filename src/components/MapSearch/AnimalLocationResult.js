@@ -50,7 +50,7 @@ function AnimalLocationResult() {
                 zoom={5}
                 onLoad={onLoad}
                 onUnmount={onUnmount}
-                id='map_container'
+                mapContainerClassName='map_container'
             >
                 {positions.map((position, index) => (
                     <Marker
