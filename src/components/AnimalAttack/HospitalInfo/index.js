@@ -1,24 +1,43 @@
 import { useLocation} from 'react-router-dom';
+import {useState, useEffect} from 'react';
 import axios from 'axios';
+import './index.css'
+import { Container, Row, Col} from 'react-bootstrap';
+import BottomImg from '../../PublicPage/BottomImg';
+
 
 function HospitalInfo() {
     const {state} = useLocation();
-    const curr_lat = state.lat;
-    const curr_lon = state.lon;
+    const [hospital_info, setHospitalInfo] = useState({});
 
-    axios.get("https://j43ocsu6yi.execute-api.ap-southeast-2.amazonaws.com/default/getSafe", {params: {
-        "lat": curr_lat,
-        "lon": curr_lon}
+    useEffect(() => {
+        if (state.lat && state.lon) {
+            axios.get("https://j43ocsu6yi.execute-api.ap-southeast-2.amazonaws.com/default/getSafe", {params: {
+                "lat": state.lat,
+                "lon": state.lon}
       })
       .then((response) => {
-        console.log(response);
+        if (response.data.message) throw response.data.message;
+        setHospitalInfo(response.data);
       }, (error) => {
         console.log(error);
-      });
+      })
+    }
+    }
+    , []);
 
     return (
-       <div class='text'>This is hospital info pag!</div>
-
+        <>
+        <Container id="search_result_container">
+        <Row>
+            <Col id='ani_desc_fetures_text'> 
+                <ol type="1">
+                </ol> 
+            </Col>
+        </Row>
+    </Container>
+    <BottomImg />
+    </>
     )
 }
 export default HospitalInfo;
