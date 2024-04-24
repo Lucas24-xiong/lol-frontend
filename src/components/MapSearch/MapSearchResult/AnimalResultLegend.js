@@ -1,22 +1,39 @@
-import { Container, Col, Row } from "react-bootstrap";
+import { Container, Col, Row, Card } from "react-bootstrap";
 import './index.css'
-import { useLocation } from 'react-router-dom';
+import { v4 as uuidv4 } from "uuid";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
 
 function AnimalResultLegend(props) {
-    const {animal_map_data} = props
-    console.log(animal_map_data)
+    const { animal_map_data } = props
     return (
         <>
             <Container id="map_search_mid_text">
                 <Row>
                     <Col>
                         <div>
-                            <img src="/asset/layout_img/map_search_result_middle.png" style={{width:'100%'}} />
+                            <img src="/asset/layout_img/map_search_result_middle.png" style={{ width: '100%' }} />
                         </div>
                     </Col>
                 </Row>
                 <Row>
-
+                    <Col >
+                        {
+                            animal_map_data.map((item, index) => {
+                                return <div  key={`${index}-` + uuidv4()} className="map_legends">
+                                    <span>
+                                     <FontAwesomeIcon icon={faLocationDot} flip size="2xl" style={{color:item.color}} />
+                                    </span>
+                                    <span>
+                                        <img src={item.url} />
+                                    </span>
+                                    <span>
+                                    {item.name}
+                                    </span>
+                                    </div>
+                            })
+                        }
+                    </Col>
                 </Row>
             </Container>
         </>
