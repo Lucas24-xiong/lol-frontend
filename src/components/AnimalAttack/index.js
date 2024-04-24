@@ -27,7 +27,12 @@ function AnimalAttack() {
             .catch(err => {
                 // alert(err)
                 console.log(err);
-                setAlertMessage(err || 'An error occurred. Please try again.');
+                // setAlertMessage(err || 'An error occurred. Please try again.');
+                if(err == 'No matches found'){
+                    setAlertMessage(err)
+                }else{
+                    setAlertMessage(err.response.data.message)
+                }
             })
     }
 
@@ -35,12 +40,7 @@ function AnimalAttack() {
     const handleOnEnter = (e) => {
         if(e.code === "Enter"){
             let animal_name = document.querySelector('.animal_attack input').value.trim()
-
-            if (animal_name.length < 3) {
-                setAlertMessage('Please enter more characters to search.')
-            } else {
-                handleOnSelect(animal_name)  // transmit item
-            }
+            handleOnSelect(animal_name)  // transmit item
         }
     }
 
