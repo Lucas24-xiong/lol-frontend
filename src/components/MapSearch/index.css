@@ -73,6 +73,6 @@ div.suburb_name .wrapper{
 .map_container{
     width: 60%;
     margin: 0 auto;
-    height: 800px;
+    height: 600px;
     border-radius: 10px;
 }

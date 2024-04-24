@@ -37,21 +37,33 @@ function UploadImgSearch() {
         let upload_img_btn = document.getElementById('upload_img_btn')
         upload_img_btn.innerHTML = fileName
         //send request to backend to get data
-        axios.post('https://n4vy075xg1.execute-api.ap-southeast-2.amazonaws.com/default/searchByImage', file)
+        axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file)
             .then(response => {
-                if (!response.data[0]) throw response.data.message;
-                let name = response.data[0].name;
-                // navigate to search result page and transmit a state param ani_name
-                navigate('/search-ani-result', { state: { ani_name: name } });
+                if(response.data.model === "fallback"){  // means don't get matched response and should send request to search by calss 
+                    axios.get('https://equebi9de1.execute-api.ap-southeast-2.amazonaws.com/default/searchByClass',{
+                        params: {
+                            class : response.data.class
+                        }
+                    })
+                    .then(response=>{
+                        navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback"}});
+                    })
+                    .catch(err=>{
+                        alert(err)
+                    })
+                }else if(response.data.model === "primary"){  //get marched response
+                    let name = response.data.name;
+                    // navigate to search result page and transmit a state param ani_name
+                    navigate('/search-ani-result', { state: { ani_name: name } });
+                }
             })
             .catch(err => {
                 // error handler
                 file_upload.removeAttribute('disabled')
                 upload_btn.removeAttribute('disabled')
-
                 spinner.style.display = 'none';
                 upload_icon.style.display = 'inline-block';
-                setAlertMessage(err.message|| err)
+                setAlertMessage(err.response.data.message|| err)
             })
     }
 
@@ -60,7 +72,7 @@ function UploadImgSearch() {
             <Container id="img_search_container">
                 <Row >
                     <Col>
-                        <div class="top_text">
+                        <div className="top_text">
                             <img alt="" src="/asset/layout_img/top_text_container.png" />
                             <div>
                                 Upload your snapshot!
