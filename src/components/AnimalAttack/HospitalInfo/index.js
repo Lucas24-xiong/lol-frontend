@@ -12,7 +12,6 @@ function HospitalInfo() {
 
     useEffect(() => {
         if (state.lat && state.lon) {
-            console.log('here')
             axios.get("https://j43ocsu6yi.execute-api.ap-southeast-2.amazonaws.com/default/getSafe", {params: {
                 "lat": state.lat,
                 "lon": state.lon}
