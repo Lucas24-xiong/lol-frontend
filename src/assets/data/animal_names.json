@@ -482,5 +482,37 @@
     {
         "id": 120,
         "name": "Terek Sandpiper"
+    },
+    {
+        "id": 121,
+        "name": "Australian Magpie"
+    },
+    {
+        "id": 122,
+        "name": "Eastern Brown Snake"
+    },
+    {
+        "id": 123,
+        "name": "Eastern Grey Kangaroo"
+    },
+    {
+        "id": 124,
+        "name": "Highlands Copperhead Snake"
+    },
+    {
+        "id": 125,
+        "name": "Lowlands Copperhead Snake"
+    },
+    {
+        "id": 126,
+        "name": "Red Kangaroo"
+    },
+    {
+        "id": 127,
+        "name": "Redback Spider"
+    },
+    {
+        "id": 128,
+        "name": "Western Grey Kangaroo"
     }
 ]
