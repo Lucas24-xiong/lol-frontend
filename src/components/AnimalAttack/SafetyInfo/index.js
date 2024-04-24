@@ -68,31 +68,12 @@ function SafetyInfo() {
           }
     }
 
-    const general_safety_msg = `We are constantly adding new information in our site but unfortunately we don't have specific
-                                safety information pertaining to the animal you have encountered. Here are some general safety tips
-                                that you can follow. 
-                                If it's safe for you to do so, take a picture of the animal that attacked you.
-                                Try to get a safe distance from the animal.
-                                If you have a wound, be sure to keep it clean. 
-                                If you are experiencing any of the
-                                following symptoms:
-                                1. Rash 
-                                2. Difficulty breathing
-                                3. Intense pain at bite site
-                                4. Vomiting
-                                5. Lightheadedness/Dizziness
-                                then please contact or make your way to the nearest hospital. You can access details of the nearest hospitals
-                                by clicking the button below but you need to enable Locations in the popup or manually in the settings.`
-
-    // if safety_info string is empty, then display a generic message
-    const displayString = safety_info == "" ? general_safety_msg : safety_info;
-
     return (
         <Container>
             <Row>
             <Col id='ani_desc_fetures_text'> 
               <div class='text'>
-                {displayString}
+                {/* {displayString} */}
               </div>
             </Col>
             </Row>
