@@ -14,11 +14,15 @@ function NameSearchAnimal() {
             }
         })
             .then(response => {
-                if(response.data.message) throw response.data.message
+                if(response.data.message) throw response
                 navigate('/name-search-result', {state:{animals_result:response.data}})
             })
             .catch(err => {
-                alert(err)
+                if(err.status === 200){
+                    alert(err.data.message)
+                }else{
+                    alert(err.response.data.message)
+                }
             })
     }
     // handle enter event
