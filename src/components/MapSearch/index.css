@@ -71,7 +71,7 @@ div.suburb_name .wrapper{
 
 /* css for testMap conponent */
 .map_container{
-    width: 60%;
+    width: 80%;
     margin: 0 auto;
     height: 600px;
     border-radius: 10px;
