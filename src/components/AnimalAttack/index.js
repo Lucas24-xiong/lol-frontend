@@ -1,12 +1,15 @@
-import { Container, Row, Col} from "react-bootstrap";
+import { Container, Row, Col, Alert} from "react-bootstrap";
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import axios from 'axios';
 import animalNameData from '../../assets/data/animal_names.json'
 import { ReactSearchAutocomplete } from 'react-search-autocomplete'
 
 function AnimalAttack() {
+    const [alertMessage, setAlertMessage] = useState("")
+    const [searchTerm, setSearchTerm] = useState('');
     const navigate = useNavigate();
     // search by name function when select recommendation name
     const handleOnSelect = (item) => {
@@ -18,20 +21,41 @@ function AnimalAttack() {
             .then(response => {
                 if(response.data.message) throw response.data.message
                 // returns common name and image url
+                console.log(response.data);
                 navigate('/safety-info', {state:{animals_result:response.data}})
             })
             .catch(err => {
-                alert(err)
+                // alert(err)
+                console.log(err);
+                setAlertMessage(err || 'An error occurred. Please try again.');
             })
     }
 
     // handle enter event
     const handleOnEnter = (e) => {
         if(e.code === "Enter"){
-        let animal_name = document.querySelector('.search_name input').value.trim()
-            handleOnSelect(animal_name)  // transmit item
+            let animal_name = document.querySelector('.animal_attack input').value.trim()
+
+            if (animal_name.length < 3) {
+                setAlertMessage('Please enter more characters to search.')
+            } else {
+                handleOnSelect(animal_name)  // transmit item
+            }
         }
     }
+
+      // Handle alert dismissal
+      const handleAlertDismiss = () => {
+        setAlertMessage(""); // Clear the alert message when dismissed
+    };
+
+    const handleOnSearch = (input) => {
+        setSearchTerm(input);
+        if (input === '') {
+          setAlertMessage(''); // Clear the error when the input is empty
+        }
+      };
+
     return (
         <>
             <Container id="img_search_container">
@@ -52,10 +76,21 @@ function AnimalAttack() {
                             <ReactSearchAutocomplete
                                 items={animalNameData}
                                 onSelect={handleOnSelect}
+                                onSearch={handleOnSearch}
                                 placeholder="Search for animals"
-                                className='search_name'
+                                className='animal_attack'
                             />
                         </div>
+                        {alertMessage && ( // Ensure the alert is displayed when alertMessage has content
+                        <Alert
+                            dismissible
+                            variant="danger"
+                            onClose={handleAlertDismiss} // Dismiss the alert on user action
+                            style={{ marginTop: '10px' }} // Optional styling for better visibility
+                            >
+                            {alertMessage}
+                        </Alert>
+                        )}
                     </Col>
                 </Row>
                 <Row>
