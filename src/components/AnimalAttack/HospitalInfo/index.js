@@ -1,5 +1,5 @@
 import { useLocation} from 'react-router-dom';
-import {useState, useEffect} from 'react';
+import React, {Component, useState, useEffect} from 'react';
 import axios from 'axios';
 import './index.css'
 import { Container, Row, Col} from 'react-bootstrap';
@@ -8,10 +8,11 @@ import BottomImg from '../../PublicPage/BottomImg';
 
 function HospitalInfo() {
     const {state} = useLocation();
-    const [hospital_info, setHospitalInfo] = useState({});
+    const [hospital_info, setHospitalInfo] = useState([]);
 
     useEffect(() => {
         if (state.lat && state.lon) {
+            console.log('here')
             axios.get("https://j43ocsu6yi.execute-api.ap-southeast-2.amazonaws.com/default/getSafe", {params: {
                 "lat": state.lat,
                 "lon": state.lon}
@@ -26,17 +27,26 @@ function HospitalInfo() {
     }
     , []);
 
+
     return (
         <>
         <Container id="search_result_container">
         <Row>
             <Col id='ani_desc_fetures_text'> 
-                <ol type="1">
-                </ol> 
+            <ol type="1">
+                {hospital_info.map((obj) => (
+                    <li key={obj.name}>
+                        <strong>Name:</strong> {obj.name} <br />
+                        <strong>Contact:</strong> {obj.contact} <br />
+                        <strong>Sector:</strong> {obj.sector} <br />
+                        <strong>Distance:</strong> {obj.distance}
+                    </li>
+                ))}
+            </ol>
             </Col>
         </Row>
     </Container>
-    <BottomImg />
+    {/* <BottomImg /> */}
     </>
     )
 }

@@ -30,9 +30,9 @@ function SafetyInfo() {
               .query({ name: "geolocation" })
               .then(function (result) {
                 if (result.state === "granted") {
-                    let lat,lon = navigator.geolocation.getCurrentPosition(success);
-                    console.log(lat)
-                    console.log(result.state);
+                    navigator.geolocation.getCurrentPosition(success, errors, options);
+                    // console.log(lat)
+                    // console.log(result.state); 
                   //If granted then you can directly call your function here
                 } else if (result.state === "prompt") {
                     navigator.geolocation.getCurrentPosition(success, errors, options);
