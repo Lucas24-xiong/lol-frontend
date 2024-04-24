@@ -20,7 +20,7 @@ function SafetyInfo() {
     .then((response) => {
       if (response.data.message) throw response.data.message;
       console.log(response.data.safety_info);
-      // setAnimalName(response.data);
+      setSafetyInfo(response.data.safety_info);
     }, (error) => {
       console.log(error);
     })
@@ -33,7 +33,7 @@ function SafetyInfo() {
   .then((response) => {
     if (response.data.message) throw response.data.message;
     console.log(response.data.safety_info);
-    // setAnimalName(response.data);
+    setSafetyInfo(response.data.safety_info);
   }, (error) => {
     console.log(error);
   })
@@ -87,7 +87,7 @@ function SafetyInfo() {
             <Row>
             <Col id='ani_desc_fetures_text'> 
               <div class='text'>
-                {/* {displayString} */}
+                {safety_info}
               </div>
             </Col>
             </Row>
