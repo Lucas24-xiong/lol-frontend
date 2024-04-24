@@ -18,7 +18,8 @@ function AnimalAttack() {
         })
             .then(response => {
                 if(response.data.message) throw response.data.message
-                navigate('/name-search-result', {state:{animals_result:response.data}})
+                // returns common name and image url
+                navigate('/safety-info', {state:{animals_result:response.data}})
             })
             .catch(err => {
                 alert(err)
