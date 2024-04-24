@@ -1,7 +1,6 @@
-import { Container, Row, Col, Form, InputGroup } from "react-bootstrap";
+import { Container, Row, Col} from "react-bootstrap";
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import animalNameData from '../../assets/data/animal_names.json'
