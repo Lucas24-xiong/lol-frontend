@@ -11,9 +11,11 @@ function SafetyInfo() {
     const [safety_info, setSafetyInfo] = useState("");
     
     useEffect(() => {
-      if (state.pathname == '/safety-info') {
+      // handle when redirected from animal attack page
+      if ('animals_result' in state.state) {
+        console.log(state);
           axios.get("https://q1zo471as6.execute-api.ap-southeast-2.amazonaws.com/default/getAnimal", {params: {
-              "name":state.state['animals_result'][0]['common_name']}
+              "name":state.state['animals_result']}
     })
     .then((response) => {
       if (response.data.message) throw response.data.message;
@@ -22,9 +24,21 @@ function SafetyInfo() {
     }, (error) => {
       console.log(error);
     })
+    // handle when redirected from description page
+  } else {
+    console.log(state);
+    axios.get("https://q1zo471as6.execute-api.ap-southeast-2.amazonaws.com/default/getAnimal", {params: {
+              "name":state.state['ani_name']}
+  })
+  .then((response) => {
+    if (response.data.message) throw response.data.message;
+    console.log(response.data.safety_info);
+    // setAnimalName(response.data);
+  }, (error) => {
+    console.log(error);
+  })
   }
-  }
-  , []);
+}, []);
     
     var options = {
         enableHighAccuracy: true,

@@ -21,8 +21,8 @@ function AnimalAttack() {
             .then(response => {
                 if(response.data.message) throw response.data.message
                 // returns common name and image url
-                console.log(response.data);
-                navigate('/safety-info', {state:{animals_result:response.data}})
+                console.log(response.data[0]['common_name']);
+                navigate('/safety-info', {state:{animals_result:response.data[0]['common_name']}})
             })
             .catch(err => {
                 // alert(err)
