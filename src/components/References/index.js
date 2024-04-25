@@ -9,7 +9,7 @@ function References() {
         <Container id="img_search_container">
             <Row >
                 <Col>
-                    <div class="top_text">
+                    <div className="top_text">
                         <img alt="" src="/asset/layout_img/top_text_container.png" style={{height:'200px'}} />
                         <div>
                             References
@@ -18,7 +18,7 @@ function References() {
                 </Col>
             </Row>
             <Row>
-                <div class='body_text'>
+                <div className='body_text'>
                     <ol type="1">
                         <li>
                         “How It Works”, iNaturalist. Accessed Mar. 13, 2024. [Online]. Available: <br/>

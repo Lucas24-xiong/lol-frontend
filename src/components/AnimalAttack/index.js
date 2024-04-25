@@ -23,7 +23,7 @@ function AnimalAttack() {
             .then(response => {
                 if(response.data.message) throw response.data.message
                 // returns common name and image url
-                console.log(response.data[0]['common_name']);
+                console.log(response);
                 navigate('/safety-info', {state:{animals_result:response.data[0]['common_name']}})
             })
             .catch(err => {
@@ -69,7 +69,7 @@ function AnimalAttack() {
             <Container id="img_search_container">
                 <Row >
                     <Col>
-                        <div class="top_text">
+                        <div className="top_text">
                             <img alt="" src="/asset/layout_img/top_text_container.png" />
                             <div style={{color: '#2B2038'}}>
                                 Please share the name of the animal that might have attacked you.
@@ -89,7 +89,7 @@ function AnimalAttack() {
                                 className='animal_attack'
                                 showIcon={false}
                             />
-                            <Button variant="light" id="map_btn_wrap" onClick={animalClickHandler}>
+                            <Button variant="light" id="attack_btn_wrap" onClick={animalClickHandler}>
                                 <span id="map_icon_wrap">
                                     <FontAwesomeIcon icon={faArrowRight}/>
                                 </span>
@@ -100,7 +100,7 @@ function AnimalAttack() {
                             dismissible
                             variant="danger"
                             onClose={handleAlertDismiss} // Dismiss the alert on user action
-                            style={{ marginTop: '10px' }} // Optional styling for better visibility
+                            style={{ top: '-45px' }} // Optional styling for better visibility
                             >
                             {alertMessage}
                         </Alert>

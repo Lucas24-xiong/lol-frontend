@@ -107,7 +107,7 @@ function SearchAniResult() {
                     </Col>
                 </Row>
             </Container>
-            <BottomImg />
+            {/* <BottomImg /> */}
         </>
     )
 }
