@@ -8,9 +8,9 @@ import "./index.css"
 function Footer() {
      // add active css style for nav bar
      const navClickHandler = (e) => {
-        const nav_link = document.querySelectorAll('.nav-link')
+        const nav_link = document.querySelectorAll('#footer_container .nav-link')
         nav_link.forEach(item => {
-            item.className = "nav-link "
+            item.className = "nav-link foot_link"
         })
         e.target.className = "nav-link foot_link active"
     }
@@ -26,7 +26,7 @@ function Footer() {
                         on local fauna. Our platform offers valuable insights into both indigenous species and potential 
                         hazards, ensuring a safe and infomred experience in encountering Victoria's diverse wildlife.</div>
                     </Col>
-                    <Col className='footer_column' id='footer_services' sm={{ span: 3, offset: 0 }}>
+                    <Col className='footer_column' id='footer_services' sm={{ span: 3, offset: 1 }}>
                         <div className='footer_header'>Our Services</div>
                         {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" /> */}
                         <Nav>
