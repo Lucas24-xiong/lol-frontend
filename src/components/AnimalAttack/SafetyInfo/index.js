@@ -122,8 +122,8 @@ function SafetyInfo() {
                       &emsp;&emsp;{'- ' + obj[2]}<br />
                       &emsp;&emsp;{'- ' + obj[3]}<br />
                       &emsp;&emsp;{'- ' + obj[4]}<br />
-                      &emsp;&emsp;{'- ' + obj[5]}<br />
-                      &emsp;&emsp;{'- ' + obj[6]}<br />
+                      &emsp;&emsp;{obj.hasOwnProperty(5) ? '- ' + obj[5]: ''}<br />
+                      &emsp;&emsp;{obj.hasOwnProperty(6) ? '- ' + obj[6]: ''}<br />
 
                       <div id='hosp_btn'>
                         <Button variant='success' onClick={getHospitalInfoHandler} >
