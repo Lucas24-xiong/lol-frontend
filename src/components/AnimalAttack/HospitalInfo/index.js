@@ -43,7 +43,7 @@ function HospitalInfo() {
                     <li key={obj.name} style={{width:'60%'}}>
                         <strong>Name:</strong> {obj.name} <br />
                         <strong>Contact:</strong> {obj.contact} <br />
-                        <strong>Sector:</strong> {obj.sector} <br />
+                        <strong>Sector:</strong> {obj.sector === 'pub' ? "Public" : "Private"} <br />
                         <strong>Distance:</strong> {obj.distance.toFixed(2) + ' km'} <br/>
                         {/* <strong>Navigate: &nbsp;<button onClick={navigateToHospital} style={{border:'none'}}><FontAwesomeIcon icon={faLocationDot} flip style={{color:'red'}} /></button> </strong> */}
                     </li>
