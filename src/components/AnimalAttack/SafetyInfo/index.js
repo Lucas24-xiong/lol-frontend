@@ -105,7 +105,7 @@ function SafetyInfo() {
             <Row >
               <Col>
                 <div class="top_text">
-                  <img alt="" src="/asset/layout_img/top_text_container.png" />
+                  <img alt="" src="/asset/layout_img/top_text_container.png" style={{height:'200px'}}/>
                     <div style={{color: '#2B2038'}}>
                       Steps to do after an attack.
                     </div>
