@@ -1,4 +1,6 @@
-import { Container, Row, Col, Alert} from "react-bootstrap";
+import { Container, Row, Col, Alert, Button} from "react-bootstrap";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { useNavigate } from 'react-router-dom';
@@ -44,6 +46,12 @@ function AnimalAttack() {
         }
     }
 
+    // handle when click on arrow
+    const animalClickHandler = (event) => {
+        let animal_name = document.querySelector('.animal_attack input').value.trim()
+            handleOnSelect(animal_name)  // transmit item
+    }
+
       // Handle alert dismissal
       const handleAlertDismiss = () => {
         setAlertMessage(""); // Clear the alert message when dismissed
@@ -63,15 +71,15 @@ function AnimalAttack() {
                     <Col>
                         <div class="top_text">
                             <img alt="" src="/asset/layout_img/top_text_container.png" />
-                            <div>
+                            <div style={{color: '#2B2038'}}>
                                 Please share the name of the animal that might have attacked you.
                             </div>
                         </div>
                     </Col>
                 </Row>
-                <Row id="mid_upload" >
+                <Row id="mid_upload">
                     <Col md={{ span: 5, offset: 2 }} sm={{ span: 7, offset: 0 }} xs={{ span: 7, offset: 0 }} lg={{ span: 4, offset: 3 }}>
-                        <div onKeyUp={(e) => handleOnEnter(e)}>
+                        <div style={{marginTop: '150px'}} onKeyUp={(e) => handleOnEnter(e)}>
                             {/* reference from react-search-autocomplete */}
                             <ReactSearchAutocomplete
                                 items={animalNameData}
@@ -79,7 +87,13 @@ function AnimalAttack() {
                                 onSearch={handleOnSearch}
                                 placeholder="Search for animals"
                                 className='animal_attack'
+                                showIcon={false}
                             />
+                            <Button variant="light" id="map_btn_wrap" onClick={animalClickHandler}>
+                                <span id="map_icon_wrap">
+                                    <FontAwesomeIcon icon={faArrowRight}/>
+                                </span>
+                            </Button>
                         </div>
                         {alertMessage && ( // Ensure the alert is displayed when alertMessage has content
                         <Alert
@@ -97,7 +111,7 @@ function AnimalAttack() {
 
                 </Row>
             </Container>
-            <BottomImg />
+            {/* <BottomImg /> */}
         </>
     )
 }
