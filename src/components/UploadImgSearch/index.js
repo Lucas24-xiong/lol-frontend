@@ -39,6 +39,7 @@ function UploadImgSearch() {
         //send request to backend to get data
         axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file)
             .then(response => {
+                if(response.data.message) throw response.data.message
                 if(response.data.model === "fallback"){  // means don't get matched response and should send request to search by calss 
                     axios.get('https://equebi9de1.execute-api.ap-southeast-2.amazonaws.com/default/searchByClass',{
                         params: {
@@ -46,7 +47,7 @@ function UploadImgSearch() {
                         }
                     })
                     .then(response=>{
-                        navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback"}});
+                        navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback", class: response.config.params.class}});
                     })
                     .catch(err=>{
                         alert(err)
@@ -55,6 +56,8 @@ function UploadImgSearch() {
                     let name = response.data.name;
                     // navigate to search result page and transmit a state param ani_name
                     navigate('/search-ani-result', { state: { ani_name: name } });
+                }else if(response.data.model === "similarity"){
+                    throw response.data.message
                 }
             })
             .catch(err => {
@@ -63,7 +66,8 @@ function UploadImgSearch() {
                 upload_btn.removeAttribute('disabled')
                 spinner.style.display = 'none';
                 upload_icon.style.display = 'inline-block';
-                setAlertMessage(err.response.data.message|| err)
+                // console.log(err)
+                setAlertMessage("This image doesn't match anything")
             })
     }
 
