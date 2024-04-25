@@ -55,7 +55,25 @@ function SafetyInfo() {
       
     function errors(err) {
         console.warn(`ERROR(${err.code}): ${err.message}`);
-    }
+    };
+
+    // process safety information to display
+    function msg_processing(msg) {
+      // return array of strings
+      const msgArray = msg.split("-");
+      let final_msg_obj = new Object();
+      let final_msg_arr = [];
+      let index = 0;
+
+      msgArray.forEach((str) => {
+
+        final_msg_obj[index] = str;
+        index += 1;
+    });
+
+      final_msg_arr.push(final_msg_obj);
+      return final_msg_arr;
+    };
 
     const getHospitalInfoHandler= () => {
         if (navigator.geolocation) {
@@ -83,22 +101,43 @@ function SafetyInfo() {
     }
 
     return (
+      <>
         <Container>
-            <Row>
-            <Col id='ani_desc_fetures_text'> 
-              <div class='text'>
-                {safety_info}
-              </div>
-            </Col>
+            <Row >
+              <Col>
+                <div class="top_text">
+                  <img alt="" src="/asset/layout_img/top_text_container.png" />
+                    <div style={{color: '#2B2038'}}>
+                      Steps to do after an attack.
+                    </div>
+                </div>
+              </Col>
             </Row>
             <Row>
-                <div id='hosp_btn'>
-                    <Button variant='success' onClick={getHospitalInfoHandler} >
-                        FIND NEARBY HOSPITALS
-                    </Button>
-                </div>
+              <Col id='ani_desc_fetures_text'> 
+                <ul>
+                  {msg_processing(safety_info).map((obj) => (
+                    <li>
+                      {obj[0]}<br /><br/>
+                      &emsp;&emsp;{'- ' + obj[1]}<br />
+                      &emsp;&emsp;{'- ' + obj[2]}<br />
+                      &emsp;&emsp;{'- ' + obj[3]}<br />
+                      &emsp;&emsp;{'- ' + obj[4]}<br />
+                      &emsp;&emsp;{'- ' + obj[5]}<br />
+                      &emsp;&emsp;{'- ' + obj[6]}<br />
+
+                      <div id='hosp_btn'>
+                        <Button variant='success' onClick={getHospitalInfoHandler} >
+                          FIND NEARBY HOSPITALS
+                        </Button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Col>
             </Row>
         </Container>
+        </>
     )
 }
 export default SafetyInfo;
