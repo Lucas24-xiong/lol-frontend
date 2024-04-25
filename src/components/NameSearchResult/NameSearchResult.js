@@ -11,7 +11,8 @@ function NameSearchResult() {
             <Container>
                 <Row style={{display: state.state_origin === "fallback"? "block" : "none"}}>
                     <h2 style={{color:'white', textAlign:'center'}}>
-                        No matched result, recomendations below!
+                    Sorry, we were unable to identify the exact animal in your picture. 
+                        We believe it is a {state.class}. Is it any of the ones below?
                     </h2>
                 </Row>
                 <Row className='result_ani_img' xl={4} lg={4} md={4} xs={2}>

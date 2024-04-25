@@ -78,13 +78,16 @@ function SearchAniResult() {
                     <Col id='ani_desc_fetures_text'>
                         <ul>
                             <li>
-                                Animal Name: {animal_result.name}
+                                Scientific Name: {animal_result.name}
                             </li>
                             <li>
                                 Common Name: {animal_result.common_name}
                             </li>
                             <li>
                                 EPBC Status: {animal_result.epbc_status}
+                            </li>
+                            <li>
+                                Description: {animal_result.description}
                             </li>
                             <li>
                                 Recommended Actions: {animal_result.recommended_actions}

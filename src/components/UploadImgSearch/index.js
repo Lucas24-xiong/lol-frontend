@@ -46,7 +46,7 @@ function UploadImgSearch() {
                         }
                     })
                     .then(response=>{
-                        navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback"}});
+                        navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback", class: response.config.params.class}});
                     })
                     .catch(err=>{
                         alert(err)
