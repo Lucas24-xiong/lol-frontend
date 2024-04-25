@@ -59,3 +59,16 @@ input.form-control:focus{
 .search_name{
     z-index: 100;
 }
+
+#search_name_alter{
+    position: absolute;
+    padding: 0 5px;
+    margin: 0;
+    width: 100%;
+    text-align: left;
+}
+
+#search_name_alter button{
+    padding: 0 0 0 10px;
+    height: 100%;
+}
