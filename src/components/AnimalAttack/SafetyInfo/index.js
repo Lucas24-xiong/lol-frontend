@@ -85,8 +85,8 @@ function SafetyInfo() {
     return (
         <Container>
             <Row>
-            <Col id='ani_desc_fetures_text'> 
-              <div class='text'>
+            <Col > 
+              <div className='text' id='ani_desc_fetures_text'>
                 {safety_info}
               </div>
             </Col>

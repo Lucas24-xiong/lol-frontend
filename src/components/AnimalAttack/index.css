@@ -10,3 +10,10 @@
     right: -70%;
     border-radius: 0 20px 20px 0;
 }
+
+#ani_desc_fetures_text{
+    width: 80%;
+    text-align: center;
+    margin:20px auto 60px;
+    font-weight: 600;
+}

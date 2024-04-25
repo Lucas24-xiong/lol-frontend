@@ -9,7 +9,7 @@ import BottomImg from '../../PublicPage/BottomImg';
 function HospitalInfo() {
     const {state} = useLocation();
     const [hospital_info, setHospitalInfo] = useState([]);
-
+    console.log(hospital_info)
     useEffect(() => {
         if (state.lat && state.lon) {
             axios.get("https://j43ocsu6yi.execute-api.ap-southeast-2.amazonaws.com/default/getSafe", {params: {
@@ -38,7 +38,7 @@ function HospitalInfo() {
                         <strong>Name:</strong> {obj.name} <br />
                         <strong>Contact:</strong> {obj.contact} <br />
                         <strong>Sector:</strong> {obj.sector} <br />
-                        <strong>Distance:</strong> {obj.distance}
+                        <strong>Distance:</strong> {obj.distance.toFixed(2) + ' km'}
                     </li>
                 ))}
             </ol>
