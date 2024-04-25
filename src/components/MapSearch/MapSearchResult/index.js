@@ -26,7 +26,7 @@ function MapSearchResult() {
 			name: item.common_name,
 			locations: tem_position,
 			url: item.url,
-			color: `rgb(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)})`
+			color: `rgb(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)})` // create random color
 			// color:`rgb(249 4 4 1)`
 		});
 	})
@@ -46,15 +46,16 @@ function MapSearchResult() {
 		if (positions.length > 0) {
 			const bounds = new window.google.maps.LatLngBounds();
 			positions[0].locations.forEach(position => bounds.extend(position));
-			map.fitBounds(bounds);
+			map.fitBounds(bounds); 
 		}
 		setMap(map);
 	}, [positions[0].locations]);
 
 	const onIdle = useCallback(function callback(map) {
-		setZoomScale(12);  // set zoom scale
+		setZoomScale(12);  // reset zoom scale
 	}, []);
 
+	// when map is gona be unmount
 	const onUnmount = useCallback(function callback(map) {
 		setMap(null)
 	}, [])
@@ -72,6 +73,7 @@ function MapSearchResult() {
 					>
 						{positions.map((position, index) => (
 							position.locations.map((item, index) => {
+								// custome map marker
 								const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24">
 													<path fill="${position.color}" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" />
 												</svg>`;

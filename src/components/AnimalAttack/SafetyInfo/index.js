@@ -13,13 +13,12 @@ function SafetyInfo() {
     useEffect(() => {
       // handle when redirected from animal attack page
       if ('animals_result' in state.state) {
-        console.log(state);
+        // console.log(state);
           axios.get("https://q1zo471as6.execute-api.ap-southeast-2.amazonaws.com/default/getAnimal", {params: {
               "name":state.state['animals_result']}
     })
     .then((response) => {
       if (response.data.message) throw response.data.message;
-      console.log(response.data.safety_info);
       setSafetyInfo(response.data.safety_info);
     }, (error) => {
       console.log(error);
@@ -69,7 +68,7 @@ function SafetyInfo() {
                   //If granted then you can directly call your function here
                 } else if (result.state === "prompt") {
                     navigator.geolocation.getCurrentPosition(success, errors, options);
-                    console.log(result.state);
+                    // console.log(result.state);
                 } else if (result.state === "denied") {
                   //If denied then you have to show instructions to enable location
                 }

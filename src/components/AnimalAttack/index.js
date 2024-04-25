@@ -23,7 +23,7 @@ function AnimalAttack() {
             .then(response => {
                 if(response.data.message) throw response.data.message
                 // returns common name and image url
-                console.log(response.data[0]['common_name']);
+                console.log(response);
                 navigate('/safety-info', {state:{animals_result:response.data[0]['common_name']}})
             })
             .catch(err => {
@@ -100,7 +100,7 @@ function AnimalAttack() {
                             dismissible
                             variant="danger"
                             onClose={handleAlertDismiss} // Dismiss the alert on user action
-                            style={{ marginTop: '10px' }} // Optional styling for better visibility
+                            style={{ top: '-45px' }} // Optional styling for better visibility
                             >
                             {alertMessage}
                         </Alert>
