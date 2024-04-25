@@ -1,3 +1,12 @@
 .text {
     color: white;
 }
+
+#attack_btn_wrap{
+    width: 30%;
+    cursor: pointer;
+    position: relative;
+    top: -46px;
+    right: -70%;
+    border-radius: 0 20px 20px 0;
+}

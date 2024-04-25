@@ -89,7 +89,7 @@ function AnimalAttack() {
                                 className='animal_attack'
                                 showIcon={false}
                             />
-                            <Button variant="light" id="map_btn_wrap" onClick={animalClickHandler}>
+                            <Button variant="light" id="attack_btn_wrap" onClick={animalClickHandler}>
                                 <span id="map_icon_wrap">
                                     <FontAwesomeIcon icon={faArrowRight}/>
                                 </span>
