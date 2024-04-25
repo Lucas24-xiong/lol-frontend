@@ -32,10 +32,6 @@
     margin-bottom: 10px;
 }
 
-.footer_column {
-    /* display: flex;
-    flex-direction: column; */
-}
 
 #footer_container a.foot_link.nav-link{
     padding: 0 0 5px 0;
