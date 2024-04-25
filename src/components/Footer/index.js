@@ -16,6 +16,7 @@ function Footer() {
     }
 
     return (
+        <div style={{marginTop: '100px'}}>
             <Navbar collapseOnSelect expand="md">
                 <Container className='text-center justify-content-around' id='footer_container'>
                     <Col className='footer_column' id='footer_description'>
@@ -52,6 +53,7 @@ function Footer() {
                     </Col>
                 </Container>
             </Navbar>
+    </div>
     )
 }
 
