@@ -32,10 +32,36 @@ function HospitalInfo() {
     }
     , []);
 
+    function gmap_gen(name) {
+        let name_arr = name.split(' ');
+        let query = ''
+
+        name_arr.forEach(wrd => {           
+            if (wrd.includes('[')) {
+                return
+            } else {
+                query += wrd + '+'
+            }
+        });
+
+        // splice last '+' sign
+        return query.slice(0, query.length - 1);
+    }
+
 
     return (
         <>
         <Container id="search_result_container">
+        <Row >
+            <Col>
+                <div className="top_text">
+                    <img alt="" src="/asset/layout_img/top_text_container.png" />
+                    <div style={{color: '#2B2038'}}>
+                        Nearby hospitals based on your location!
+                    </div>
+                </div>
+            </Col>
+        </Row>
         <Row>
             <Col id='ani_desc_fetures_text'> 
             <ol type="1" >
@@ -45,6 +71,9 @@ function HospitalInfo() {
                         <strong>Contact:</strong> {obj.contact} <br />
                         <strong>Sector:</strong> {obj.sector === 'pub' ? "Public" : "Private"} <br />
                         <strong>Distance:</strong> {obj.distance.toFixed(2) + ' km'} <br/>
+                        <div style={{marginTop: '20px'}}>
+                            Please click <a href={'https://www.google.com/maps?q=' + gmap_gen(obj.name)}  target='_blank'>here</a> to open Google Maps for this location.
+                        </div>
                         {/* <strong>Navigate: &nbsp;<button onClick={navigateToHospital} style={{border:'none'}}><FontAwesomeIcon icon={faLocationDot} flip style={{color:'red'}} /></button> </strong> */}
                     </li>
                 ))}
