@@ -28,7 +28,7 @@ function AnimalAttack() {
             })
             .catch(err => {
                 // alert(err)
-                console.log(err);
+                // console.log(err);
                 // setAlertMessage(err || 'An error occurred. Please try again.');
                 if(err == 'No matches found'){
                     setAlertMessage(err)

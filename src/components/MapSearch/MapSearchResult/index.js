@@ -52,7 +52,7 @@ function MapSearchResult() {
 	}, [positions[0].locations]);
 
 	const onIdle = useCallback(function callback(map) {
-		setZoomScale(12);  // reset zoom scale
+		setZoomScale(10);  // reset zoom scale
 	}, []);
 
 	// when map is gona be unmount
