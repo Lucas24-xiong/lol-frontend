@@ -23,7 +23,7 @@ function DescribeSearch() {
                 </Container>
                 
                 <DescSearchResult />
-                <BottomImg />
+                {/* <BottomImg /> */}
             </DescribeFeaturePageContext.Provider>
         </>
     )
