@@ -53,9 +53,9 @@ function MapSearch() {
     const handleOnSearch = (input) => {
         setSearchTerm(input);
         if (input === '') {
-          setAlertMessage(''); // Clear the error when the input is empty
+            setAlertMessage(''); // Clear the error when the input is empty
         }
-      };
+    };
 
     return (
         <>
@@ -85,18 +85,20 @@ function MapSearch() {
                                     <FontAwesomeIcon icon={faArrowRight} shake />
                                 </span>
                             </Button>
+                            {alertMessage && ( // Ensure the alert is displayed when alertMessage has content
+                                <Alert
+                                    dismissible
+                                    variant="danger"
+                                    onClose={handleAlertDismiss} // Dismiss the alert on user action
+                                    style={{ top: '-45px' }} // Optional styling for better visibility
+                                >
+                                    {alertMessage}
+                                </Alert>
+                            )}
                         </div>
+
                     </Col>
-                    {alertMessage && ( // Ensure the alert is displayed when alertMessage has content
-                    <Alert
-                        dismissible
-                        variant="danger"
-                        onClose={handleAlertDismiss} // Dismiss the alert on user action
-                        style={{ marginTop: '10px' }} // Optional styling for better visibility
-                    >
-                    {alertMessage}
-                    </Alert>
-                    )}
+
                 </Row>
             </Container>
             {/* <BottomImg /> */}
