@@ -18,6 +18,9 @@ function FeaturesOption() {
     const [include, setInclude] = useState([])
     const [exclude, setExclude] = useState([])
 
+    // selected features list
+    const [selected_feature, setSelectedFeature] = useState([])
+
     // process the json data to proper structure
     const describe_feature = feature_data_keys.map(item => {
         return {
@@ -58,7 +61,7 @@ function FeaturesOption() {
         setRefineDisabledFlag(false);
         // distinguish user answer
         feature_data_for_search.forEach(item => {
-            if (item.startsWith('no')) {
+            if (item.startsWith('no-')) {
                 exclude.push(item.split('-')[1])
             } else {
                 include.push(item)
@@ -94,7 +97,6 @@ function FeaturesOption() {
     const refineHandler = () => {
         setRefineDisabledFlag(true)
         const tem_list = []
-
         // process the logical when number of features less than 3
         respons_feature_data.forEach(item => {
             if (!include.concat(exclude).includes(item) && tem_list.length < 3) {
@@ -109,6 +111,13 @@ function FeaturesOption() {
         setDsecribeFeatureList(tem_list)
         setRadioDisabledFlag(false)
         setFeatureDateForSearch([])
+        const tem_selected_feature = describe_feature_data.map((item,index)=>{
+            return{
+                ...item,
+                answer:feature_data_for_search[index]
+            }
+        })
+        setSelectedFeature([...selected_feature,...tem_selected_feature])
     }
 
     // click clear all button reset the display type
@@ -121,6 +130,7 @@ function FeaturesOption() {
         setExclude([]);
         setFeatureDateForSearch([])
         setDescribeSearchData([])
+        setSelectedFeature([])
     }
 
     return (
@@ -129,8 +139,44 @@ function FeaturesOption() {
                 <Row>
                     <Col id='option_question' sm={{ span: 10, offset: 1 }} md={{ span: 12, offset: 0 }} lg={{ span: 10, offset: 1 }}>
                         {
+                            selected_feature.map((item, index) => {
+                                return <Row key={index} className='feature_box'>
+                                    <Col>
+                                        <Form >
+                                            <div className='option_item'>
+                                                <Form.Label>{item.question}</Form.Label>
+                                                <div>
+                                                    <Form.Check
+                                                        inline
+                                                        label="Yes"
+                                                        name={index}
+                                                        type="radio"
+                                                        value={item.feature}
+                                                        checked={item.feature===item.answer}
+                                                        onChange={(e) => radioAnswerHandler(e, index)}
+                                                        disabled
+                                                    />
+                                                    <Form.Check
+                                                        name={index}
+                                                        inline
+                                                        label="No"
+                                                        type="radio"
+                                                        value={'no-' + item.feature}
+                                                        checked={'no-' + item.feature===item.answer}
+                                                        onChange={(e) => radioAnswerHandler(e, index)}
+                                                        disabled
+                                                    />
+                                                </div>
+                                            </div>
+                                        </Form>
+                                    </Col>
+                                </Row>
+                            })
+                        }
+                        <br />
+                        {
                             describe_feature_data.map((item, index) => {
-                                return <Row key={index}>
+                                return <Row key={index} >
                                     <Col>
                                         <Form >
                                             <div className='option_item'>

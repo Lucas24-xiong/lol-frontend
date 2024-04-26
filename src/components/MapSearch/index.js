@@ -1,6 +1,6 @@
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
-import { Container, Col, Row, Form, Button } from "react-bootstrap";
+import { Container, Col, Row, Form, Button, Alert } from "react-bootstrap";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { useNavigate } from "react-router-dom";
@@ -8,7 +8,10 @@ import { useState, useCallback } from "react"
 import { ReactSearchAutocomplete } from 'react-search-autocomplete'
 import suburbNameData from '../../assets/data/suburb_name.json'
 import axios from "axios";
+
 function MapSearch() {
+    const [alertMessage, setAlertMessage] = useState("")
+    const [searchTerm, setSearchTerm] = useState('');
     let navigate = useNavigate();
     // suburb name input 
     const suburbClickHandler = (event) => {
@@ -29,7 +32,9 @@ function MapSearch() {
                 navigate('/map-search-result', { state: { map_result_data: response.data } })
             })
             .catch(err => {
-                alert(err)
+                // alert(err)
+                console.log(err);
+                setAlertMessage(err || 'An error occurred. Please try again.');
             })
     }
 
@@ -39,6 +44,18 @@ function MapSearch() {
             handleOnSelect(suburb_name)
         }
     }
+
+    // Handle alert dismissal
+    const handleAlertDismiss = () => {
+        setAlertMessage(""); // Clear the alert message when dismissed
+    };
+
+    const handleOnSearch = (input) => {
+        setSearchTerm(input);
+        if (input === '') {
+            setAlertMessage(''); // Clear the error when the input is empty
+        }
+    };
 
     return (
         <>
@@ -57,6 +74,7 @@ function MapSearch() {
                             <ReactSearchAutocomplete
                                 items={suburbNameData}
                                 onSelect={handleOnSelect}
+                                onSearch={handleOnSearch}
                                 placeholder="Enter suburb name"
                                 className='suburb_name'
                                 showIcon={false}
@@ -67,11 +85,23 @@ function MapSearch() {
                                     <FontAwesomeIcon icon={faArrowRight} shake />
                                 </span>
                             </Button>
+                            {alertMessage && ( // Ensure the alert is displayed when alertMessage has content
+                                <Alert
+                                    dismissible
+                                    variant="danger"
+                                    onClose={handleAlertDismiss} // Dismiss the alert on user action
+                                    style={{ top: '-45px' }} // Optional styling for better visibility
+                                >
+                                    {alertMessage}
+                                </Alert>
+                            )}
                         </div>
+
                     </Col>
+
                 </Row>
             </Container>
-            <BottomImg />
+            {/* <BottomImg /> */}
         </>
     )
 }

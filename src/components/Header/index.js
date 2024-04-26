@@ -11,7 +11,7 @@ import NameSearchAnimal from './NameSearchAnimal';
 function Header() {
     // add active css style for nav bar
     const navClickHandler = (e) => {
-        const nav_link = document.querySelectorAll('.nav-link')
+        const nav_link = document.querySelectorAll('#header_container .nav-link')
         nav_link.forEach(item => {
             item.className = "nav-link"
         })
@@ -25,7 +25,7 @@ function Header() {
     return (
         <div id='header_contariner'>
             <Navbar collapseOnSelect expand="md">
-                <Container className='text-center justify-content-around'>
+                <Container className='text-center justify-content-around' id='header_container'>
                     <Row md="auto" className="align-items-center justify-content-md-between justify-content-sm-center" style={{ width: "100%" }}>
                         <Row md="auto" className="align-items-center justify-content-start justify-content-" >
                             <Col style={{ textAlign: 'left' }} >
@@ -45,9 +45,12 @@ function Header() {
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
+                                            
                                         </NavDropdown>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Animal Attack</Link>
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Iteartion3</Link>
+
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
+                                        {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Iteration3</Link> */}
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link>
                                     </Nav>
                                 </Navbar.Collapse>
                             </Col>

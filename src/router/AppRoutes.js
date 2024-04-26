@@ -8,6 +8,8 @@ import SearchAniResult from "../components/PublicPage/SearchAniResult";
 import MapSearchResult from "../components/MapSearch/MapSearchResult";
 import References from "../components/References"
 import AnimalAttack from "../components/AnimalAttack/"
+import SafetyInfo from "../components/AnimalAttack/SafetyInfo"
+import HospitalInfo from "../components/AnimalAttack/HospitalInfo"
 import AnimalLocationResult from "../components/MapSearch/AnimalLocationResult.js";
 import NameSearchResult from "../components/NameSearchResult/NameSearchResult.js";
 
@@ -24,6 +26,8 @@ function AppRoutes() {
                 <Route path ="/map-search-result"  element={<MapSearchResult/>} />
                 <Route path ="/references" element={<References/>} />
                 <Route path ="/animal-attack" element={<AnimalAttack/>} />
+                <Route path ="/safety-info" element={<SafetyInfo/>} />
+                <Route path ="/hospital-info" element={<HospitalInfo/>} />
                 <Route path ="/animal-location-result"  element={<AnimalLocationResult/>} />
                 <Route path ="/name-search-result"  element={<NameSearchResult/>} />
                 <Route path="*" element={<Navigate to="/" replace />} />

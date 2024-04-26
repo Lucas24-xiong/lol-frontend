@@ -50,3 +50,7 @@
     width: 100%;
     margin-top: 50px;
 }
+div.feature_box.row:nth-child(3n){
+    border-bottom: dashed grey;
+}
+
