@@ -42,9 +42,9 @@ function Header() {
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
                                         {/* title should be a object, so use a <></> to enclose it */}
                                         <NavDropdown title={<>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></>} id="navbarScrollingDropdown" onClick={(e) => navClickHandler(e)} >
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Let's Play Detective!</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Unlock the Mystery!</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Spot the Animal!</Link>
                                             
                                         </NavDropdown>
 

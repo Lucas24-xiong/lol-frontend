@@ -23,8 +23,15 @@ function AnimalAttack() {
             .then(response => {
                 if(response.data.message) throw response.data.message
                 // returns common name and image url
-                console.log(response);
-                navigate('/safety-info', {state:{animals_result:response.data[0]['common_name']}})
+                console.log(response.data.length);
+
+                // check if more than one animal
+                if (response.data.length > 1) {
+                    navigate('/name-search-result', { state: { animals_result: response.data}})
+                } else {
+                    navigate('/safety-info', {state:{animals_result: response.data[0]['common_name']}})
+                }
+                
             })
             .catch(err => {
                 // alert(err)

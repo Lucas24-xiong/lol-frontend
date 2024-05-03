@@ -30,13 +30,13 @@ function Footer() {
                         <div className='footer_header'>Our Services</div>
                         {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" /> */}
                         <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/upload-img-search">Image Search</Link>
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/upload-img-search">Let's Play Detective!</Link>
                         </Nav>
                         <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/describe-search">Descriptive Search</Link>
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/describe-search">Unlock the Mystery!</Link>
                         </Nav>
                         <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/map-search">Map Search</Link>
+                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/map-search">Spot the Animal!</Link>
                         </Nav>
                         <Nav>
                             <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/animal-attack">Animal Attack</Link>
