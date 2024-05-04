@@ -68,8 +68,24 @@ function SafetyInfo() {
 
         final_msg_obj[index] = str;
         index += 1;
-    });
+      });
 
+    // check length of message
+    if (Object.keys(final_msg_obj).length == 5) {
+      const lastMsgArr = final_msg_obj[4].split(".");
+
+      index = 4;
+      lastMsgArr.forEach((str) => {
+        // don't save the last message
+        if (index === 6) {
+          return;
+        }
+
+        final_msg_obj[index] = str;
+        index += 1;
+      });
+    
+    }
       final_msg_arr.push(final_msg_obj);
       return final_msg_arr;
     };
@@ -121,8 +137,8 @@ function SafetyInfo() {
                       &emsp;&emsp;{'- ' + obj[1]}<br />
                       &emsp;&emsp;{'- ' + obj[2]}<br />
                       &emsp;&emsp;{'- ' + obj[3]}<br />
-                      &emsp;&emsp;{'- ' + obj[4]}<br />
-                      &emsp;&emsp;{obj.hasOwnProperty(5) ? '- ' + obj[5]: ''}<br />
+                      &emsp;&emsp;{'- ' + obj[4]}<br />                      
+                      &emsp;&emsp;{(obj.hasOwnProperty(5) && obj[5].includes('Please note')) ? '- ' + obj[5].slice(7) + '.': '- ' + obj[5]}<br />
                       &emsp;&emsp;{obj.hasOwnProperty(6) ? '- ' + obj[6]: ''}<br />
 
                       <div id='hosp_btn'>
