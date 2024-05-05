@@ -45,7 +45,7 @@
     background-image: url('/public/asset/home_img/lorikeet.jpg');
     background-size: cover;
     background-position: center;
-    padding-top: 26.25%;
+    padding-top: 35.25%;
 }
 
 #koala_img{
@@ -56,53 +56,3 @@
     padding-top: 26.25%;  
 }
 
-@media screen and (max-width: 991px) {
-    #img_list img {
-        width: 100%;
-        height: 100%;
-        background-position: center;
-        background-size: cover;
-        border-radius: 15px;
-    }
-}
-
-
-@media screen and (min-width: 992px) {
-    .float_img img {
-        width: 100%;
-        height: 100%;
-        background-position: center;
-        background-size: cover;
-        border-radius: 15px;
-        position: relative;
-    }
-
-    .img1>img {
-        width: calc(100% - 30px);
-        height: calc(100% + 50px);
-        top: -300px;
-        left: -15px;
-
-    }
-
-    .img2>img {
-        width: calc(100% + 30px);
-        height: calc(100% + 0);
-        left: -150px;
-    }
-
-    .img3>img {
-        width: calc(100% + 0);
-        height: calc(100% + 30px);
-        left: 200px;
-        top: -60px;
-    }
-
-    .img4>img {
-        width: calc(100% - 30px);
-        height: calc(100% + 30px);
-        left: 45px;
-        top: -365px;
-
-    }
-}
