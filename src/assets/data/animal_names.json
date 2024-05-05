@@ -514,5 +514,21 @@
     {
         "id": 128,
         "name": "Western Grey Kangaroo"
+    },
+    {
+        "id": 129,
+        "name": "Mammal"
+    },
+    {
+        "id": 130,
+        "name": "Bird"
+    },
+    {
+        "id": 131,
+        "name": "Reptile"
+    },
+    {
+        "id": 132,
+        "name": "Invertebrate"
     }
 ]
