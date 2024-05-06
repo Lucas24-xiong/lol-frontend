@@ -145,7 +145,7 @@ function FeaturesOption() {
         <>
             <Container id='feature_option_container'>
                 <Row>
-                <div style={{position:'relative'}}>
+                <div style={{position:'relative', margin: 'auto' , width: '180px'}}>
                                     {alertMessage && ( // Ensure the alert is displayed when alertMessage has content
                                         <Alert
                                             id="search_name_alter"
