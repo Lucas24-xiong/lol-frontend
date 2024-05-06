@@ -12,6 +12,7 @@ import SafetyInfo from "../components/AnimalAttack/SafetyInfo"
 import HospitalInfo from "../components/AnimalAttack/HospitalInfo"
 import AnimalLocationResult from "../components/MapSearch/AnimalLocationResult.js";
 import NameSearchResult from "../components/NameSearchResult/NameSearchResult.js";
+import TopTenAnimal from "../components/TopTenAnimal/TopTenAnimal.js"
 
 
 function AppRoutes() {
@@ -22,6 +23,7 @@ function AppRoutes() {
                 <Route path ="/describe-search"  element={<DescribeSearch/>} />
                 <Route path ="/upload-img-search"  element={<UploadImgSearch/>} />
                 <Route path ="/map-search"  element={<MapSearch/>} />
+                <Route path ="/top-ten-animal"  element={<TopTenAnimal/>} />
                 <Route path ="/search-ani-result"  element={<SearchAniResult/>} />
                 <Route path ="/map-search-result"  element={<MapSearchResult/>} />
                 <Route path ="/references" element={<References/>} />

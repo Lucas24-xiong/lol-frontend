@@ -1,0 +1,47 @@
+.top_ten_spinner{
+    color: white;
+    margin: 50px auto;
+    padding: 50px;
+    border-width: 15px;
+}
+
+.top_ten_animal{
+    margin: 2% auto;
+    height: 96%;
+    width: 95%;
+}
+.top_ten_animal h5{
+    margin: 0;
+}
+.top_ten_contniner{
+    float: left;
+    width: 19%;
+    height: 380px;
+    padding: 0;
+    text-align: center;
+    margin: 10px 1% 10px 0;
+}
+
+/* .top_ten_contniner:hover .top_ten_animal{
+    transform: rotateY(180deg);
+    transition: all 1.5s ease-out;
+} */
+
+.top_ten_animal .card-body{
+    padding: 5px;
+}
+
+.top_ten_animal img{
+    width: 100%;
+    height: 300px;
+    border-radius: 15px;
+}
+
+
+
+
+@media screen and (max-width: 992px) {
+    .top_ten_animal{
+        width: 48%;
+    }
+}
