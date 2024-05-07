@@ -58,6 +58,27 @@
 }
 
 
+.top_ten_text{
+    position: relative;
+    right: -10%;
+    margin-bottom: 100px;
+}
+.top_ten_text img{
+    width: 90%;
+    height: 270px;
+
+}
+
+div.top_ten_text > div{
+    width: 85%;
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    text-align: center;
+    font-weight: 650;
+    font-size: 2rem;
+}
+
 
 
 @media screen and (max-width: 992px) {

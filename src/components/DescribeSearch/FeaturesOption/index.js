@@ -243,7 +243,9 @@ function FeaturesOption() {
                 </Row>
                 <Row>
                     <Col>
-                        <img id='mid_text' src='/asset/describe_img/sub_title.jpg' />
+                        <div className='mid_text'>
+                        Meet Your Local Wildlife VIPs! These critters are your top contenders for the animal you just spotted!
+                        </div>
                     </Col>
                 </Row>
             </Container>

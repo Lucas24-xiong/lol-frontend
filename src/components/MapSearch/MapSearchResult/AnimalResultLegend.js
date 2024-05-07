@@ -11,8 +11,8 @@ function AnimalResultLegend(props) {
             <Container id="map_search_mid_text">
                 <Row>
                     <Col>
-                        <div>
-                            <img src="/asset/layout_img/map_search_result_middle.png" style={{ width: '100%' }} />
+                        <div className='mid_text'>
+                            Meet Your Local Wildlife VIPs! These critters are your top contenders in  the suburb you shared!
                         </div>
                     </Col>
                 </Row>
