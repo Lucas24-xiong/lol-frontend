@@ -530,5 +530,21 @@
     {
         "id": 132,
         "name": "Invertebrate"
+    },
+    {
+        "id": 133,
+        "name": "Koala"
+    },
+    {
+        "id": 134,
+        "name": "Bare-nosed Wombat"
+    },
+    {
+        "id": 135,
+        "name": "Common Brush-tailed Possum"
+    },
+    {
+        "id": 136,
+        "name": "Common Ring-tailed Possum"
     }
 ]
