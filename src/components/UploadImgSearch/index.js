@@ -39,7 +39,7 @@ function UploadImgSearch() {
         //send request to backend to get data
         axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file)
             .then(response => {
-                console.log(response)
+                // console.log(response)
                 if(response.data.message) throw response.data.message
                 if(response.data.model === "primary"){  //get marched response
                     let name = response.data.name;

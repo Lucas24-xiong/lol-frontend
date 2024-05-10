@@ -3,7 +3,7 @@ import BottomImg from "../PublicPage/BottomImg";
 import TopTextPop from './TopTextPop'
 import FeaturesOption from './FeaturesOption'
 import DescSearchResult from "./DescSearchResult/index.js";
-import { useState, createContext } from "react";
+import { useState, createContext, useEffect } from "react";
 export const DescribeFeaturePageContext = createContext();
 function DescribeSearch() {
     

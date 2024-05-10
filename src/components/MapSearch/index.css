@@ -6,14 +6,13 @@
     position: relative;
 }
 #map_top_text img{
-    width: 100%;
+    width: 80%;
 }
 
 div#map_top_text > div{
-    width: 90%;
+    width: 80%;
     position: absolute;
     top: 10%;
-    left: 5%;
     text-align: center;
     font-weight: 650;
     font-size: 2rem;

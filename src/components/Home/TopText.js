@@ -7,7 +7,7 @@ function TopText() {
                     <Col className='text-center' sm={12}  md={{ span: 6, offset:3}}>
                         <div>
                             <h1>
-                                Fauna <span className='title_text'>in </span><span className='title_text'>a</span> Flash
+                                Fauna <span className='title_text'>in a</span> Flash
                             </h1>
                         </div>
                     </Col>
