@@ -13,6 +13,9 @@ import HospitalInfo from "../components/AnimalAttack/HospitalInfo"
 import AnimalLocationResult from "../components/MapSearch/AnimalLocationResult.js";
 import NameSearchResult from "../components/NameSearchResult/NameSearchResult.js";
 import TopTenAnimal from "../components/TopTenAnimal/TopTenAnimal.js"
+import Conversation from "components/Conservation/Conversation.js";
+import OrganizationDetail from "components/Conservation/OrganizationDetail.js";
+import CompareOrganization from "components/Conservation/CompareOrganization.js";
 
 
 function AppRoutes() {
@@ -32,6 +35,9 @@ function AppRoutes() {
                 <Route path ="/hospital-info" element={<HospitalInfo/>} />
                 <Route path ="/animal-location-result"  element={<AnimalLocationResult/>} />
                 <Route path ="/name-search-result"  element={<NameSearchResult/>} />
+                <Route path ="/conservation"  element={<Conversation/>} />
+                <Route path ="/conservation_detail"  element={<OrganizationDetail/>} />
+                <Route path ="/compare_detail"  element={<CompareOrganization/>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
       //    </BrowserRouter>

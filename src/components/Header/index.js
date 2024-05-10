@@ -66,18 +66,26 @@ function Header() {
 
                                             <NavDropdown title={
                                                 <Translator from={oldLanguage} to={currentLanguage}>
-                                                    <>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></></Translator>
+                                                    <>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></>
+                                                </Translator>
                                             } id="navbarScrollingDropdown" onClick={(e) => navClickHandler(e)} >
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/top-ten-animal">Top 10 Dangerous Animals</Link>
-
                                             </NavDropdown>
 
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
-                                            {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Iteration3</Link> */}
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link>
+
+                                            <NavDropdown title={
+                                                <Translator from={oldLanguage} to={currentLanguage}>
+                                                    <>Consevation<FontAwesomeIcon icon={faCaretDown} flip /></>
+                                                </Translator>
+                                            }  onClick={(e) => navClickHandler(e)} >
+                                                <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Know Your Organisations!</Link>
+                                                <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Compare the Organisations!</Link>
+                                            </NavDropdown>
                                         </Nav>
                                     </Navbar.Collapse>
                                 </Col>
