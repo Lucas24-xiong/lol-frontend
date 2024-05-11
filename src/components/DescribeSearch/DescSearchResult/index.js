@@ -1,5 +1,5 @@
 import './index.css'
-import { Container, Row } from 'react-bootstrap';
+import { Container, Row, Col } from 'react-bootstrap';
 import { useContext } from "react";
 import { DescribeFeaturePageContext } from '../index'
 import AnimalCard from '../../PublicPage/AnimalCard';
@@ -9,8 +9,13 @@ function DescSearchResult() {
     return (
         <>
             <Container>
-                <Row className='result_ani_img' xl={4}  lg={4} md={4} xs={2} >
+                <Row>
                     {
+                        animal_list.length > 0 ? <Col><img id='mid_text' src='/asset/describe_img/sub_title.jpg' /></Col> : <Col></Col>
+                    }               
+                </Row>
+                <Row className='result_ani_img' xl={4}  lg={4} md={4} xs={2} >
+                    {                        
                         animal_list.map((item, index) => {
                             return <AnimalCard item = {item} key={index} />
                         })
