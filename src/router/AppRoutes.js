@@ -13,9 +13,9 @@ import HospitalInfo from "../components/AnimalAttack/HospitalInfo"
 import AnimalLocationResult from "../components/MapSearch/AnimalLocationResult.js";
 import NameSearchResult from "../components/NameSearchResult/NameSearchResult.js";
 import TopTenAnimal from "../components/TopTenAnimal/TopTenAnimal.js"
-import Conversation from "components/Conservation/Conversation.js";
-import OrganizationDetail from "components/Conservation/OrganizationDetail.js";
-import CompareOrganization from "components/Conservation/CompareOrganization.js";
+import Conversation from "../components/Conservation/Conversation.js";
+import OrganizationDetail from "../components/Conservation/OrganizationDetail.js";
+import CompareOrganization from "../components/Conservation/CompareOrganization.js";
 
 
 function AppRoutes() {
