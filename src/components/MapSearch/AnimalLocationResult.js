@@ -2,9 +2,12 @@ import './index.css'
 import { useLocation } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import BottomImg from '../PublicPage/BottomImg';
-import { Container, Row } from 'react-bootstrap';
+import { Container, Row, Button } from 'react-bootstrap';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
 
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
+
 
 function AnimalLocationResult() {
     const { state } = useLocation();
@@ -44,8 +47,27 @@ function AnimalLocationResult() {
     const onUnmount = useCallback(function callback(map) {
         setMap(null)
     }, [])
+
+    const BackButton = () => {
+		const goBack = () => {
+		  window.history.back(); // This will navigate back to the previous page in browser history
+		};
+
+        const left = faArrowLeftLong;
+	  
+		return (
+		  <Button onClick={goBack} style={{width:'fit-content'}}>
+			<FontAwesomeIcon icon={left}/>
+		  </Button>
+		);
+	  };
+
     return isLoaded ? (
+        <>
         <Container>
+            <Row>
+                <BackButton />
+            </Row>
             <Row>
                 <div style={{ paddingBottom: '50px' }}>
                     <GoogleMap
@@ -66,6 +88,7 @@ function AnimalLocationResult() {
                 </div>
             </Row>
         </Container>
+        </>
     ) : <></>
 }
 export default AnimalLocationResult;
