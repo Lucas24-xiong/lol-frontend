@@ -63,7 +63,14 @@ function MapSearch() {
                 <Row >
                     <Col>
                         <div id="map_top_text">
-                            <img src="/asset/layout_img/map_search.jpg" />
+                            <img src="/asset/layout_img/map_search.png" />
+                            <div>
+                                <span style={{ color: 'rgba(5, 113, 87, 1)' }}>
+                                    Unlock the hidden treasures of nature in your suburb!
+                                    <br />
+                                </span>
+                                Simply share your location to discover the unique fauna waiting to be found in your area.
+                            </div>
                         </div>
                     </Col>
                 </Row>

@@ -8,11 +8,11 @@ import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
 
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
 
-
-function AnimalLocationResult() {
+function AnimalLocationResult(props) {
+    const {mark_locations} = props;
     const { state } = useLocation();
     // get animal data from state
-    const [locations, setAnimalResult] = useState(state && state.locations || [])
+    const [locations, setAnimalResult] = useState(state && state.locations || mark_locations ||[])
     // process data to this structure
     const positions = locations.map(item => {
         return {
