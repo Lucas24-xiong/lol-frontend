@@ -27,7 +27,6 @@ function Conversation() {
                         <DescCard />
                         <ImgCard />
                     </div>
-
                 </Row>
             </Container>
 

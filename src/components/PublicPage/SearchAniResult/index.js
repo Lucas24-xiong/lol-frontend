@@ -20,7 +20,7 @@ function SearchAniResult() {
     }
     //find animal location 
     const findLocationHandler = () => {
-        navigate('/animal-location-result', { state: { locations: animal_result.sightings_coords } });
+        navigate('/animal-location-result', { state: { locations: animal_result.sightings_coords, ani_name: animal_result.name} });
     }
 
     // get safety info

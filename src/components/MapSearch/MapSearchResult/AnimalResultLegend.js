@@ -3,6 +3,7 @@ import './index.css'
 import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
 
 function AnimalResultLegend(props) {
     const { animal_map_data } = props
@@ -20,17 +21,17 @@ function AnimalResultLegend(props) {
                     <Col >
                         {
                             animal_map_data.map((item, index) => {
-                                return <div  key={`${index}-` + uuidv4()} className="map_legends">
+                                return <div key={`${index}-` + uuidv4()} className="map_legends">
                                     <span>
-                                     <FontAwesomeIcon icon={faLocationDot} flip size="2xl" style={{color:item.color}} />
+                                        <FontAwesomeIcon icon={faLocationDot} flip size="2xl" style={{ color: item.color }} />
                                     </span>
-                                    <span>
+                                    <Link to='/search-ani-result'  state={{"ani_name":item.name}}>
                                         <img src={item.url} />
+                                    </Link>
+                                    <span style={{width:'35%'}}>
+                                        {item.name}
                                     </span>
-                                    <span>
-                                    {item.name}
-                                    </span>
-                                    </div>
+                                </div>
                             })
                         }
                     </Col>

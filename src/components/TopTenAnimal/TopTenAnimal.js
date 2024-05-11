@@ -3,8 +3,6 @@ import TopTenAnimalCardAnimalCard from './TopTenAnimalCard.js'
 import { Container, Row, Col } from 'react-bootstrap';
 import topTenAnimals from '../../assets/data/dangerous_animals.json'
 function TopTenAnimal() {
-
-console.log(topTenAnimals)
     return (
         <>
             <Container>
@@ -26,7 +24,6 @@ console.log(topTenAnimals)
                         {
                             topTenAnimals.map((item, index) => {
                                 return <TopTenAnimalCardAnimalCard key={index} item={item} />
-
                             })
                         }
                     </Col>

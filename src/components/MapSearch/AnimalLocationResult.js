@@ -9,10 +9,11 @@ import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
 
 function AnimalLocationResult(props) {
-    const {mark_locations} = props;
+    const { mark_locations } = props;
     const { state } = useLocation();
     // get animal data from state
-    const [locations, setAnimalResult] = useState(state && state.locations || mark_locations ||[])
+    const [locations, setAnimalResult] = useState(state && state.locations || mark_locations || [])
+    const [ani_name, setAniName] = useState(state && state.ani_name || '')
     // process data to this structure
     const positions = locations.map(item => {
         return {
@@ -49,45 +50,46 @@ function AnimalLocationResult(props) {
     }, [])
 
     const BackButton = () => {
-		const goBack = () => {
-		  window.history.back(); // This will navigate back to the previous page in browser history
-		};
+        const goBack = () => {
+            window.history.back(); // This will navigate back to the previous page in browser history
+        };
 
         const left = faArrowLeftLong;
-	  
-		return (
-		  <Button onClick={goBack} style={{width:'fit-content'}}>
-			<FontAwesomeIcon icon={left}/>
-		  </Button>
-		);
-	  };
+
+        return (
+            <Button onClick={goBack} style={{ width: 'fit-content' }}>
+                <FontAwesomeIcon icon={left} />
+            </Button>
+        );
+    };
 
     return isLoaded ? (
         <>
-        <Container>
-            <Row>
-                <BackButton />
-            </Row>
-            <Row>
-                <div style={{ paddingBottom: '50px' }}>
-                    <GoogleMap
-                        center={center}
-                        zoom={7}
-                        onLoad={onLoad}
-                        onUnmount={onUnmount}
-                        mapContainerClassName='map_container'
-                    >
-                        {positions.map((position, index) => (
-                            <Marker
-                                key={index}
-                                position={position}
-                            />
-                        ))}
-                    </GoogleMap>
-                    {/* <BottomImg /> */}
-                </div>
-            </Row>
-        </Container>
+            <Container>
+                <Row>
+                    <BackButton />
+                </Row>
+                <Row>
+                    <div style={{ paddingBottom: '50px' }}>
+                        <GoogleMap
+                            center={center}
+                            zoom={7}
+                            onLoad={onLoad}
+                            onUnmount={onUnmount}
+                            mapContainerClassName='map_container'
+                        >
+                            {positions.map((position, index) => {
+                                return <Marker
+                                    key={index}
+                                    position={position}
+                                    title={ani_name}
+                                />
+                            })}
+                        </GoogleMap>
+                        {/* <BottomImg /> */}
+                    </div>
+                </Row>
+            </Container>
         </>
     ) : <></>
 }

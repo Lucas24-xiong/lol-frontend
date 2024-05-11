@@ -6,15 +6,7 @@ import { Link } from 'react-router-dom';
 import "./index.css"
 import NameSearchAnimal from './NameSearchAnimal';
 import { useState } from 'react';
-
-// import translateLanguage from 'utils/translateLanguage';
-
 import { Translator } from '@miracleufo/react-g-translator';
-
-
-
-
-
 
 function Header() {
     const [currentLanguage, setCurrentLanguage] = useState("");
@@ -85,7 +77,7 @@ function Header() {
                                                 </Translator>
                                             }  onClick={(e) => navClickHandler(e)} >
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Know Your Organisations!</Link>
-                                                <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Compare the Organisations!</Link>
+                                                <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/compare_detail">Compare the Organisations!</Link>
                                             </NavDropdown>
                                         </Nav>
                                     </Navbar.Collapse>

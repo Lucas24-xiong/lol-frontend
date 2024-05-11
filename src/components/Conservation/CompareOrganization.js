@@ -3,7 +3,7 @@ import './index.css'
 function CompareOrganization() {
     return (
         <>
-        <Container>
+            <Container>
                 <Row >
                     <Col>
                         <div className="conservation_top_text">
@@ -15,8 +15,8 @@ function CompareOrganization() {
                             </div>
                         </div>
                     </Col>
-                </Row></Container>
-            
+                </Row>
+            </Container>
         </>
     )
 }

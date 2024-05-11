@@ -2,7 +2,7 @@ import './index.css'
 import { Card, Spinner } from 'react-bootstrap';
 import { useState } from 'react';
 function TopTenAnimalCardAnimalCard(props) {
-    // const [cardFlip, setCardFlip] = useState(true)
+    // get each animal details
     const { item } = props;
 
     return (
