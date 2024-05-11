@@ -4,6 +4,7 @@ import BottomImg from '../BottomImg';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios'
+import ScrollToTop from '../../ScrollToTop';
 
 function SearchAniResult() {
     const { state } = useLocation();
@@ -47,6 +48,7 @@ function SearchAniResult() {
 
     return (
         <>
+            <ScrollToTop />
             <Container id="search_result_container">
                 <Row  >
                     <Col lg={9} md={10} sm={11}>

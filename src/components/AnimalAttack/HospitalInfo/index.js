@@ -6,6 +6,7 @@ import { Container, Row, Col} from 'react-bootstrap';
 import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import ScrollToTop from '../../ScrollToTop';
 
 
 function HospitalInfo() {
@@ -52,6 +53,7 @@ function HospitalInfo() {
 
     return (
         <>
+        <ScrollToTop />
         <Container id="search_result_container">
         <Row >
             <Col>

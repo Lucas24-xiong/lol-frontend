@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useLocation} from 'react-router-dom';
 import axios from 'axios';
+import ScrollToTop from '../../ScrollToTop';
 
 function SafetyInfo() {
     let navigate = useNavigate();
@@ -117,6 +118,7 @@ function SafetyInfo() {
 
     return (
       <>
+        <ScrollToTop />
         <Container>
             <Row >
               <Col>

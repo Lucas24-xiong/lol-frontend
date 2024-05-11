@@ -241,13 +241,7 @@ function FeaturesOption() {
                         <Button className='home_card_btn' variant="outline-light" onClick={clearHandler}>Clear all</Button>
                     </Col>
                 </Row>
-                <Row>
-                    <Col>
-                        <div className='mid_text'>
-                        Meet Your Local Wildlife VIPs! These critters are your top contenders for the animal you just spotted!
-                        </div>
-                    </Col>
-                </Row>
+
             </Container>
         </>
     )
