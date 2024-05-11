@@ -45,16 +45,14 @@ input.form-control:focus{
 .dropdown-menu.show a:not(:last-child){
     border-bottom: 1px solid white;
 }
-/* #search_recommendation{
-    color: red;
-    position: absolute;
-    width: 100%;
-    text-align: left;
-    background-color: white;
-    height: 200px;
-    top: 100%;
-    right: 0;
-} */
+
+#language_select{
+    width: 150px;
+    background-color: #022c22;
+    color: white;
+    background-image: none;
+    appearance: auto;
+}
 
 .search_name{
     z-index: 100;

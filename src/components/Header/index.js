@@ -7,7 +7,7 @@ import "./index.css"
 import NameSearchAnimal from './NameSearchAnimal';
 import { useState } from 'react';
 
-import translateLanguage from 'utils/translateLanguage';
+// import translateLanguage from 'utils/translateLanguage';
 
 import { Translator } from '@miracleufo/react-g-translator';
 
@@ -38,8 +38,8 @@ function Header() {
     const languageChangeHandler = async (e) => {
         setOldLanguage(currentLanguage)
         setCurrentLanguage(e.target.value)
-        console.log(currentLanguage)
-        console.log(oldLanguage)
+        // console.log(currentLanguage)
+        // console.log(oldLanguage)
     }
 
     return (
@@ -47,7 +47,7 @@ function Header() {
         <div id='header_contariner'>
             <Navbar collapseOnSelect expand="md">
                 <Container className='text-center justify-content-around' id='header_container'>
-                    <Row md="auto" className="align-items-center justify-content-md-between justify-content-sm-center" style={{ width: "100%" }}>
+                    <Row md="auto" className="align-items-center justify-content-md-between justify-content-sm-center" style={{ width: "100%"}}>
                         <Translator from={oldLanguage} to={currentLanguage}>
                             <Row md="auto" className="align-items-center justify-content-start justify-content-" >
                                 <Col style={{ textAlign: 'left' }} >
@@ -80,7 +80,7 @@ function Header() {
 
                                             <NavDropdown title={
                                                 <Translator from={oldLanguage} to={currentLanguage}>
-                                                    <>Consevation<FontAwesomeIcon icon={faCaretDown} flip /></>
+                                                    <>Conservation<FontAwesomeIcon icon={faCaretDown} flip /></>
                                                 </Translator>
                                             }  onClick={(e) => navClickHandler(e)} >
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Know Your Organisations!</Link>
@@ -92,15 +92,16 @@ function Header() {
                                 {/* </Router> */}
                             </Row>
                         </Translator>
-                        <Col sm={{ span: 4 }} md={{ span: 4 }} lg={{ span: 2, offset: 0 }} >
-                            <Form.Select aria-placeholder='Translate' size="sm" onChange={languageChangeHandler} value={currentLanguage}>
+                        {/* <Col sm={{ span: 4 }} md={{ span: 4 }} lg={{ span: 2, offset: 0 }} > */}
+                            
+                        {/* </Col> */}
+                        <Translator from={oldLanguage} to={currentLanguage}>
+                            <Col sm={{ span: 12 }} md={{ span: 12}} lg={{ span: 4, offset: 0 }} style={{ display:'flex' }}>
+                            <Form.Select id='language_select' aria-placeholder='Translate' size="sm" onChange={languageChangeHandler} value={currentLanguage}>
                                 <option value="en">English</option>
                                 <option value="ko">한국어</option>
                                 <option value="ja">日本語</option>
                             </Form.Select>
-                        </Col>
-                        <Translator from={oldLanguage} to={currentLanguage}>
-                            <Col sm={{ span: 8 }} md={{ span: 8 }} lg={{ span: 3, offset: 0 }} >
                                 <NameSearchAnimal />
                             </Col>
                         </Translator>
