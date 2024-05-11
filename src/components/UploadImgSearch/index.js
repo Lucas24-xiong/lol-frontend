@@ -17,7 +17,7 @@ function UploadImgSearch() {
     const uploadImageHandler = () => {
         // hide input or not 
         let file_upload = document.getElementById('file_input')
-        if(file_upload.files.length == 0) return  
+        if (file_upload.files.length == 0) return
         file_upload.setAttribute('disabled', true)
         let upload_btn = document.getElementById('btn_wrap')
         upload_btn.setAttribute('disabled', true)
@@ -28,9 +28,21 @@ function UploadImgSearch() {
         // get input file for the request
         let file = file_upload.files[0]
         if (!file) return
+        // file size limit
+        if (file.size >= 35 * 1024 * 1024) {
+            file_upload.removeAttribute('disabled')
+            upload_btn.removeAttribute('disabled')
+            spinner.style.display = 'none';
+            upload_icon.style.display = 'inline-block';
+            setAlertMessage("File size no greater than 35MB")
+        }
         // file type limit
         if (!/^image\/.*/.test(file.type)) {
-            alert('Please upload JPG/JPEG/PNG file')
+            file_upload.removeAttribute('disabled')
+            upload_btn.removeAttribute('disabled')
+            spinner.style.display = 'none';
+            upload_icon.style.display = 'inline-block';
+            setAlertMessage('Please upload JPG/JPEG/PNG file')
             return
         }
         let fileName = file.name
@@ -40,25 +52,25 @@ function UploadImgSearch() {
         axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file)
             .then(response => {
                 // console.log(response)
-                if(response.data.message) throw response.data.message
-                if(response.data.model === "primary"){  //get marched response
+                if (response.data.message) throw response.data.message
+                if (response.data.model === "primary") {  //get marched response
                     let name = response.data.name;
                     // navigate to search result page and transmit a state param ani_name
                     navigate('/search-ani-result', { state: { ani_name: name } });
-                }else{
-                    if(response.data.model === "fallback"){  // means don't get matched response and should send request to search by calss 
-                        axios.get('https://equebi9de1.execute-api.ap-southeast-2.amazonaws.com/default/searchByClass',{
+                } else {
+                    if (response.data.model === "fallback") {  // means don't get matched response and should send request to search by calss 
+                        axios.get('https://equebi9de1.execute-api.ap-southeast-2.amazonaws.com/default/searchByClass', {
                             params: {
-                                class : response.data.class
+                                class: response.data.class
                             }
                         })
-                        .then(response=>{
-                            navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback", class: response.config.params.class}});
-                        })
-                        .catch(err=>{
-                            alert(err)
-                        })
-                    }else {
+                            .then(response => {
+                                navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback", class: response.config.params.class } });
+                            })
+                            .catch(err => {
+                                setAlertMessage(err)
+                            })
+                    } else {
                         throw response.data.message
                     }
                 }

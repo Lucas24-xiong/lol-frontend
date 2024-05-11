@@ -25,6 +25,7 @@ div.conservation_top_text > div{
     background-color: #012c23;
     display: flex;
     justify-content: space-evenly;
+    margin-bottom: 80px;
 }
 
 .img_card{
