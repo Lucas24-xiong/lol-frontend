@@ -76,7 +76,7 @@ function Header() {
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/top-ten-animal">Top 10 Dangerous Animals</Link>
                                             </NavDropdown>
 
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">AnimalAttack</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link>
 
                                             <NavDropdown title={
@@ -97,7 +97,7 @@ function Header() {
                             
                         {/* </Col> */}
                         <Translator from={oldLanguage} to={currentLanguage}>
-                            <Col sm={{ span: 12 }} md={{ span: 12}} lg={{ span: 4, offset: 0 }} style={{ display:'flex' }}>
+                            <Col sm={{ span: 12 }} md={{ span: 12}} xl={{ span: 4, offset: 0 }} lg={{ span: 8, offset: 2 }} style={{ display:'flex' }}>
                             <Form.Select id='language_select' aria-placeholder='Translate' size="sm" onChange={languageChangeHandler} value={currentLanguage}>
                                 <option value="en">English</option>
                                 <option value="ko">한국어</option>

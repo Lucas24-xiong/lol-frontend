@@ -24,7 +24,6 @@ function Conversation() {
                         <DescCard />
                     </div>
                     <div className='conservation_card'>
-                        
                         <DescCard />
                         <ImgCard />
                     </div>
