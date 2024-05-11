@@ -4,7 +4,7 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 import animalNameData from '../../assets/data/animal_names.json'
 import { ReactSearchAutocomplete } from 'react-search-autocomplete'

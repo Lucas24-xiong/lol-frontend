@@ -3,10 +3,12 @@ import './index.css'
 import SearchCard from './SearchCard';
 import TopText from './TopText';
 import HomeImgList from './HomeImgList';
+import { Translator } from '@miracleufo/react-g-translator';
 
 function Home() {
     return (
         <>
+        <Translator from='en' to= 'ja'>
             <Container className='home_text'>
                 <TopText></TopText>
                 <HomeImgList />
@@ -27,6 +29,7 @@ function Home() {
                     </Col>
                 </Row>
             </Container>
+            </Translator>
         </>
     )
 }

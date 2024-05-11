@@ -241,6 +241,7 @@ function FeaturesOption() {
                         <Button className='home_card_btn' variant="outline-light" onClick={clearHandler}>Clear all</Button>
                     </Col>
                 </Row>
+
             </Container>
         </>
     )

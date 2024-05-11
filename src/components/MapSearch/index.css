@@ -10,13 +10,12 @@
 }
 
 div#map_top_text > div{
-    width: 65%;
+    width: 80%;
     position: absolute;
     top: 10%;
-    left: 5%;
     text-align: center;
     font-weight: 650;
-    font-size: 3rem;
+    font-size: 2rem;
 }
 #postcode_wrap{
     position: relative;
@@ -54,17 +53,17 @@ div.suburb_name .wrapper{
 }
 @media screen and (max-width: 1200px) {
     div#map_top_text > div{
-        font-size: 2.5rem;
+        font-size: 1.5rem;
     } 
 }
 @media screen and (max-width: 992px) {
     div#map_top_text > div{
-        font-size: 2rem;
+        font-size: 1.3rem;
     } 
 }
 @media screen and (max-width: 768px) {
     div#map_top_text > div{
-        font-size: 1.5rem;
+        font-size: 0.8rem;
     } 
 }
 
