@@ -1,16 +1,23 @@
 import './index.css'
-import { Container, Row,Button, Col} from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
+import { Container, Row,Button, Card, Spinner, Col} from 'react-bootstrap';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { useLocation} from 'react-router-dom';
 import axios from 'axios';
 import ScrollToTop from '../../ScrollToTop';
+
 
 function SafetyInfo() {
     let navigate = useNavigate();
     const state = useLocation();
+    const [spinner_flag, setSpinnerFlag] = useState(true)  // status of spinner
     const [safety_info, setSafetyInfo] = useState("");
+    const [animal_result, setAnimalResult] = useState({})
     
+    // img onload event
+    const imgOnLoad = () => {
+      setSpinnerFlag(false)
+  }
+
     useEffect(() => {
       // handle when redirected from animal attack page
       if ('animals_result' in state.state) {
@@ -20,6 +27,7 @@ function SafetyInfo() {
     })
     .then((response) => {
       if (response.data.message) throw response.data.message;
+      setAnimalResult(response.data);
       setSafetyInfo(response.data.safety_info);
     }, (error) => {
       console.log(error);
@@ -32,7 +40,7 @@ function SafetyInfo() {
   })
   .then((response) => {
     if (response.data.message) throw response.data.message;
-    console.log(response.data.safety_info);
+    setAnimalResult(response.data);
     setSafetyInfo(response.data.safety_info);
   }, (error) => {
     console.log(error);
@@ -128,6 +136,18 @@ function SafetyInfo() {
                       Steps to do after an attack.
                     </div>
                 </div>
+              </Col>
+            </Row>
+            <Row>
+              <Col className='search_result_ani_img' lg={{ span: 3, offset: 0 }} md={{ span: 5, offset: 6 }} sm={{ span: 6, offset: 4 }} xs={{ span: 7, offset: 4 }}>
+                        <Card>
+                            <Card.Body>
+                                {spinner_flag && <Spinner animation="border" role="status">
+                                </Spinner>}
+                                <img src={animal_result.url} alt='animal_result.name' onLoad={imgOnLoad}
+                                    style={{ display: spinner_flag ? 'none' : 'block' }} />
+                            </Card.Body>
+                        </Card>
               </Col>
             </Row>
             <Row>

@@ -55,11 +55,12 @@ function UploadImgSearch() {
                 if (response.data.message) throw response.data.message
                 if (response.data.model === "primary") {  //get marched response
                     let name = response.data.name;
+                    let confidence = response.data.confidence;
                     // navigate to search result page and transmit a state param ani_name
-                    navigate('/search-ani-result', { state: { ani_name: name } });
-                } else {
-                    if (response.data.model === "fallback") {  // means don't get matched response and should send request to search by calss 
-                        axios.get('https://equebi9de1.execute-api.ap-southeast-2.amazonaws.com/default/searchByClass', {
+                    navigate('/search-ani-result', { state: { ani_name: name, confidence: confidence } });
+                }else{
+                    if(response.data.model === "fallback"){  // means don't get matched response and should send request to search by calss 
+                        axios.get('https://equebi9de1.execute-api.ap-southeast-2.amazonaws.com/default/searchByClass',{
                             params: {
                                 class: response.data.class
                             }
