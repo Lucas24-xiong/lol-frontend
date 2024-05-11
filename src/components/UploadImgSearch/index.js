@@ -117,7 +117,7 @@ function UploadImgSearch() {
                         </Alert>
                     </Col>
                     <Col id="download_wrap" >
-                        <DownloadImage imageUrl="https://inaturalist-open-data.s3.amazonaws.com/photos/345605781/large.png" fileName="regent_honeyeater.jpg" />
+                        <DownloadImage imageUrl="https://inaturalist-open-data.s3.amazonaws.com/photos/378212785/large.jpeg" fileName="australian_magpie.jpg" />
                     </Col>
                 </Row>
                 <Row>
