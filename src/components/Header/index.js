@@ -52,8 +52,9 @@ function Header() {
                             <Row md="auto" className="align-items-center justify-content-start justify-content-" >
                                 <Col style={{ textAlign: 'left' }} >
                                     <Link to="/">
-                                        <Navbar.Brand >
-                                            <FontAwesomeIcon icon={faOtter} bounce />
+                                        <Navbar.Brand style={{margin:0}} >
+                                            {/* <FontAwesomeIcon icon={faOtter} bounce /> */}
+                                            <img src='/logo.jpg' style={{width:'50px', borderRadius:'5px'}} />
                                         </Navbar.Brand>
                                     </Link>
                                 </Col>
