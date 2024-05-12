@@ -1,6 +1,51 @@
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import './index.css'
+import axios from 'axios'
+import { useEffect, useState } from 'react';
+import organization_bar from '../../utils/instance_bar.js'
+import draw_line from '../../utils/instance_line.js'
+
 function CompareOrganization() {
+    const [organisationData, setOrganisationData] = useState([]);
+    useEffect(() => {
+        axios.get("https://x56k7jn0ad.execute-api.ap-southeast-2.amazonaws.com/default/getOrganisations?stats")
+            .then(res => {
+                const temp = res.data[1].num_activities_all.map((item) => ({
+                    "organization": item.name,
+                    "count": item.num_activities
+                }));
+
+                const donation_data = res.data[3].donations_all.map(item => {
+                    return {
+                        "organization": item.name,
+                        "count": item.donations
+                    }
+                })
+
+                const grants_data = res.data[4].govt_grants_all.map(item => {
+                    return {
+                        "organization": item.name,
+                        "count": item.govt_grants
+                    }
+                })
+                setOrganisationData(res.data)
+                // organization_bar(organization_bar_data)
+                return { temp, donation_data, grants_data }
+            })
+            .then((res) => {
+                const { temp, donation_data, grants_data } = res;
+                let donation_node = document.getElementById("donation_line");
+                let grants_node = document.getElementById("grants_line");
+                // drwa bar cart
+                organization_bar(temp)
+                // draw line chart
+                draw_line(donation_data.slice(0, 5), donation_node, "donation");
+                draw_line(grants_data.slice(0, 5), grants_node, "grants");
+            })
+            .catch(err => {
+                console.log(err)
+            })
+    }, [])
     return (
         <>
             <Container>
@@ -14,6 +59,71 @@ function CompareOrganization() {
                                 </span>
                             </div>
                         </div>
+                    </Col>
+                </Row>
+                <Row>
+                    <Col>
+                        <div className='organization_card' style={{ backgroundColor: " #406B61" }}>
+                            <h4 style={{ color: "white" }}>
+                                Number of Volunteers in each organisation
+                            </h4>
+                            <div className='organization_volunteer'>
+                                {
+                                    organisationData[0] && organisationData[0].num_volunteers_all.map((item, index) => {
+                                        return (<span key={index}>
+                                            <img src={`/asset/organization/volunteers/volunteer${index + 1}.png`} />
+                                            <div>{item.num_volunteers}</div>
+                                            <div style={{ textAlign: 'center' }}>{item.name}</div>
+                                        </span>)
+                                    })
+                                }
+                            </div>
+                        </div>
+
+                        <div className='organization_card' style={{ backgroundColor: " #C0BAAF" }}>
+                            <h4 style={{ color: "#067633" }}>
+                                Number of Saved animals by each organisation
+                            </h4>
+                            <div className='organization_volunteer' style={{ color: "#067633" }}>
+                                {
+                                    organisationData[2] && organisationData[2].num_saved_animals_all.slice(0, 5).map((item, index) => {
+                                        return (<span>
+                                            <img src={`/asset/organization/savedAnimals/save${index + 1}.png`} />
+                                            <div>{item.num_saved_animals}</div>
+                                            <div style={{ textAlign: 'center' }}>{item.name}</div>
+                                        </span>)
+                                    })
+                                }
+                            </div>
+                        </div>
+
+                        <div className='organization_card' style={{ backgroundColor: " #406B61" }}>
+                            <h4 style={{ color: "white" }}>
+                                Number of Successful projects by each organisation
+                            </h4>
+                            {/* <div style={{width:"60%", margin:"0, auto", backgroundColor:"white"}}> */}
+                            <div className='chart_container' id='right_side_container' >
+                            </div>
+                            {/* </div> */}
+                        </div>
+
+                        <div className='organization_card' style={{ backgroundColor: " #C0BAAF" }}>
+                            <h4 style={{ color: "#067633" }}>
+                                Donations and Grants by each organisation
+                            </h4>
+                            <span style={{ display: "inline-block", width: "48%" }}>
+                                <h5 style={{ color: "#067633" }}>Donation</h5>
+                                <div className='chart_container' id='donation_line'>
+                                </div>
+
+                            </span>
+                            <span style={{ display: "inline-block", width: "48%", marginLeft: "4%" }} >
+                                <h5 style={{ color: "#067633" }}>grants</h5>
+                                <div className='chart_container' id='grants_line'>
+                                </div>
+                            </span>
+                        </div>
+
                     </Col>
                 </Row>
             </Container>

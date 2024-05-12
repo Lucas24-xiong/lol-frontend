@@ -41,11 +41,11 @@ function Conversation() {
                             return (
                                 index % 2 == 0 ? 
                                 <div className='conservation_card' key={index}>
-                                    <ImgCard  />
+                                    <ImgCard item = {item} />
                                     <DescCard item = {item}/>
                                 </div> : <div className='conservation_card' key={index}>
                                     <DescCard item = {item}/>
-                                    <ImgCard />
+                                    <ImgCard item = {item}/>
                                 </div>
                             )
                         })

@@ -1,9 +1,10 @@
 
-function ImgCard() {
+function ImgCard(props) {
+    const { item} = props;
     return (
         <>
             <div className='img_card'>
-                <img src='/asset/home_img/koala.jpg' />
+                <img src={item.logo_url} />
             </div>
         </>
     )

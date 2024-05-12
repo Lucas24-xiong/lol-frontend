@@ -77,3 +77,33 @@ div.conservation_top_text > div{
 .desc_card h5{
     margin-bottom: 30px;
 }
+
+.organization_card{
+    border-radius: 20px;
+    padding: 20px 20px;
+    margin-bottom: 50px;
+}
+
+.organization_volunteer{
+    color: white;
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 40px;
+
+}
+
+.organization_volunteer>span{
+    width: 20%;
+    text-align: center;
+}
+
+.organization_volunteer img{
+    width: 80%;
+    height: 50%;
+    margin-bottom: 5px;
+}
+
+.chart_container{
+    background-color: white;
+    border-radius: 40px;
+}

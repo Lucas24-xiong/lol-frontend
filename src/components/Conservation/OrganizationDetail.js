@@ -48,7 +48,7 @@ function OrganizationDetail() {
                         {organizationDetailData.name}
                     </h4>
                     <div>
-                        <img align='left' src='/asset/home_img/koala.jpg' />
+                        <img align='left' src={organizationDetailData.logo_url} />
                         {
                             organizationDetailData.description && organizationDetailData.description.map((item, index) => {
                                 return <p key={index}>
