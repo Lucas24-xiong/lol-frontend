@@ -68,8 +68,8 @@ function Header() {
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/top-ten-animal">Top 10 Dangerous Animals</Link>
                                             </NavDropdown>
 
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">AnimalAttack</Link>
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
+                                            {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link> */}
 
                                             <NavDropdown title={
                                                 <Translator from={oldLanguage} to={currentLanguage}>

@@ -1,19 +1,20 @@
 import { Link } from "react-router-dom";
-function DescCard() {
+function DescCard(props) {
+    const { item } = props
     return (
         <>
             <div className='desc_card'>
                 <h5>
-                Australian Wildlife Conservancy
+                    {item.name}
                 </h5>
-                <p >
-                    AWC's Strategy
-                    Australian Wildlife Conservancy's story began on August 2, 1991 when Martin Copley purchased
-                    Karakamia Wildlife Sanctuary in Western Australia. It has since grown to become the largest
-                    private owner and manager of land for conservation in Australia, delivering and influencing
-                    effective conservation across more than 12.9 million hectares across sanctuaries and partnership sites in iconic regions of Australia.
-                </p>
-                <Link to='/conservation_detail' style={{color:'#5468E7', textDecoration:'underline'}}>Learn more →</Link>
+                {
+                    item.description.map((desc_paragraph,index)=>{
+                        return <p key={index}>
+                            {desc_paragraph}
+                        </p>
+                    })
+                }
+                <Link to='/conservation_detail' state={{organizationName:item.name}} style={{ color: '#5468E7', textDecoration: 'underline' }}>Learn more →</Link>
             </div>
         </>
     )
