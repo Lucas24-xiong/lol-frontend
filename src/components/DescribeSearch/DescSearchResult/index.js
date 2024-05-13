@@ -3,6 +3,8 @@ import { Container, Row, Col } from 'react-bootstrap';
 import { useContext } from "react";
 import { DescribeFeaturePageContext } from '../index'
 import AnimalCard from '../../PublicPage/AnimalCard';
+import FloatingUpButton from 'src/components/FloatingUpButton';
+
 function DescSearchResult() {
     const { describeSearchData } = useContext(DescribeFeaturePageContext);
     const animal_list = describeSearchData;
@@ -25,6 +27,7 @@ function DescSearchResult() {
                             return <AnimalCard item={item} key={index} />
                         })
                     }
+                <FloatingUpButton />
                 </Row>
             </Container>
         </>
