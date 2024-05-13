@@ -10,21 +10,21 @@ function CompareOrganization() {
     useEffect(() => {
         axios.get("https://x56k7jn0ad.execute-api.ap-southeast-2.amazonaws.com/default/getOrganisations?stats")
             .then(res => {
-                const avtivities_data = res.data[2].num_activities_all.map((item) => ({
-                    "organization": item.name,
+                const avtivities_data = res.data[2].num_activities_all.slice(0,5).map((item) => ({
+                    "organization": item.acronym ? item.acronym: item.name,
                     "count": item.num_activities
                 }));
 
                 const donation_data = res.data[3].donations_all.map(item => {
                     return {
-                        "organization": item.name,
+                        "organization": item.acronym ? item.acronym: item.name,
                         "count": item.donations
                     }
                 })
 
                 const grants_data = res.data[4].govt_grants_all.map(item => {
                     return {
-                        "organization": item.name,
+                        "organization": item.acronym ? item.acronym: item.name,
                         "count": item.govt_grants
                     }
                 })
