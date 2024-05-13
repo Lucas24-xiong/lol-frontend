@@ -92,6 +92,15 @@ function UploadImgSearch() {
                         </div>
                     </Col>
                 </Row>
+                <Row>
+                    <Col>
+                        <div id='warning_text' style={{margin: 'auto', marginTop: '40px'}}>
+                            Please ensure you maintain a safe distance when taking the animal's picture. Zoom in on the animal to better capture
+                            it on the picture and be careful not to use flash as this may startle some animals. If you are unable to safely get a picture or 
+                            feel unsafe in the vicinity of the animal, you can use <a href="/describe-search">Descriptive Search</a> instead.
+                        </div>
+                    </Col>
+                </Row>
                 <Row id="mid_upload" >
                     <Col md={{ span: 5, offset: 2 }} sm={{ span: 7, offset: 0 }} xs={{ span: 7, offset: 0 }} lg={{ span: 4, offset: 3 }}>
                         <div id="upload_wrap">
