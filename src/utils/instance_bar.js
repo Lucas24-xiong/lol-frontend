@@ -10,7 +10,6 @@ const organization_bar = (data = []) => {
     const marginRight = 0;
     const marginBottom = 30;
     const marginLeft = 40;
-    data = data.slice(-15)
     const organizations = data.map(item => item.organization)
 
 
@@ -92,8 +91,8 @@ const organization_bar = (data = []) => {
         .attr("x", width / 2)
         .attr("y", marginBottom - 5)
         .attr("fill", "currentColor")
-        .attr("text-anchor", "middle")
-        .text("Organizations");
+        .attr("text-anchor", "middle");
+
 
 
     // Add the y-axis and label, and remove the domain line.

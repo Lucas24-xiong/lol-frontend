@@ -1,18 +1,16 @@
-import { Container, Row, Col,} from 'react-bootstrap';
+import { Container, Row, Col, } from 'react-bootstrap';
 import './index.css'
 import SearchCard from './SearchCard';
 import TopText from './TopText';
 import HomeImgList from './HomeImgList';
-import { Translator } from '@miracleufo/react-g-translator';
 
 function Home() {
     return (
         <>
-        <Translator from='en' to= 'ja'>
             <Container className='home_text'>
                 <TopText></TopText>
                 <HomeImgList />
-                
+
                 <Row className='justify-content-between'>
                     <Col >
                         <h2 id='home_subheader'>
@@ -29,7 +27,6 @@ function Home() {
                     </Col>
                 </Row>
             </Container>
-            </Translator>
         </>
     )
 }

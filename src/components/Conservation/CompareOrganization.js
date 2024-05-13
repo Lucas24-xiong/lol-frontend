@@ -118,7 +118,7 @@ function CompareOrganization() {
 
                             </span>
                             <span style={{ display: "inline-block", width: "48%", marginLeft: "4%" }} >
-                                <h5 style={{ color: "#067633" }}>grants</h5>
+                                <h5 style={{ color: "#067633" }}>Grants</h5>
                                 <div className='chart_container' id='grants_line'>
                                 </div>
                             </span>

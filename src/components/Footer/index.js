@@ -1,4 +1,3 @@
-import { Translator } from '@miracleufo/react-g-translator';
 import { Container, Nav, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import "./index.css"
@@ -14,44 +13,42 @@ function Footer() {
     }
 
     return (
-        <Translator from='en' to='ja'>
-            <div style={{ marginTop: '100px' }}>
-                <Container id='footer_container' sm={{ span: 6, offset: 0 }}>
-                    <Col className='footer_column' id='footer_description'>
-                        <div className='footer_header'>Fauna in a Flash</div>
-                        <div className='footer_text'>Fauna in a Flash is a comprehensive website designed to
-                            assist new international students in Victoria by providing concise yet thorough information
-                            on local fauna. Our platform offers valuable insights into both indigenous species and potential
-                            hazards, ensuring a safe and infomred experience in encountering Victoria's diverse wildlife.</div>
-                    </Col>
-                    <Col className='footer_column' id='footer_services' sm={{ span: 3, offset: 1 }}>
-                        <div className='footer_header'>Our Services</div>
-                        {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" /> */}
-                        <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/upload-img-search">Image Search</Link>
-                        </Nav>
-                        <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/describe-search">Descriptive Search</Link>
-                        </Nav>
-                        <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/map-search">Map Search</Link>
-                        </Nav>
-                        <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/animal-attack">Animal Attack</Link>
-                        </Nav>
-                    </Col>
-                    <Col className='footer_column' id='footer_explore' sm={{ span: 2, offset: 0 }}>
-                        <div className='footer_header'>Explore More</div>
-                        <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/">Home</Link>
-                        </Nav>
-                        <Nav>
-                            <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/references">References</Link>
-                        </Nav>
-                    </Col>
-                </Container>
-            </div>
-        </Translator>
+        <div style={{ marginTop: '100px' }}>
+            <Container id='footer_container' sm={{ span: 6, offset: 0 }}>
+                <Col className='footer_column' id='footer_description'>
+                    <div className='footer_header'>Fauna in a Flash</div>
+                    <div className='footer_text'>Fauna in a Flash is a comprehensive website designed to
+                        assist new international students in Victoria by providing concise yet thorough information
+                        on local fauna. Our platform offers valuable insights into both indigenous species and potential
+                        hazards, ensuring a safe and infomred experience in encountering Victoria's diverse wildlife.</div>
+                </Col>
+                <Col className='footer_column' id='footer_services' sm={{ span: 3, offset: 1 }}>
+                    <div className='footer_header'>Our Services</div>
+                    {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" size="sm" /> */}
+                    <Nav>
+                        <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/upload-img-search">Image Search</Link>
+                    </Nav>
+                    <Nav>
+                        <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/describe-search">Descriptive Search</Link>
+                    </Nav>
+                    <Nav>
+                        <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/map-search">Map Search</Link>
+                    </Nav>
+                    <Nav>
+                        <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/animal-attack">Animal Attack</Link>
+                    </Nav>
+                </Col>
+                <Col className='footer_column' id='footer_explore' sm={{ span: 2, offset: 0 }}>
+                    <div className='footer_header'>Explore More</div>
+                    <Nav>
+                        <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/">Home</Link>
+                    </Nav>
+                    <Nav>
+                        <Link onClick={(e) => navClickHandler(e)} className='nav-link foot_link' to="/references">References</Link>
+                    </Nav>
+                </Col>
+            </Container>
+        </div>
     )
 }
 

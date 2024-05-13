@@ -82,9 +82,8 @@ const draw_line = (data = [], line_node, type) => {
         .attr("stroke", (type === "donation" ? "#EDA10D" : "#16DBCC"))
         .attr("stroke-width", 3)
         .on('mouseenter', (e, d) => {
-            console.log(d)
             //remove old text
-            // svg.selectAll('.data-text').remove();
+            svg.selectAll('.data-text').remove();
 
             // set text label
             svg.append('text')
