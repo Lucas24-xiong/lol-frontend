@@ -82,10 +82,10 @@ function SearchAniResult() {
                         {state.hasOwnProperty('confidence') && (state.confidence > 0.5) ? 
                                 (state.confidence > 0.65 ? 
                                     (state.confidence > 0.8 ? 
-                                        <div className='prob_range' style={{backgroundColor: 'green'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use our Descriptive Search feature.</div> 
-                                    : <div className='prob_range' style={{backgroundColor: 'yellow'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use our Descriptive Search feature.</div> 
+                                        <div className='prob_range' style={{backgroundColor: 'green'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use <a href="/describe-search">Descriptive Search</a>.</div> 
+                                    : <div className='prob_range' style={{backgroundColor: 'yellow'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use <a href="/describe-search">Descriptive Search</a>.</div> 
                                     ) 
-                                : <div className='prob_range' style={{backgroundColor: 'red'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use our Descriptive Search feature.</div> 
+                                : <div className='prob_range' style={{backgroundColor: 'red'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use <a href="/describe-search">Descriptive Search</a>.</div> 
                                 ) 
                         : <div></div>
                         }
