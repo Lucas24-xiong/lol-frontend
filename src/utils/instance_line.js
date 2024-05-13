@@ -1,6 +1,5 @@
 import * as d3 from 'd3';
 const draw_line = (data = [], line_node, type) => {
-    console.log(data)
     let svg_node_alive = line_node.querySelector('svg')
     if (svg_node_alive !== null) {
         svg_node_alive.remove();
@@ -55,12 +54,12 @@ const draw_line = (data = [], line_node, type) => {
         .attr("transform", `translate(${marginLeft},0)`)
         .call(d3.axisLeft(y))
         .call(g => g.append("text")
-        .attr("transform", "rotate(-90)")
-        .attr("x", -height / 2)
-        .attr("y", -marginLeft + 20)
-        .attr("fill", "currentColor")
-        .attr("text-anchor", "middle")
-        .text("Count"));
+            .attr("transform", "rotate(-90)")
+            .attr("x", -height / 2)
+            .attr("y", -marginLeft + 20)
+            .attr("fill", "currentColor")
+            .attr("text-anchor", "middle")
+            .text("Count"));
 
     // Append a path for the line.
     svg.append("path")
@@ -69,29 +68,42 @@ const draw_line = (data = [], line_node, type) => {
         .attr("stroke-width", 2)
         .attr("d", line(data));
 
-    // set text label
-    svg.selectAll(".text")
-        .data(data)
-        .enter().append("text")
-        .attr("x", d => x(d.organization))
-        .attr("y", d => y(d.count) - 10)
-        .attr("text-anchor", "middle")
-        .text(d => d.count)
-        .attr("fill", "balck");
 
-    if (type === "donation") {
-        // create dot for each data
-        svg.selectAll(".dot")
-            .data(data)
-            .enter().append("circle")
-            .attr("class", "dot")
-            .attr("cx", d => x(d.organization))
-            .attr("cy", d => y(d.count))
-            .attr("r", 10)  // set radius number
-            .attr("fill", "white")
-            .attr("stroke", "#EDA10D")
-            .attr("stroke-width", 3);
-    }
+
+    // create dot for each data
+    svg.selectAll(".dot")
+        .data(data)
+        .enter().append("circle")
+        .attr("class", "dot")
+        .attr("cx", d => x(d.organization))
+        .attr("cy", d => y(d.count))
+        .attr("r", 5)  // set radius number
+        .attr("fill", "white")
+        .attr("stroke", (type === "donation" ? "#EDA10D" : "#16DBCC"))
+        .attr("stroke-width", 3)
+        .on('mouseenter', (e, d) => {
+            console.log(d)
+            //remove old text
+            // svg.selectAll('.data-text').remove();
+
+            // set text label
+            svg.append('text')
+                .attr('class', 'data-text')
+                .attr("x", x(d.organization))
+                .attr("y", y(d.count) - 10)
+                .attr("text-anchor", "middle")
+                .text(d.count)
+                .attr("fill", "balck");
+            d3.select(e.currentTarget)
+                .attr("fill", (type === "donation" ? "#EDA10D" : "#16DBCC"))
+        })
+        .on('mouseout', (e, d) => {
+            //remove old text
+            svg.selectAll('.data-text').remove();
+            d3.select(e.currentTarget)
+                .attr("fill", "white")
+        })
+        ;
 
     line_node.append(svg.node())
 

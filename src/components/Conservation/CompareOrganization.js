@@ -72,8 +72,8 @@ function CompareOrganization() {
                                     organisationData[0] && organisationData[0].num_volunteers_all.map((item, index) => {
                                         return (<span key={index}>
                                             <img src={`/asset/organization/volunteers/volunteer${index + 1}.png`} />
-                                            <div>{item.num_volunteers}</div>
-                                            <div style={{ textAlign: 'center' }}>{item.name}</div>
+                                            <div style={{fontWeight:"600"}}>{item.num_volunteers}</div>
+                                            <div style={{ textAlign: 'center', fontWeight:"600"  }}>{item.name}</div>
                                         </span>)
                                     })
                                 }
@@ -89,8 +89,8 @@ function CompareOrganization() {
                                     organisationData[1] && organisationData[1].num_saved_animals_all.slice(0, 5).map((item, index) => {
                                         return (<span>
                                             <img src={`/asset/organization/savedAnimals/save${index + 1}.png`} />
-                                            <div>{item.num_saved_animals}</div>
-                                            <div style={{ textAlign: 'center' }}>{item.name}</div>
+                                            <div style={{fontWeight:"600"}}>{item.num_saved_animals}</div>
+                                            <div style={{ textAlign: 'center', fontWeight:"600" }}>{item.name}</div>
                                         </span>)
                                     })
                                 }
