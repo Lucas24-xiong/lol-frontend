@@ -1,15 +1,23 @@
 import './index.css'
-import { Container, Row,Button, Col} from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
+import { Container, Row,Button, Card, Spinner, Col} from 'react-bootstrap';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { useLocation} from 'react-router-dom';
 import axios from 'axios';
+import ScrollToTop from '../../ScrollToTop';
+
 
 function SafetyInfo() {
     let navigate = useNavigate();
     const state = useLocation();
+    const [spinner_flag, setSpinnerFlag] = useState(true)  // status of spinner
     const [safety_info, setSafetyInfo] = useState("");
+    const [animal_result, setAnimalResult] = useState({})
     
+    // img onload event
+    const imgOnLoad = () => {
+      setSpinnerFlag(false)
+  }
+
     useEffect(() => {
       // handle when redirected from animal attack page
       if ('animals_result' in state.state) {
@@ -19,6 +27,7 @@ function SafetyInfo() {
     })
     .then((response) => {
       if (response.data.message) throw response.data.message;
+      setAnimalResult(response.data);
       setSafetyInfo(response.data.safety_info);
     }, (error) => {
       console.log(error);
@@ -31,7 +40,7 @@ function SafetyInfo() {
   })
   .then((response) => {
     if (response.data.message) throw response.data.message;
-    console.log(response.data.safety_info);
+    setAnimalResult(response.data);
     setSafetyInfo(response.data.safety_info);
   }, (error) => {
     console.log(error);
@@ -68,8 +77,24 @@ function SafetyInfo() {
 
         final_msg_obj[index] = str;
         index += 1;
-    });
+      });
 
+    // check length of message
+    if (Object.keys(final_msg_obj).length == 5) {
+      const lastMsgArr = final_msg_obj[4].split(".");
+
+      index = 4;
+      lastMsgArr.forEach((str) => {
+        // don't save the last message
+        if (index === 6) {
+          return;
+        }
+
+        final_msg_obj[index] = str;
+        index += 1;
+      });
+    
+    }
       final_msg_arr.push(final_msg_obj);
       return final_msg_arr;
     };
@@ -101,6 +126,7 @@ function SafetyInfo() {
 
     return (
       <>
+        <ScrollToTop />
         <Container>
             <Row >
               <Col>
@@ -113,6 +139,18 @@ function SafetyInfo() {
               </Col>
             </Row>
             <Row>
+              <Col className='search_result_ani_img' lg={{ span: 3, offset: 0 }} md={{ span: 5, offset: 6 }} sm={{ span: 6, offset: 4 }} xs={{ span: 7, offset: 4 }}>
+                        <Card>
+                            <Card.Body>
+                                {spinner_flag && <Spinner animation="border" role="status">
+                                </Spinner>}
+                                <img src={animal_result.url} alt='animal_result.name' onLoad={imgOnLoad}
+                                    style={{ display: spinner_flag ? 'none' : 'block' }} />
+                            </Card.Body>
+                        </Card>
+              </Col>
+            </Row>
+            <Row>
               <Col id='ani_desc_fetures_text'> 
                 <ul>
                   {msg_processing(safety_info).map((obj) => (
@@ -121,8 +159,8 @@ function SafetyInfo() {
                       &emsp;&emsp;{'- ' + obj[1]}<br />
                       &emsp;&emsp;{'- ' + obj[2]}<br />
                       &emsp;&emsp;{'- ' + obj[3]}<br />
-                      &emsp;&emsp;{'- ' + obj[4]}<br />
-                      &emsp;&emsp;{obj.hasOwnProperty(5) ? '- ' + obj[5]: ''}<br />
+                      &emsp;&emsp;{'- ' + obj[4]}<br />                      
+                      &emsp;&emsp;{(obj.hasOwnProperty(5) && obj[5].includes('Please note')) ? '- ' + obj[5].slice(7) + '.': '- ' + obj[5]}<br />
                       &emsp;&emsp;{obj.hasOwnProperty(6) ? '- ' + obj[6]: ''}<br />
 
                       <div id='hosp_btn'>

@@ -7,6 +7,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import DownloadImage from './DownloadImage';
 import { useState } from "react"
+import { Link } from "react-router-dom";
 
 
 function UploadImgSearch() {
@@ -17,7 +18,7 @@ function UploadImgSearch() {
     const uploadImageHandler = () => {
         // hide input or not 
         let file_upload = document.getElementById('file_input')
-        if(file_upload.files.length == 0) return  
+        if (file_upload.files.length == 0) return
         file_upload.setAttribute('disabled', true)
         let upload_btn = document.getElementById('btn_wrap')
         upload_btn.setAttribute('disabled', true)
@@ -28,9 +29,21 @@ function UploadImgSearch() {
         // get input file for the request
         let file = file_upload.files[0]
         if (!file) return
+        // file size limit
+        if (file.size >= 35 * 1024 * 1024) {
+            file_upload.removeAttribute('disabled')
+            upload_btn.removeAttribute('disabled')
+            spinner.style.display = 'none';
+            upload_icon.style.display = 'inline-block';
+            setAlertMessage("File size no greater than 35MB")
+        }
         // file type limit
         if (!/^image\/.*/.test(file.type)) {
-            alert('Please upload JPG/JPEG/PNG file')
+            file_upload.removeAttribute('disabled')
+            upload_btn.removeAttribute('disabled')
+            spinner.style.display = 'none';
+            upload_icon.style.display = 'inline-block';
+            setAlertMessage('Please upload JPG/JPEG/PNG file')
             return
         }
         let fileName = file.name
@@ -39,25 +52,29 @@ function UploadImgSearch() {
         //send request to backend to get data
         axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file)
             .then(response => {
-                if(response.data.message) throw response.data.message
-                if(response.data.model === "fallback"){  // means don't get matched response and should send request to search by calss 
-                    axios.get('https://equebi9de1.execute-api.ap-southeast-2.amazonaws.com/default/searchByClass',{
-                        params: {
-                            class : response.data.class
-                        }
-                    })
-                    .then(response=>{
-                        navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback", class: response.config.params.class}});
-                    })
-                    .catch(err=>{
-                        alert(err)
-                    })
-                }else if(response.data.model === "primary"){  //get marched response
+                // console.log(response)
+                if (response.data.message) throw response.data.message
+                if (response.data.model === "primary") {  //get marched response
                     let name = response.data.name;
+                    let confidence = response.data.confidence;
                     // navigate to search result page and transmit a state param ani_name
-                    navigate('/search-ani-result', { state: { ani_name: name } });
-                }else if(response.data.model === "similarity"){
-                    throw response.data.message
+                    navigate('/search-ani-result', { state: { ani_name: name, confidence: confidence } });
+                }else{
+                    if(response.data.model === "fallback"){  // means don't get matched response and should send request to search by calss 
+                        axios.get('https://equebi9de1.execute-api.ap-southeast-2.amazonaws.com/default/searchByClass',{
+                            params: {
+                                class: response.data.class
+                            }
+                        })
+                            .then(response => {
+                                navigate('/name-search-result', { state: { animals_result: response.data, state_origin: "fallback", class: response.config.params.class } });
+                            })
+                            .catch(err => {
+                                setAlertMessage(err)
+                            })
+                    } else {
+                        throw response.data.message
+                    }
                 }
             })
             .catch(err => {
@@ -88,6 +105,7 @@ function UploadImgSearch() {
                         </div>
                     </Col>
                 </Row>
+
                 <Row id="mid_upload" >
                     <Col md={{ span: 5, offset: 2 }} sm={{ span: 7, offset: 0 }} xs={{ span: 7, offset: 0 }} lg={{ span: 4, offset: 3 }}>
                         <div id="upload_wrap">
@@ -117,11 +135,17 @@ function UploadImgSearch() {
                         </Alert>
                     </Col>
                     <Col id="download_wrap" >
-                        <DownloadImage imageUrl="https://inaturalist-open-data.s3.amazonaws.com/photos/345605781/large.png" fileName="regent_honeyeater.jpg" />
+                        <DownloadImage imageUrl="https://inaturalist-open-data.s3.amazonaws.com/photos/378212785/large.jpeg" fileName="australian_magpie.jpg" />
                     </Col>
                 </Row>
                 <Row>
-
+                    <Col>
+                        <div id='warning_text' style={{margin: 'auto', marginTop: '40px'}}>
+                            Please ensure you maintain a safe distance when taking the animal's picture. Zoom in on the animal to better capture
+                            it on the picture and be careful not to use flash as this may startle some animals. If you are unable to safely get a picture or 
+                            feel unsafe in the vicinity of the animal, you can use <Link to="/describe-search">Descriptive Search</Link> instead.
+                        </div>
+                    </Col>
                 </Row>
             </Container>
             {/* <BottomImg /> */}

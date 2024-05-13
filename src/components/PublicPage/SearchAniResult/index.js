@@ -4,6 +4,7 @@ import BottomImg from '../BottomImg';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios'
+import ScrollToTop from '../../ScrollToTop';
 
 function SearchAniResult() {
     const { state } = useLocation();
@@ -19,7 +20,7 @@ function SearchAniResult() {
     }
     //find animal location 
     const findLocationHandler = () => {
-        navigate('/animal-location-result', { state: { locations: animal_result.sightings_coords } });
+        navigate('/animal-location-result', { state: { locations: animal_result.sightings_coords, ani_name: animal_result.name} });
     }
 
     // get safety info
@@ -47,6 +48,7 @@ function SearchAniResult() {
 
     return (
         <>
+            <ScrollToTop />
             <Container id="search_result_container">
                 <Row  >
                     <Col lg={9} md={10} sm={11}>
@@ -73,7 +75,22 @@ function SearchAniResult() {
                         </Card>
                     </Col>
                 </Row>
-                <br />
+                <br/>
+                {/* insert probability ranges for image search */}
+                <Row>
+                    <Col style={{marginTop: '30px'}}>
+                        {state.hasOwnProperty('confidence') && (state.confidence > 0.5) ? 
+                                (state.confidence > 0.65 ? 
+                                    (state.confidence > 0.8 ? 
+                                        <div className='prob_range' style={{backgroundColor: 'green'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use <a href="/describe-search">Descriptive Search</a>.</div> 
+                                    : <div className='prob_range' style={{backgroundColor: 'yellow'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use <a href="/describe-search">Descriptive Search</a>.</div> 
+                                    ) 
+                                : <div className='prob_range' style={{backgroundColor: 'red'}}>We are {state.confidence * 100}% confident with this animal search. Please check that the animal image being displayed matches what you actually encountered. If not, please use <a href="/describe-search">Descriptive Search</a>.</div> 
+                                ) 
+                        : <div></div>
+                        }
+                    </Col>
+                </Row>
                 <Row>
                     <Col id='ani_desc_fetures_text'>
                         <ul>

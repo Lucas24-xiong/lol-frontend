@@ -49,17 +49,17 @@ div.top_text > div{
 }
 @media screen and (max-width: 1200px) {
     div.top_text > div{
-        font-size: 2.5rem;
+        font-size: 2rem;
     } 
 }
 @media screen and (max-width: 992px) {
     div.top_text > div{
-        font-size: 2rem;
+        font-size: 1.5rem;
     } 
 }
 @media screen and (max-width: 768px) {
     div.top_text > div{
-        font-size: 1.5rem;
+        font-size: 1rem;
     } 
 }
 
@@ -67,4 +67,17 @@ div.top_text > div{
     position: relative;
     cursor: pointer;
     margin-top: 60px;
+}
+
+#warning_text{
+    list-style: none;
+    width: 90%;
+    font-size: 1.3rem;
+    background-color: #C8C0B7;
+    color: #000000;
+    border: 1px solid #C8C0B7;
+    border-radius: 10px;
+    padding: 5px 10px;
+    margin-top: 40px;
+    text-align: left;
 }

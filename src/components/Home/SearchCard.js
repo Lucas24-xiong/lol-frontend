@@ -9,9 +9,9 @@ function SearchCard() {
                     <Col md={{ span: 8, offset: 2 }} lg={{ span: 4, offset: 0 }}  >
                         <Card>
                             <Card.Body>
-                                <Card.Title>Image Search</Card.Title>
+                                <Card.Title>Let's Play Detective!</Card.Title>
                                 <Card.Text>
-                                    Upload a pic of the animal you've spotted and let us 
+                                    Upload a pic of the animal you've spotted and let us
                                     unravel its identity for you! It's like having your own personal wildlife detective!
                                 </Card.Text>
                                 <Link to='upload-img-search'>
@@ -25,9 +25,9 @@ function SearchCard() {
                     <Col md={{ span: 8, offset: 2 }} lg={{ span: 4, offset: 0 }}  >
                         <Card>
                             <Card.Body>
-                                <Card.Title>Descriptive Search</Card.Title>
+                                <Card.Title>Unlock the Mystery!</Card.Title>
                                 <Card.Text>
-                                    Let's Play Detective! Describe the animal you're curious about and we'll uncover 
+                                    Let's Play Detective! Describe the animal you're curious about and we'll uncover
                                     its identity for you. It's like having your own personal wildlife investigator!
                                 </Card.Text>
                                 <Link to='describe-search'>
@@ -39,9 +39,9 @@ function SearchCard() {
                     <Col md={{ span: 8, offset: 2 }} lg={{ span: 4, offset: 0 }} >
                         <Card>
                             <Card.Body>
-                                <Card.Title>Map Search</Card.Title>
+                                <Card.Title>Spot the Animal!</Card.Title>
                                 <Card.Text>
-                                    Map your wildlife adventure! Discover all the animals 
+                                    Map your wildlife adventure! Discover all the animals
                                     awaiting your next trip destination and make every moment count!
                                 </Card.Text>
                                 <Link to='map-search'>

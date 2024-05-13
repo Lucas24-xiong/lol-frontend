@@ -1,0 +1,37 @@
+[
+    {
+        "common_name": "Kangaroos",
+        "url": "/asset/dangerousAnimal/red_kangaroo.jpeg",
+        "description": "In Victoria, there are 3 native species of kangaroos - Red, Western grey and Eastern grey. The predominant species is the Eastern grey while the largest is the Red kangaroo. While normally peaceful, kangaroos can become aggressive if they feel threatened. With their powerful tails used as a counterbalance, kangaroos can deliver powerful kicks that can lead to bruising and internal injuries. Their sharp claws can also leave behind deep cuts and bleeding"
+    },
+    {
+        "common_name": "Eastern Brown snake",
+        "url": "/asset/dangerousAnimal/eastern_brown_snake.jpg",
+        "description": "They are believed to have the second most toxic venom in the world and are responsible for more deaths in Australia by snake bites compared to any other species. The species is highly aggressive and are found to live in populated areas (particularly farms). Its venom is a mixture of a neurotoxin and procoagulant - when bitten it causes paralysis as well as haemorrhaging."
+    },
+    {
+        "common_name": "Copperhead snakes",
+        "url": "/asset/dangerousAnimal/highlands_copperhead_snake.jpeg",
+        "description": "There are 2 species of copperhead snakes - highlands and lowlands. They typically avoid humans but if threatened will initially let out a loud hiss while violently thrashing about. Should it be provoked further, the snake may bite. Their venom has a potent combination of neurotoxic, haemolytic and cytotoxic properties. Their appearance is seasonal, usually emerging in November once winter has quietened but returning to rest in late April."
+    },
+    {
+        "common_name": "Australian magpie",
+        "url": "/asset/dangerousAnimal/australian_magpie.jpeg",
+        "description": "Australian magpies are known to be aggressive during their breeding season (September to November). For a few weeks during this season, the magpies defend their young against perceived intruders by swooping down on them with occasional pecking or scratching with their claws. Magpies are usually found in trees as well as grassy areas and live in territorial groups."
+    },
+    {
+        "common_name": "Redback spider",
+        "url": "/asset/dangerousAnimal/redback_spider.jpg",
+        "description": "For redbacks, only female members are venomous. Extra vigilance is required as these arachnids are commonly found in urban areas. While present all year round, they are less common during the winter months from June to August. Their venom is neurotoxic which results in severe pain, sweating, muscular weakness, nausea and vomiting. Annually, there are more than 250 cases of individuals receiving antivenom but death is rare."
+    },
+    {
+        "common_name": "Great white sharks",
+        "url": "/asset/dangerousAnimal/great_white_shark.png",
+        "description": "While sharks are generally not aggressive, Victoria has seen a number of fatalities from Great White shark attacks. Current evidence suggests the reason for shark attacks is due to mistaken identity. Great White sharks ( in particular pups which are implicated in most human attacks) have poor spatial resolving power and therefore rely on contrast and motion to identify prey. Human surfers with their surfboards and the motions of swimmers tend to mimic sea lions/seals (the sharks’ natural prey)."
+    },
+    {
+        "common_name": "Blue-ringed octopus",
+        "url": "/asset/dangerousAnimal/blue_ringed_octopus.jpg",
+        "description": "These creatures are usually docile but when threatened, 50 to 60 bright blue rings appear over its body - hence its name. The potent tetrodotoxin is present in the saliva of the octopus and is transmitted via biting. In humans, the toxin causes respiratory failure while the victim is still conscious. There is no known antidote. The most common cause for a bite is children mishandling the animal."
+    }
+]

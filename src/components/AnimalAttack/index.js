@@ -4,7 +4,7 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 import animalNameData from '../../assets/data/animal_names.json'
 import { ReactSearchAutocomplete } from 'react-search-autocomplete'
@@ -23,8 +23,15 @@ function AnimalAttack() {
             .then(response => {
                 if(response.data.message) throw response.data.message
                 // returns common name and image url
-                console.log(response);
-                navigate('/safety-info', {state:{animals_result:response.data[0]['common_name']}})
+                console.log(response.data.length);
+
+                // check if more than one animal
+                if (response.data.length > 1) {
+                    navigate('/name-search-result', { state: { animals_result: response.data}})
+                } else {
+                    navigate('/safety-info', {state:{animals_result: response.data[0]['common_name']}})
+                }
+                
             })
             .catch(err => {
                 // alert(err)

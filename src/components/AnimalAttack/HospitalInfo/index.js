@@ -6,6 +6,7 @@ import { Container, Row, Col} from 'react-bootstrap';
 import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import ScrollToTop from '../../ScrollToTop';
 
 
 function HospitalInfo() {
@@ -13,14 +14,15 @@ function HospitalInfo() {
     const [hospital_info, setHospitalInfo] = useState([]);
     // console.log(hospital_info,state)
 
+    const data = {'lon': state.lon,
+                  'lat': state.lat};
 
 
     useEffect(() => {
         if (state.lat && state.lon) {
-            axios.get("https://j43ocsu6yi.execute-api.ap-southeast-2.amazonaws.com/default/getSafe", {params: {
-                "lat": state.lat,
-                "lon": state.lon}
-      })
+            // console.log(state.lat);
+            // console.log(state.lon);
+            axios.post("https://j43ocsu6yi.execute-api.ap-southeast-2.amazonaws.com/default/getSafe", data)
       .then((response) => {
         // console.log(response)
         if (response.data.message) throw response.data.message;
@@ -51,6 +53,7 @@ function HospitalInfo() {
 
     return (
         <>
+        <ScrollToTop />
         <Container id="search_result_container">
         <Row >
             <Col>

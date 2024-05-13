@@ -1,5 +1,5 @@
 import './index.css'
-import { Container, Row, Col, Button, Form } from "react-bootstrap";
+import { Container, Row, Col, Button, Form, Alert } from "react-bootstrap";
 import { useState, useContext } from 'react';
 import { DescribeFeaturePageContext } from '../index'
 import featureData from '../../../assets/data/questions.json'
@@ -17,6 +17,8 @@ function FeaturesOption() {
     // store the user selected feature data
     const [include, setInclude] = useState([])
     const [exclude, setExclude] = useState([])
+    // for storing error message
+    const [alertMessage, setAlertMessage] = useState("")
 
     // selected features list
     const [selected_feature, setSelectedFeature] = useState([])
@@ -88,10 +90,16 @@ function FeaturesOption() {
                 setResponsFeatureData(tem_feature_list)
             })
             .catch(err => {
-                alert(err)
+                // alert(err)
+                setAlertMessage(err);
                 clearHandler()
             })
     }
+
+    // Handle alert dismissal
+    const handleAlertDismiss = () => {
+        setAlertMessage(""); // Clear the alert message when dismissed
+    };
 
     // click refine button 
     const refineHandler = () => {
@@ -136,6 +144,21 @@ function FeaturesOption() {
     return (
         <>
             <Container id='feature_option_container'>
+                <Row>
+                <div style={{position:'relative', margin: 'auto' , width: '180px'}}>
+                                    {alertMessage && ( // Ensure the alert is displayed when alertMessage has content
+                                        <Alert
+                                            id="search_name_alter"
+                                            dismissible
+                                            variant="danger"
+                                            onClose={handleAlertDismiss} // Dismiss the alert on user action
+                                            // style={{marginTop: '10px' }} // Optional styling for better visibility
+                                        >
+                                            {alertMessage}
+                                        </Alert>
+                                    )}
+                </div>
+                </Row>
                 <Row>
                     <Col id='option_question' sm={{ span: 10, offset: 1 }} md={{ span: 12, offset: 0 }} lg={{ span: 10, offset: 1 }}>
                         {
@@ -218,11 +241,7 @@ function FeaturesOption() {
                         <Button className='home_card_btn' variant="outline-light" onClick={clearHandler}>Clear all</Button>
                     </Col>
                 </Row>
-                <Row>
-                    <Col>
-                        <img id='mid_text' src='/asset/describe_img/sub_title.jpg' />
-                    </Col>
-                </Row>
+
             </Container>
         </>
     )

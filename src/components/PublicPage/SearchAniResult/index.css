@@ -83,3 +83,10 @@ div#result_ani_text > div{
         font-size: 1.1rem;
     } 
 }
+
+.prob_range {
+    color: black;
+    width: 300px;
+    padding: 10px;
+    float: right;
+}

@@ -1,4 +1,4 @@
-import { Container, Row, Col,} from 'react-bootstrap';
+import { Container, Row, Col, } from 'react-bootstrap';
 import './index.css'
 import SearchCard from './SearchCard';
 import TopText from './TopText';
@@ -10,7 +10,7 @@ function Home() {
             <Container className='home_text'>
                 <TopText></TopText>
                 <HomeImgList />
-                
+
                 <Row className='justify-content-between'>
                     <Col >
                         <h2 id='home_subheader'>

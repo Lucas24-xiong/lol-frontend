@@ -1,14 +1,16 @@
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faOtter, faCaretDown } from '@fortawesome/free-solid-svg-icons';
-import {  Container, Nav, Navbar, Row, Col, NavDropdown } from 'react-bootstrap';
+import { Container, Nav, Navbar, Row, Col, NavDropdown, Form } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import "./index.css"
-
 import NameSearchAnimal from './NameSearchAnimal';
-
+import { useState } from 'react';
 
 function Header() {
+    const [currentLanguage, setCurrentLanguage] = useState("");
+    const [oldLanguage, setOldLanguage] = useState("");
+
     // add active css style for nav bar
     const navClickHandler = (e) => {
         const nav_link = document.querySelectorAll('#header_container .nav-link')
@@ -22,6 +24,15 @@ function Header() {
             e.target.className = "nav-link active"
         }
     }
+
+    //change language
+    const languageChangeHandler = async (e) => {
+        setOldLanguage(currentLanguage)
+        setCurrentLanguage(e.target.value)
+        // console.log(currentLanguage)
+        // console.log(oldLanguage)
+    }
+
     return (
         <div id='header_contariner'>
             <Navbar collapseOnSelect expand="md">
@@ -30,8 +41,9 @@ function Header() {
                         <Row md="auto" className="align-items-center justify-content-start justify-content-" >
                             <Col style={{ textAlign: 'left' }} >
                                 <Link to="/">
-                                    <Navbar.Brand >
-                                        <FontAwesomeIcon icon={faOtter} bounce />
+                                    <Navbar.Brand style={{ margin: 0 }} >
+                                        {/* <FontAwesomeIcon icon={faOtter} bounce /> */}
+                                        <img src='/logo.png' style={{ width: '50px', borderRadius: '5px' }} />
                                     </Navbar.Brand>
                                 </Link>
                             </Col>
@@ -41,28 +53,37 @@ function Header() {
                                     <Nav className="me-auto my-2 my-md-0">
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/">Home</Link>
                                         {/* title should be a object, so use a <></> to enclose it */}
-                                        <NavDropdown title={<>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></>} id="navbarScrollingDropdown" onClick={(e) => navClickHandler(e)} >
+
+                                        <NavDropdown title={
+                                            <>Fauna Search <FontAwesomeIcon icon={faCaretDown} flip /></>
+                                        } id="navbarScrollingDropdown" onClick={(e) => navClickHandler(e)} >
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
-                                            
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/top-ten-animal">Top Dangerous Animals</Link>
                                         </NavDropdown>
 
                                         <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
-                                        {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="#">Iteration3</Link> */}
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link>
+                                        {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link> */}
+
+                                        <NavDropdown title={
+                                            <>Conservation<FontAwesomeIcon icon={faCaretDown} flip /></>
+                                        } onClick={(e) => navClickHandler(e)} >
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Know Your Organisations!</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/compare_detail">Compare the Organisations!</Link>
+                                        </NavDropdown>
                                     </Nav>
                                 </Navbar.Collapse>
                             </Col>
                             {/* </Router> */}
                         </Row>
-                        <Col sm={{ span: 12 }} md={{ span: 8, offset: 2 }} lg={{ span: 3, offset: 0 }} >
+                        <Col sm={{ span: 12 }} md={{ span: 12 }} xl={{ span: 4, offset: 0 }} lg={{ span: 8, offset: 2 }} style={{ display: 'flex' }}>
                             <NameSearchAnimal />
                         </Col>
                     </Row>
                 </Container>
             </Navbar>
-        </div>
+        </div >
     )
 }
 export default Header;

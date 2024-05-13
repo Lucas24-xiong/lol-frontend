@@ -3,6 +3,7 @@ import './index.css'
 import { v4 as uuidv4 } from "uuid";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
 
 function AnimalResultLegend(props) {
     const { animal_map_data } = props
@@ -11,8 +12,8 @@ function AnimalResultLegend(props) {
             <Container id="map_search_mid_text">
                 <Row>
                     <Col>
-                        <div>
-                            <img src="/asset/layout_img/map_search_result_middle.png" style={{ width: '100%' }} />
+                        <div className='mid_text'>
+                            Meet Your Local Wildlife VIPs! These critters are your top contenders in  the suburb you shared!
                         </div>
                     </Col>
                 </Row>
@@ -20,17 +21,17 @@ function AnimalResultLegend(props) {
                     <Col >
                         {
                             animal_map_data.map((item, index) => {
-                                return <div  key={`${index}-` + uuidv4()} className="map_legends">
+                                return <div key={`${index}-` + uuidv4()} className="map_legends">
                                     <span>
-                                     <FontAwesomeIcon icon={faLocationDot} flip size="2xl" style={{color:item.color}} />
+                                        <FontAwesomeIcon icon={faLocationDot} flip size="2xl" style={{ color: item.color }} />
                                     </span>
-                                    <span>
+                                    <Link to='/search-ani-result'  state={{"ani_name":item.name}}>
                                         <img src={item.url} />
+                                    </Link>
+                                    <span style={{width:'35%'}}>
+                                        {item.name}
                                     </span>
-                                    <span>
-                                    {item.name}
-                                    </span>
-                                    </div>
+                                </div>
                             })
                         }
                     </Col>
