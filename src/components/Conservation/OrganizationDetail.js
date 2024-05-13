@@ -61,6 +61,12 @@ function OrganizationDetail() {
                     <p>
                         Website Link : <a href={organizationDetailData.website_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.website_url}</a>
                     </p>
+                    <p>
+                        Donation Link : <a href={organizationDetailData.donation_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.donation_url}</a>
+                    </p>
+                    <p>
+                        Volunteer Link : <a href={organizationDetailData.volunteer_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.volunteer_url}</a>
+                    </p>
 
                 </Row>
 

@@ -10,7 +10,7 @@ function CompareOrganization() {
     useEffect(() => {
         axios.get("https://x56k7jn0ad.execute-api.ap-southeast-2.amazonaws.com/default/getOrganisations?stats")
             .then(res => {
-                const temp = res.data[1].num_activities_all.map((item) => ({
+                const avtivities_data = res.data[2].num_activities_all.map((item) => ({
                     "organization": item.name,
                     "count": item.num_activities
                 }));
@@ -30,14 +30,14 @@ function CompareOrganization() {
                 })
                 setOrganisationData(res.data)
                 // organization_bar(organization_bar_data)
-                return { temp, donation_data, grants_data }
+                return { avtivities_data, donation_data, grants_data }
             })
             .then((res) => {
-                const { temp, donation_data, grants_data } = res;
+                const { avtivities_data, donation_data, grants_data } = res;
                 let donation_node = document.getElementById("donation_line");
                 let grants_node = document.getElementById("grants_line");
                 // drwa bar cart
-                organization_bar(temp)
+                organization_bar(avtivities_data)
                 // draw line chart
                 draw_line(donation_data.slice(0, 5), donation_node, "donation");
                 draw_line(grants_data.slice(0, 5), grants_node, "grants");
@@ -86,7 +86,7 @@ function CompareOrganization() {
                             </h4>
                             <div className='organization_volunteer' style={{ color: "#067633" }}>
                                 {
-                                    organisationData[2] && organisationData[2].num_saved_animals_all.slice(0, 5).map((item, index) => {
+                                    organisationData[1] && organisationData[1].num_saved_animals_all.slice(0, 5).map((item, index) => {
                                         return (<span>
                                             <img src={`/asset/organization/savedAnimals/save${index + 1}.png`} />
                                             <div>{item.num_saved_animals}</div>

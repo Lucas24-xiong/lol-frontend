@@ -65,7 +65,7 @@ function Header() {
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/upload-img-search">Image Search</Link>
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/describe-search">Descriptive Search</Link>
                                                 <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/map-search">Map Search</Link>
-                                                <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/top-ten-animal">Top 10 Dangerous Animals</Link>
+                                                <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/top-ten-animal">Top Dangerous Animals</Link>
                                             </NavDropdown>
 
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
