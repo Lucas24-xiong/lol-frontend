@@ -23,6 +23,11 @@ function Conversation() {
                         <ImgCard />
                         <DescCard />
                     </div>
+                    <div className='conservation_card'>
+                        <DescCard />
+                        <ImgCard />
+                    </div>
+
                 </Row>
             </Container>
 

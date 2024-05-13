@@ -9,15 +9,20 @@ function DescSearchResult() {
     return (
         <>
             <Container>
+
                 <Row>
                     {
-                        animal_list.length > 0 ? <Col><img id='mid_text' src='/asset/describe_img/sub_title.jpg' /></Col> : <Col></Col>
-                    }               
+                        animal_list.length > 0 ? <Col>
+                            <div className='mid_text'>
+                                These animals below have a higher chance of being the animal you encountered!
+                            </div>
+                        </Col> : <Col></Col>
+                    }
                 </Row>
-                <Row className='result_ani_img' xl={4}  lg={4} md={4} xs={2} >
-                    {                        
+                <Row className='result_ani_img' xl={4} lg={4} md={4} xs={2} >
+                    {
                         animal_list.map((item, index) => {
-                            return <AnimalCard item = {item} key={index} />
+                            return <AnimalCard item={item} key={index} />
                         })
                     }
                 </Row>
