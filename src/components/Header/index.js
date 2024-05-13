@@ -77,6 +77,9 @@ function Header() {
                             </Col>
                             {/* </Router> */}
                         </Row>
+                        <Col sm={{ span: 12 }} md={{ span: 12 }} xl={{ span: 4, offset: 0 }} lg={{ span: 8, offset: 2 }} style={{ display: 'flex' }}>
+                            <NameSearchAnimal />
+                        </Col>
                     </Row>
                 </Container>
             </Navbar>

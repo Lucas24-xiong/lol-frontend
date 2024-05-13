@@ -86,7 +86,7 @@ function CompareOrganization() {
                             </h4>
                             <div className='organization_volunteer' style={{ color: "#067633" }}>
                                 {
-                                    organisationData[1] && organisationData[1].num_saved_animals_all.slice(0, 5).map((item, index) => {
+                                    organisationData[1] && organisationData[1].num_saved_animals_all.map((item, index) => {
                                         return (<span>
                                             <img src={`/asset/organization/savedAnimals/save${index + 1}.png`} />
                                             <div style={{fontWeight:"600"}}>{item.num_saved_animals}</div>

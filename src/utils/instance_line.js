@@ -18,7 +18,7 @@ const draw_line = (data = [], line_node, type) => {
     const x = d3.scalePoint()
         .domain(organizations)
         .range([marginLeft, width - marginRight])
-        .padding(0.5);
+        .padding(0.7);
 
     // Declare the y (vertical position) scale.
     const y = d3.scaleLinear()
@@ -40,6 +40,8 @@ const draw_line = (data = [], line_node, type) => {
     // Add the x-axis.
     svg.append("g")
         .attr("transform", `translate(0,${height - marginBottom})`)
+        .style("font-size", "20px")
+        .style("font-weight", "550")
         .call(d3.axisBottom(x).ticks(width / 80))
         .append("text")
         .attr("class", "axis-label")
@@ -47,19 +49,20 @@ const draw_line = (data = [], line_node, type) => {
         .attr("y", marginBottom - 15)
         .attr("fill", "currentColor")
         .attr("text-anchor", "middle")
-        .text("Organizations");;
+
 
     // add y axios label
     svg.append("g")
-        .attr("transform", `translate(${marginLeft},0)`)
+        .attr("transform", `translate(${marginLeft+20},0)`)
         .call(d3.axisLeft(y))
+        .style("font-size", "20px")
+        .style("font-weight", "550")
         .call(g => g.append("text")
             .attr("transform", "rotate(-90)")
             .attr("x", -height / 2)
             .attr("y", -marginLeft + 20)
             .attr("fill", "currentColor")
-            .attr("text-anchor", "middle")
-            .text("Count"));
+            .attr("text-anchor", "middle"));
 
     // Append a path for the line.
     svg.append("path")

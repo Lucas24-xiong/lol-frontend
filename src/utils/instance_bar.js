@@ -22,7 +22,7 @@ const organization_bar = (data = []) => {
     const x = d3.scaleBand()
         .domain(organizations) // 
         .range([marginLeft, width - marginRight])
-        .padding(0.8);
+        .padding(0.5);
 
     // Declare the y (vertical position) scale.
     const y = d3.scaleLinear()
@@ -46,7 +46,7 @@ const organization_bar = (data = []) => {
         .attr("y", (d) => y(d.count))
         .attr("height", (d) => y(0) - y(d.count))
         .attr("width", x.bandwidth())
-        .attr('rx', 20)  // set radius for bar 
+        .attr('rx', 10)  // set radius for bar 
         .on('click', (e, d) => {
             //remove old text
             svg.selectAll('.data-text').remove();
@@ -86,24 +86,27 @@ const organization_bar = (data = []) => {
     svg.append("g")
         .attr("transform", `translate(0,${height - marginBottom})`)
         .call(d3.axisBottom(x).tickSizeOuter(0))
+        .style("font-size", "20px")
+        .style("font-weight", "550")
         .append("text")
         .attr("class", "axis-label")
         .attr("x", width / 2)
         .attr("y", marginBottom - 5)
-        .attr("fill", "currentColor")
-        .attr("text-anchor", "middle");
+        .attr("fill", "black")
+        ;
 
 
 
     // Add the y-axis and label, and remove the domain line.
     svg.append("g")
-        .attr("transform", `translate(${marginLeft},0)`)
+        .attr("transform", `translate(${marginLeft + 20},0)`)
         .call(d3.axisLeft(y))
+        .style("font-size", "20px")
         .call(g => g.append("text")
             .attr("transform", "rotate(-90)")
             .attr("x", -height / 2)
-            .attr("y", -marginLeft + 8)
-            .attr("fill", "currentColor")
+            .attr("y", -marginLeft )
+            .attr("fill", "black")
             .attr("text-anchor", "middle")
             .text("Number of cases"));
 
