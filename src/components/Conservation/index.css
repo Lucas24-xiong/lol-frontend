@@ -20,8 +20,6 @@ div.conservation_top_text > div{
 
 .conservation_card{
     width: 100%;
-    color: white;
-    background-color: #012c23;
     display: flex;
     justify-content: space-evenly;
     margin-bottom: 80px;

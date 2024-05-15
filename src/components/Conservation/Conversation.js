@@ -22,13 +22,13 @@ function Conversation() {
     }, [])
     return (
         <>
-            <Container>
+            <Container style={{backgroundColor:"white", color:"#385C42"}}>
                 <Row >
                     <Col>
                         <div className="conservation_top_text">
                             <img alt="" src="/asset/layout_img/conservation_top.png" />
                             <div>
-                                <span style={{ color: 'rgba(5, 113, 87, 1)' }}>
+                                <span style={{ color: "#C8C0B7" }}>
                                     Animal Conservation Organisations
                                 </span>
                             </div>

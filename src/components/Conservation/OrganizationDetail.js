@@ -47,28 +47,26 @@ function OrganizationDetail() {
                     <h4>
                         {organizationDetailData.name}
                     </h4>
-                    <div style={{display:"flex"}}>
+                    <div style={{ display: "flex" }}>
                         <span><img src={organizationDetailData.logo_url} /></span>
                         <span>
-                        {
-                            organizationDetailData.description && organizationDetailData.description.map((item, index) => {
-                                return <p key={index}>
-                                    {item}
-                                </p>
-                            })
-                        }
-                        <p>
-                            Website Link : <a href={organizationDetailData.website_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.website_url}</a>
-                        </p>
-                        <p>
-                            Donation Link : <a href={organizationDetailData.donation_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.donation_url}</a>
-                        </p>
-                        <p style={{ display: organizationDetailData.volunteer_url === "nan" ? "none" : "black" }}>
-                            Volunteer Link : <a href={organizationDetailData.volunteer_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.volunteer_url}</a>
-                        </p>
+                            {
+                                organizationDetailData.description && organizationDetailData.description.map((item, index) => {
+                                    return <p key={index}>
+                                        {item}
+                                    </p>
+                                })
+                            }
+                            <p>
+                                Website: <a href={organizationDetailData.website_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.website_url}</a>
+                            </p>
+                            <p>
+                                Donation: <a href={organizationDetailData.donation_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.donation_url}</a>
+                            </p>
+                            <p style={{ display: organizationDetailData.volunteer_url === "nan" ? "none" : "black" }}>
+                                Volunteer: <a href={organizationDetailData.volunteer_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.volunteer_url}</a>
+                            </p>
                         </span>
-                        
-
                     </div>
 
 

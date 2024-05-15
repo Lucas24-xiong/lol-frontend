@@ -50,7 +50,7 @@ function UploadImgSearch() {
         let upload_img_btn = document.getElementById('upload_img_btn')
         upload_img_btn.innerHTML = fileName
         //send request to backend to get data
-        axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file)
+        axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file, {timeout:60000})
             .then(response => {
                 // console.log(response)
                 if (response.data.message) throw response.data.message
@@ -83,7 +83,6 @@ function UploadImgSearch() {
                 upload_btn.removeAttribute('disabled')
                 spinner.style.display = 'none';
                 upload_icon.style.display = 'inline-block';
-                // console.log(err)
                 setAlertMessage("This image doesn't match anything")
             })
     }

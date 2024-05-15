@@ -63,14 +63,14 @@ function Header() {
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/top-ten-animal">Top Dangerous Animals</Link>
                                         </NavDropdown>
 
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Safety</Link>
                                         {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link> */}
 
                                         <NavDropdown title={
                                             <>Conservation<FontAwesomeIcon icon={faCaretDown} flip /></>
                                         } onClick={(e) => navClickHandler(e)} >
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Know Your Organisations!</Link>
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/compare_detail">Compare the Organisations!</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Know Your Organisations</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/compare_detail">Compare Organisations</Link>
                                         </NavDropdown>
                                     </Nav>
                                 </Navbar.Collapse>
