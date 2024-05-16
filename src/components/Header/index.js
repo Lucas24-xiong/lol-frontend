@@ -8,9 +8,6 @@ import NameSearchAnimal from './NameSearchAnimal';
 import { useState } from 'react';
 
 function Header() {
-    const [currentLanguage, setCurrentLanguage] = useState("");
-    const [oldLanguage, setOldLanguage] = useState("");
-
     // add active css style for nav bar
     const navClickHandler = (e) => {
         const nav_link = document.querySelectorAll('#header_container .nav-link')
@@ -23,14 +20,6 @@ function Header() {
         } else {
             e.target.className = "nav-link active"
         }
-    }
-
-    //change language
-    const languageChangeHandler = async (e) => {
-        setOldLanguage(currentLanguage)
-        setCurrentLanguage(e.target.value)
-        // console.log(currentLanguage)
-        // console.log(oldLanguage)
     }
 
     return (
