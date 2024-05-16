@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import animalNameData from '../../assets/data/animal_names.json'
 import { ReactSearchAutocomplete } from 'react-search-autocomplete'
+import BackButton from "../PublicPage/BackButton.js"
 
 function AnimalAttack() {
     const [alertMessage, setAlertMessage] = useState("")
@@ -73,6 +74,7 @@ function AnimalAttack() {
 
     return (
         <>
+            <BackButton />
             <Container id="img_search_container">
                 <Row >
                     <Col>

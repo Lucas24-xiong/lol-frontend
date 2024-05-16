@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import DownloadImage from './DownloadImage';
 import { useState } from "react"
 import { Link } from "react-router-dom";
+import BackButton from '../PublicPage/BackButton.js';
 
 
 function UploadImgSearch() {
@@ -90,6 +91,7 @@ function UploadImgSearch() {
 
     return (
         <>
+            <BackButton />
             <Container id="img_search_container">
                 <Row >
                     <Col>

@@ -4,7 +4,7 @@ import axios from 'axios'
 import { useEffect, useState } from 'react';
 import organization_bar from '../../utils/instance_bar.js'
 import draw_line from '../../utils/instance_line.js'
-
+import BackButton from "../PublicPage/BackButton.js"
 function CompareOrganization() {
     const [organisationData, setOrganisationData] = useState([]);
     useEffect(() => {
@@ -48,6 +48,7 @@ function CompareOrganization() {
     }, [])
     return (
         <>
+            <BackButton />
             <Container>
                 <Row >
                     <Col>

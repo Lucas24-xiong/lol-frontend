@@ -5,6 +5,7 @@ import DescCard from './DescCard';
 import { useEffect, useState } from 'react';
 import { v4 as uuidv4 } from "uuid";
 import axios from 'axios';
+import BackButton from "../PublicPage/BackButton.js"
 function Conversation() {
 
     // store organization data
@@ -22,6 +23,7 @@ function Conversation() {
     }, [])
     return (
         <>
+            <BackButton />
             <Container style={{backgroundColor:"white", color:"#385C42"}}>
                 <Row >
                     <Col>
