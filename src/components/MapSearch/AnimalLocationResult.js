@@ -8,11 +8,11 @@ import { Container, Row, Button } from 'react-bootstrap';
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
 
 function AnimalLocationResult(props) {
-    const { mark_locations } = props;
+    const { mark_locations, address } = props;
     const { state } = useLocation();
     // get animal data from state
     const [locations, setAnimalResult] = useState(state && state.locations || mark_locations || [])
-    const [ani_name, setAniName] = useState(state && state.ani_name || '')
+    const [ani_name, setAniName] = useState(address || (state && state.ani_name) || '')
     // process data to this structure
     const positions = locations.map(item => {
         return {

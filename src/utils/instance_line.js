@@ -58,16 +58,18 @@ const draw_line = (data = [], line_node, type) => {
         .style("font-size", "20px")
         .style("font-weight", "550")
         .call(g => g.append("text")
-            .attr("transform", "rotate(-90)")
-            .attr("x", -height / 2)
-            .attr("y", -marginLeft + 20)
+            .attr("transform", "rotate(0)")
+            .attr("x", 0)
+            .attr("y", marginTop)
             .attr("fill", "currentColor")
-            .attr("text-anchor", "middle"));
+            .attr("text-anchor", "middle")
+            .text("(AUD)")
+        )
 
     // Append a path for the line.
     svg.append("path")
         .attr("fill", "none")
-        .attr("stroke", (type === "donation" ? "#EDA10D" : "#16DBCC"))
+        .attr("stroke", (type === "donation" ? "#EDA10D" : "#286053"))
         .attr("stroke-width", 2)
         .attr("d", line(data));
 
@@ -82,7 +84,7 @@ const draw_line = (data = [], line_node, type) => {
         .attr("cy", d => y(d.count))
         .attr("r", 5)  // set radius number
         .attr("fill", "white")
-        .attr("stroke", (type === "donation" ? "#EDA10D" : "#16DBCC"))
+        .attr("stroke", (type === "donation" ? "#EDA10D" : "#286053"))
         .attr("stroke-width", 3)
         .on('mouseenter', (e, d) => {
             //remove old text
@@ -94,10 +96,10 @@ const draw_line = (data = [], line_node, type) => {
                 .attr("x", x(d.organization))
                 .attr("y", y(d.count) - 10)
                 .attr("text-anchor", "middle")
-                .text(d.count)
+                .text((d.count).toLocaleString())  //use common splict data
                 .attr("fill", "balck");
             d3.select(e.currentTarget)
-                .attr("fill", (type === "donation" ? "#EDA10D" : "#16DBCC"))
+                .attr("fill", (type === "donation" ? "#EDA10D" : "#286053"))
         })
         .on('mouseout', (e, d) => {
             //remove old text

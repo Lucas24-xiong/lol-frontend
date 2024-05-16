@@ -38,7 +38,7 @@ const organization_bar = (data = []) => {
 
     // Add a rect for each bar.
     svg.append("g")
-        .attr("fill", "#1814F3")
+        .attr("fill", "#035A2B")
         .selectAll("rect")
         .data(data)
         .join("rect")
@@ -66,7 +66,7 @@ const organization_bar = (data = []) => {
             //remove old text
             svg.selectAll('.data-text').remove();
             d3.select(e.currentTarget)
-                .attr("fill", "#1814F3")
+                .attr("fill", "#035A2B")
         });
     
     //create text label for each bar

@@ -4,6 +4,7 @@ import AnimalLocationResult from '../MapSearch/AnimalLocationResult';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import BackButton from '../PublicPage/BackButton';
 function OrganizationDetail() {
     const navigate = useNavigate();
     const { state } = useLocation();
@@ -30,13 +31,14 @@ function OrganizationDetail() {
     }, [])
     return (
         <>
+            <BackButton />
             <Container>
                 <Row >
                     <Col>
                         <div className="conservation_top_text">
-                            <img alt="" src="/asset/layout_img/conservation_top.png" />
+                            <img alt="" src="/asset/layout_img/compare.png" />
                             <div>
-                                <span style={{ color: 'rgba(5, 113, 87, 1)' }}>
+                                <span style={{ color: '#057157' }}>
                                     Animal Conservation Organisations
                                 </span>
                             </div>
@@ -88,7 +90,7 @@ function OrganizationDetail() {
                             organizationDetailData.lat && <AnimalLocationResult mark_locations={[{
                                 "lat": +organizationDetailData.lat,
                                 "lon": +organizationDetailData.lon
-                            }]} />
+                            }]} address = {organizationDetailData.address} />
                         }
                     </div>
                 </Row>
