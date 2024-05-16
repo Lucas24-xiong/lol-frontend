@@ -50,7 +50,7 @@ function UploadImgSearch() {
         let upload_img_btn = document.getElementById('upload_img_btn')
         upload_img_btn.innerHTML = fileName
         //send request to backend to get data
-        axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file, {timeout:60000})
+        axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file)
             .then(response => {
                 console.log(response)
                 if (response.data.message) throw response.data.message
@@ -78,6 +78,7 @@ function UploadImgSearch() {
                 }
             })
             .catch(err => {
+                console.log(err)
                 // error handler
                 file_upload.removeAttribute('disabled')
                 upload_btn.removeAttribute('disabled')
