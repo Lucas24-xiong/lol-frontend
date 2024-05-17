@@ -85,7 +85,7 @@ function UploadImgSearch() {
                 spinner.style.display = 'none';
                 upload_icon.style.display = 'inline-block';
                 if(err.response.status === 503){
-                    setAlertMessage(err.response.data.message)
+                    setAlertMessage("Request timed out, please try again")
                 }else{
                     setAlertMessage("This image doesn't match anything")
                 }
