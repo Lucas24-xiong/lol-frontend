@@ -79,13 +79,17 @@ function UploadImgSearch() {
                 }
             })
             .catch(err => {
-                console.log(err)
                 // error handler
                 file_upload.removeAttribute('disabled')
                 upload_btn.removeAttribute('disabled')
                 spinner.style.display = 'none';
                 upload_icon.style.display = 'inline-block';
-                setAlertMessage("This image doesn't match anything")
+                if(err.response.status === 503){
+                    setAlertMessage("Request timed out, please try again")
+                }else{
+                    setAlertMessage("This image doesn't match anything")
+                }
+                
             })
     }
 
