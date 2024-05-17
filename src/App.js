@@ -6,16 +6,17 @@ import Home from './components/Home'
 import AppRoutes from './router/AppRoutes.js';
 import { BrowserRouter as Router } from 'react-router-dom';
 
+
 function App() {
-  return (
-    <div id="App">
-      <Router>
-        <Header/>
-        <AppRoutes />
-        <Footer/>
-      </Router>
-    </div>
-  );
+    return (
+        <div id="App">
+            <Router>
+                <Header />
+                <AppRoutes />
+                <Footer />
+            </Router>
+        </div>
+    );
 }
 
 export default App;

@@ -8,9 +8,6 @@ import NameSearchAnimal from './NameSearchAnimal';
 import { useState } from 'react';
 
 function Header() {
-    const [currentLanguage, setCurrentLanguage] = useState("");
-    const [oldLanguage, setOldLanguage] = useState("");
-
     // add active css style for nav bar
     const navClickHandler = (e) => {
         const nav_link = document.querySelectorAll('#header_container .nav-link')
@@ -23,14 +20,6 @@ function Header() {
         } else {
             e.target.className = "nav-link active"
         }
-    }
-
-    //change language
-    const languageChangeHandler = async (e) => {
-        setOldLanguage(currentLanguage)
-        setCurrentLanguage(e.target.value)
-        // console.log(currentLanguage)
-        // console.log(oldLanguage)
     }
 
     return (
@@ -63,14 +52,14 @@ function Header() {
                                             <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/top-ten-animal">Top Dangerous Animals</Link>
                                         </NavDropdown>
 
-                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Animal Attack</Link>
+                                        <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/animal-attack">Safety</Link>
                                         {/* <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/references">References</Link> */}
 
                                         <NavDropdown title={
                                             <>Conservation<FontAwesomeIcon icon={faCaretDown} flip /></>
                                         } onClick={(e) => navClickHandler(e)} >
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Know Your Organisations!</Link>
-                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/compare_detail">Compare the Organisations!</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/conservation">Know Your Organisations</Link>
+                                            <Link onClick={(e) => navClickHandler(e)} className='nav-link' to="/compare_detail">Compare Organisations</Link>
                                         </NavDropdown>
                                     </Nav>
                                 </Navbar.Collapse>

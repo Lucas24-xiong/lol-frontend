@@ -1,5 +1,6 @@
 import { Container, Col, Row } from "react-bootstrap";
 import BottomImg from "../PublicPage/BottomImg";
+import BackButton from '../PublicPage/BackButton.js';
 import TopTextPop from './TopTextPop'
 import FeaturesOption from './FeaturesOption'
 import DescSearchResult from "./DescSearchResult/index.js";
@@ -11,6 +12,7 @@ function DescribeSearch() {
     return (
         <>
             <DescribeFeaturePageContext.Provider value={{ describeSearchData, setDescribeSearchData }}>
+                <BackButton />
                 <Container>
                     <Row>
                         <Col>

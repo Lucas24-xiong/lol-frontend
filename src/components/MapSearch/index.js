@@ -1,4 +1,3 @@
-import BottomImg from "../PublicPage/BottomImg";
 import './index.css'
 import { Container, Col, Row, Form, Button, Alert } from "react-bootstrap";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -8,6 +7,7 @@ import { useState, useCallback } from "react"
 import { ReactSearchAutocomplete } from 'react-search-autocomplete'
 import suburbNameData from '../../assets/data/suburb_name.json'
 import axios from "axios";
+import BackButton from '../PublicPage/BackButton.js';
 
 function MapSearch() {
     const [alertMessage, setAlertMessage] = useState("")
@@ -59,6 +59,7 @@ function MapSearch() {
 
     return (
         <>
+            <BackButton />
             <Container id="map_search_container">
                 <Row >
                     <Col>

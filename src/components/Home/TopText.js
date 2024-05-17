@@ -20,7 +20,7 @@ function TopText() {
                 <Row>
                     <Col className='text-center' sm={12} md={{ span: 6, offset: 3 }}>
                         <div className='des_text' >
-                            Hey, did you know? Australia's got the exclusive membership for 80% of its mammals!
+                            Hey, did you know? Australia's got exclusive membership for 80% of its mammals!
                             Yep, that means you won't spot these furry friends anywhere else but here!
                             Ready to uncover the Aussie exclusives on your next adventure?"
                         </div>

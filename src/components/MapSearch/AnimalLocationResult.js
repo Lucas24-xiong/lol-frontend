@@ -3,17 +3,16 @@ import { useLocation } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 import BottomImg from '../PublicPage/BottomImg';
 import { Container, Row, Button } from 'react-bootstrap';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
+
 
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
 
 function AnimalLocationResult(props) {
-    const { mark_locations } = props;
+    const { mark_locations, address } = props;
     const { state } = useLocation();
     // get animal data from state
     const [locations, setAnimalResult] = useState(state && state.locations || mark_locations || [])
-    const [ani_name, setAniName] = useState(state && state.ani_name || '')
+    const [ani_name, setAniName] = useState(address || (state && state.ani_name) || '')
     // process data to this structure
     const positions = locations.map(item => {
         return {
@@ -49,26 +48,9 @@ function AnimalLocationResult(props) {
         setMap(null)
     }, [])
 
-    const BackButton = () => {
-        const goBack = () => {
-            window.history.back(); // This will navigate back to the previous page in browser history
-        };
-
-        const left = faArrowLeftLong;
-
-        return (
-            <Button onClick={goBack} style={{ width: 'fit-content' }}>
-                <FontAwesomeIcon icon={left} />
-            </Button>
-        );
-    };
-
     return isLoaded ? (
         <>
             <Container>
-                <Row>
-                    <BackButton />
-                </Row>
                 <Row>
                     <div style={{ paddingBottom: '50px' }}>
                         <GoogleMap

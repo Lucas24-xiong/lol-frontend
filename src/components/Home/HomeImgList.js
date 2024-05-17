@@ -1,4 +1,5 @@
 import { Container, Row, Col, Button } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 const scrollToSubheader = () => {
     let targeElement = document.getElementById('home_subheader')
     targeElement.scrollIntoView({
@@ -14,7 +15,7 @@ function HomeImgList() {
                     <Col className='text-center'>
                         <div >
                             <Button className='home_learn_btn' variant="success" onClick={scrollToSubheader}>
-                                Learn More About Australian Animals
+                                <Link style={{textDecoration:"none",color:"#1d1f1e"}} to="/describe-search">Learn More About Australian Animals</Link>
                             </Button>
                         </div>
                     </Col>

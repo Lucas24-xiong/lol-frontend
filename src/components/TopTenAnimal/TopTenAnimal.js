@@ -2,9 +2,11 @@ import './index.css'
 import TopTenAnimalCardAnimalCard from './TopTenAnimalCard.js'
 import { Container, Row, Col } from 'react-bootstrap';
 import topTenAnimals from '../../assets/data/dangerous_animals.json'
+import BackButton from "../PublicPage/BackButton.js"
 function TopTenAnimal() {
     return (
         <>
+            <BackButton />
             <Container>
                 <Row >
                     <Col>

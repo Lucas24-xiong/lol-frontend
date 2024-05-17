@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import DownloadImage from './DownloadImage';
 import { useState } from "react"
 import { Link } from "react-router-dom";
+import BackButton from '../PublicPage/BackButton.js';
 
 
 function UploadImgSearch() {
@@ -52,7 +53,7 @@ function UploadImgSearch() {
         //send request to backend to get data
         axios.post('https://yprbcfmg52.execute-api.ap-southeast-2.amazonaws.com/default/imageSearch', file)
             .then(response => {
-                // console.log(response)
+                console.log(response)
                 if (response.data.message) throw response.data.message
                 if (response.data.model === "primary") {  //get marched response
                     let name = response.data.name;
@@ -78,18 +79,19 @@ function UploadImgSearch() {
                 }
             })
             .catch(err => {
+                console.log(err)
                 // error handler
                 file_upload.removeAttribute('disabled')
                 upload_btn.removeAttribute('disabled')
                 spinner.style.display = 'none';
                 upload_icon.style.display = 'inline-block';
-                // console.log(err)
                 setAlertMessage("This image doesn't match anything")
             })
     }
 
     return (
         <>
+            <BackButton />
             <Container id="img_search_container">
                 <Row >
                     <Col>

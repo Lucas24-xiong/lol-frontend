@@ -4,6 +4,7 @@ import AnimalLocationResult from '../MapSearch/AnimalLocationResult';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import BackButton from '../PublicPage/BackButton';
 function OrganizationDetail() {
     const navigate = useNavigate();
     const { state } = useLocation();
@@ -30,13 +31,14 @@ function OrganizationDetail() {
     }, [])
     return (
         <>
+            <BackButton />
             <Container>
                 <Row >
                     <Col>
                         <div className="conservation_top_text">
-                            <img alt="" src="/asset/layout_img/conservation_top.png" />
+                            <img alt="" src="/asset/layout_img/compare.png" />
                             <div>
-                                <span style={{ color: 'rgba(5, 113, 87, 1)' }}>
+                                <span style={{ color: '#057157' }}>
                                     Animal Conservation Organisations
                                 </span>
                             </div>
@@ -47,26 +49,28 @@ function OrganizationDetail() {
                     <h4>
                         {organizationDetailData.name}
                     </h4>
-                    <div>
-                        <img align='left' src={organizationDetailData.logo_url} />
-                        {
-                            organizationDetailData.description && organizationDetailData.description.map((item, index) => {
-                                return <p key={index}>
-                                    {item}
-                                </p>
-                            })
-                        }
-
+                    <div style={{ display: "flex" }}>
+                        <span><img src={organizationDetailData.logo_url} /></span>
+                        <span>
+                            {
+                                organizationDetailData.description && organizationDetailData.description.map((item, index) => {
+                                    return <p key={index}>
+                                        {item}
+                                    </p>
+                                })
+                            }
+                            <p>
+                                Website: <a href={organizationDetailData.website_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.website_url}</a>
+                            </p>
+                            <p>
+                                Donation: <a href={organizationDetailData.donation_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.donation_url}</a>
+                            </p>
+                            <p style={{ display: organizationDetailData.volunteer_url === "nan" ? "none" : "black" }}>
+                                Volunteer: <a href={organizationDetailData.volunteer_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.volunteer_url}</a>
+                            </p>
+                        </span>
                     </div>
-                    <p>
-                        Website Link : <a href={organizationDetailData.website_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.website_url}</a>
-                    </p>
-                    <p>
-                        Donation Link : <a href={organizationDetailData.donation_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.donation_url}</a>
-                    </p>
-                    <p>
-                        Volunteer Link : <a href={organizationDetailData.volunteer_url} style={{ color: '#1AEDE0', textDecoration: 'underline' }}>{organizationDetailData.volunteer_url}</a>
-                    </p>
+
 
                 </Row>
 
@@ -86,7 +90,7 @@ function OrganizationDetail() {
                             organizationDetailData.lat && <AnimalLocationResult mark_locations={[{
                                 "lat": +organizationDetailData.lat,
                                 "lon": +organizationDetailData.lon
-                            }]} />
+                            }]} address = {organizationDetailData.address} />
                         }
                     </div>
                 </Row>

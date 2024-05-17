@@ -5,6 +5,7 @@ import DescCard from './DescCard';
 import { useEffect, useState } from 'react';
 import { v4 as uuidv4 } from "uuid";
 import axios from 'axios';
+import BackButton from "../PublicPage/BackButton.js"
 function Conversation() {
 
     // store organization data
@@ -22,13 +23,14 @@ function Conversation() {
     }, [])
     return (
         <>
-            <Container>
+            <BackButton />
+            <Container style={{backgroundColor:"white", color:"#385C42"}}>
                 <Row >
                     <Col>
                         <div className="conservation_top_text">
                             <img alt="" src="/asset/layout_img/conservation_top.png" />
                             <div>
-                                <span style={{ color: 'rgba(5, 113, 87, 1)' }}>
+                                <span style={{ color: "#C8C0B7" }}>
                                     Animal Conservation Organisations
                                 </span>
                             </div>
